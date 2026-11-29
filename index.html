@@ -1,0 +1,102 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="예산판">
+<meta name="robots" content="noindex"><title>가계부 예산판</title>
+
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--panel:#1b1f29;--fg:#e8eaf0;--muted:#98a1b3;--line:#2c3240;--bar:#6c95ee;--warn:#e0a92a;--bad:#ef6b6b;--ok:#4cbf83}}
+*{box-sizing:border-box}html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.w{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:14px}
+h1{margin:0;font-size:24px}h2{margin:0 0 8px;font-size:17px}
+.take{margin:4px 0 0}.take b{font-variant-numeric:tabular-nums}.at{color:var(--muted);font-size:13px;margin:2px 0 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.note{color:var(--muted);font-size:13px;margin:0 0 10px}
+.al{list-style:none;margin:0;padding:0;display:grid;gap:6px}.al li{display:grid;grid-template-columns:5.2em auto 1fr;gap:8px;align-items:baseline}.al .pill{text-align:center}
+.pill{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}.pill.pb{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.pw{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.sub{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px}.row{all:unset;display:grid;gap:4px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.row:hover,.row.on{background:color-mix(in srgb,var(--fg) 7%,transparent)}.row:focus-visible{outline:2px solid var(--bar)}
+.top{display:flex;justify-content:space-between;gap:8px}.top span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.tr{position:relative;height:10px;border-radius:5px;background:var(--line)}.fi{position:absolute;inset:0 auto 0 0;border-radius:5px}
+.tk{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.m{color:var(--muted);font-size:12px}
+/* v5.2 가로 모드 (11/28 본인 — "왼쪽 예산 줄을 누르면 오른쪽에 세부 내역") */
+.split{display:grid;gap:14px;min-width:0}
+@media (orientation:landscape) and (min-width:700px){.w{max-width:1280px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.split>.card:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
+
+.bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{font:inherit;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+#setup{display:none}#setup input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 8px}
+.err{color:var(--bad);font-size:13px;margin:0 0 6px}
+body.need #main{display:none}body.need #setup{display:block}
+</style></head><body><div class="w">
+<section class="card" id="setup"><h2>처음 한 번만</h2>
+<p class="note">지금 쓰는 예산판 주소(…/exec?dash=…)를 붙여 넣어 주세요. 이 폰에만 저장돼요.</p>
+<p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
+<button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
+<header><h1>가계부 예산판</h1><p class="take" id="take"></p><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
+<section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">90% 넘으면 노랑, 100% 넘으면 빨강. 고정비를 예정대로 딱 낸 줄은 뺍니다.</p><ul class="al" id="al"></ul></section>
+<div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
+<section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
+<section class="card"><h2>💰 저축에서 나간 돈</h2><p class="note">예산 금액이 없는 줄(경조사·특별 지출 등)로 나간 돈이에요. 돌려받는 돈·계좌 이동은 뺍니다.</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th>메모</th><th>금액</th></tr></thead><tbody id="svb"></tbody></table></div></section>
+<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요.</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><p class="sub" id="san"></p></section>
+</div></div>
+<script>
+var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
+function warn(r){return r.budget>0&&r.spent/r.budget>=0.9&&!(r.kind==='고정'&&r.spent===r.budget)}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function draw(){
+ var B=0,S=0;D.rows.forEach(function(r){B+=r.budget;S+=r.spent});
+ document.getElementById('take').textContent=D.month.slice(5)+'월 예산 '+f(B)+'원 중 '+f(S)+'원('+(B?(S/B*100).toFixed(1):0)+'%)을 썼고, 남은 돈은 '+f(B-S)+'원이에요.';
+ document.getElementById('at').textContent='시트에서 바로 읽음 · '+D.at;
+ var al=document.getElementById('al');al.replaceChildren();
+ var hits=D.rows.filter(warn).sort(function(a,b){return b.spent/b.budget-a.spent/a.budget});
+ if(!hits.length)al.append(el('li',null,'✅ 90% 넘은 줄이 없어요.'));
+ hits.forEach(function(r){var p=r.spent/r.budget,li=el('li');li.append(el('span','pill '+(p>=1?'pb':'pw'),(p*100).toFixed(1)+'%'),el('b',null,r.item),el('span','sub',p>=1?f(r.spent-r.budget)+'원 넘음':f(r.budget-r.spent)+'원 남음'));al.append(li)});
+ var bars=document.getElementById('bars');bars.replaceChildren();
+ var rows=D.rows.slice().sort(function(a,b){return b.spent/b.budget-a.spent/a.budget}),mx=1.2;
+ rows.forEach(function(r){mx=Math.max(mx,r.spent/r.budget)});
+ rows.forEach(function(r){var p=r.spent/r.budget,b=el('button','row'+(sel===r.item?' on':''));b.type='button';
+  var t=el('div','top');t.append(el('span',null,r.item),el('span',null,(p*100).toFixed(1)+'%'));
+  var tr=el('div','tr'),fi=el('div','fi');fi.style.width=Math.min(100,p/mx*100)+'%';fi.style.background=p>=1?'var(--bad)':warn(r)?'var(--warn)':'var(--bar)';tr.append(fi);
+  [0.9,1].forEach(function(v){var k=el('div','tk');k.style.left=(v/mx*100)+'%';tr.append(k)});
+  b.append(t,tr,el('div','sub','예산 '+f(r.budget)+' · 쓴 것 '+f(r.spent)+' · '+(r.budget-r.spent>=0?'남은 것 '+f(r.budget-r.spent):f(r.spent-r.budget)+' 넘음')));
+  b.onclick=function(){sel=sel===r.item?null:r.item;draw();if(sel&&!matchMedia('(orientation:landscape) and (min-width:700px)').matches)document.getElementById('st').scrollIntoView({behavior:'smooth',block:'start'})};bars.append(b)});
+ document.getElementById('st').textContent=sel?sel+' — 이번 달 거래 (같은 줄을 다시 누르면 접혀요)':'이번 달 거래';
+ var tb=document.getElementById('tb');tb.replaceChildren();
+ // v5.1 — 처음엔 접어 둔다 (11/28 본인 — "처음에는 아무것도 안 보이게… 아래까지 다 내려야 되니까")
+ var tx=sel?D.tx.filter(function(x){return x.item===sel}).slice().reverse():[];
+ if(!sel){var e0=tb.insertRow().insertCell();e0.colSpan=4;e0.className='m';e0.textContent='항목 줄을 누르면 그 거래가 여기에 펼쳐져요.'}
+ else if(!tx.length){var e=tb.insertRow().insertCell();e.colSpan=4;e.textContent='거래가 없어요.'}
+ tx.forEach(function(x){var r=tb.insertRow();r.insertCell().textContent=x.date.slice(5).replace('-','/')+(sel?'':' · '+x.item);r.insertCell().textContent=x.who;var m=r.insertCell();m.className='m';m.textContent=x.memo;var n=r.insertCell();n.className='n';n.textContent=(x.amount<0?'+':'')+f(Math.abs(x.amount))});
+ var svb=document.getElementById('svb');svb.replaceChildren();var SV=D.sv||[],st=0;SV.forEach(function(x){st+=x.amount});
+ document.getElementById('svt').textContent=SV.length?D.month.slice(5)+'월 '+SV.length+'건 · '+f(st)+'원':'✅ 이번 달은 저축을 건드리지 않았어요.';
+ SV.forEach(function(x){var r=svb.insertRow();r.insertCell().textContent=x.date.slice(5).replace('-','/');r.insertCell().textContent=x.item;var m=r.insertCell();m.className='m';m.textContent=x.memo;var n=r.insertCell();n.className='n';n.textContent=f(x.amount)});
+ var sab=document.getElementById('sab');sab.replaceChildren();var S2=D.save;
+ if(!S2){document.getElementById('sat').textContent='분납 장부를 못 읽었어요.'}else{
+  document.getElementById('sat').textContent='지금 쌓인 돈 '+f(S2.left)+'원 · 매달 '+f(S2.monthly)+'원씩';
+  S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=x.item;[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
+  document.getElementById('san').textContent='검산: '+S2.note}
+}
+
+var KEY='budgetDashUrl';
+function getU(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function setU(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}}
+function need(msg){document.body.classList.add('need');document.getElementById('err').textContent=msg||''}
+function load(){
+ var u=getU();if(!u)return need('');
+ document.getElementById('at').textContent='읽는 중…';
+ fetch(u+'&json=1&_='+Date.now()).then(function(r){return r.json()}).then(function(d){
+  if(!d||!d.ok){setU(null);return need((d&&d.error)||'열쇠가 다릅니다')}
+  D=d;document.body.classList.remove('need');draw()
+ }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — ↻ 를 눌러 다시'})}
+document.getElementById('save').onclick=function(){
+ var v=document.getElementById('u').value.trim();
+ if(!/^https:\/\/script\.google\.com\/macros\/s\/[^?]+\/exec\?(.*&)?dash=[^&]+/.test(v))return need('주소 모양이 달라요 — …/exec?dash=… 를 통째로');
+ setU(v.replace(/&json=1/,''));load()};
+document.getElementById('re').onclick=load;
+document.getElementById('reset').onclick=function(){setU(null);need('')};
+load();
+</script></body></html>
