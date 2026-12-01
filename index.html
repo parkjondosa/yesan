@@ -23,6 +23,8 @@ h1{margin:0;font-size:24px}h2{margin:0 0 8px;font-size:17px}
 .tk{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
 th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.m{color:var(--muted);font-size:12px}
+/* v5.9 저축·이익잉여금 작은 원 (12/2 본인 — 숫자 없이 왼쪽에 동그랗게) */
+.kp{display:flex;gap:14px;align-items:center;margin-bottom:8px}.kp>div:last-child{min-width:0}.pie{flex:none;width:64px;height:64px;border-radius:50%;background:var(--line);-webkit-mask:radial-gradient(circle,transparent 51%,#000 52%);mask:radial-gradient(circle,transparent 51%,#000 52%)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 /* v5.2 가로 모드 (11/28 본인 — "왼쪽 예산 줄을 누르면 오른쪽에 세부 내역") */
 .split{display:grid;gap:14px;min-width:0}
 @media (orientation:landscape) and (min-width:700px){.w{max-width:1280px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.split>.card:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
@@ -38,7 +40,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><p class="take" id="take"></p><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
-<section class="card"><h2>💰 저축 · 이익잉여금</h2><p class="take" id="kpt"></p><p class="note">저축 = 모임통장 · 이익잉여금 = 기업통장에 남은 돈. 저축으로 넘길 돈은 이익잉여금에서 정해요 (12/1 본인).</p><div class="tw"><table><tbody id="kpb"></tbody></table></div><p class="sub" id="kpn"></p></section>
+<section class="card"><h2>💰 저축 · 이익잉여금</h2><div class="kp"><div class="pie" id="kpie" aria-hidden="true"></div><div><p class="take" id="kpt"></p><p class="note">저축 = 모임통장 · 이익잉여금 = 기업통장에 남은 돈. 저축으로 넘길 돈은 이익잉여금에서 정해요 (12/1 본인).</p></div></div><div class="tw"><table><tbody id="kpb"></tbody></table></div><p class="sub" id="kpn"></p></section>
 <section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">90% 넘으면 노랑, 100% 넘으면 빨강. 고정비를 예정대로 딱 낸 줄은 뺍니다.</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
@@ -82,12 +84,13 @@ function draw(){
   S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=x.item;[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
   document.getElementById('san').textContent='검산: '+S2.note}
  var kpb=document.getElementById('kpb');kpb.replaceChildren();var K=D.keep;
- function kr(a,b,c){var r=kpb.insertRow();r.insertCell().textContent=a;var n=r.insertCell();n.className='n';n.textContent=b;var m=r.insertCell();m.className='m';m.textContent=c||''}
+ function kr(a,b,c,k){var r=kpb.insertRow(),h=r.insertCell();if(k){var d=el('span','dot');d.style.background=k;h.append(d)}h.append(a);var n=r.insertCell();n.className='n';n.textContent=b;var m=r.insertCell();m.className='m';m.textContent=c||''}
  if(!K){document.getElementById('kpt').textContent='저축 자료를 못 읽었어요.'}else{
   var R=K.retained,B0=R.base,mo=K.moim.balance||0,left=B0?B0.base+R.net:null;
   document.getElementById('kpt').innerHTML='';var tb=el('b',null,'저축 '+f(mo)+'원 · 이익잉여금 '+(left==null?'—':f(left)+'원'));document.getElementById('kpt').append(tb);
-  kr('저축 (모임통장)',f(mo)+'원','이번 달 넣은 것 '+f(K.moim.month)+'원');
-  kr('이익잉여금 (기업통장)',left==null?'—':f(left)+'원',left==null?'기준값이 아직 없어요':'이번 달 치는 어림 · 월말에 확정 · 여기서 저축으로 넘길 돈을 정함');
+  var pv=Math.max(mo,0),lv=Math.max(left||0,0),pie=document.getElementById('kpie');pie.style.background=(pv+lv)>0?'conic-gradient(var(--ok) 0 '+(pv/(pv+lv)*100).toFixed(1)+'%,var(--bar) 0)':'var(--line)';
+  kr('저축 (모임통장)',f(mo)+'원','이번 달 넣은 것 '+f(K.moim.month)+'원','var(--ok)');
+  kr('이익잉여금 (기업통장)',left==null?'—':f(left)+'원',left==null?'기준값이 아직 없어요':'이번 달 치는 어림 · 월말에 확정 · 여기서 저축으로 넘길 돈을 정함','var(--bar)');
   document.getElementById('kpn').textContent=''}
 }
 
