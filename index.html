@@ -39,7 +39,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <p class="note">지금 쓰는 예산판 주소(…/exec?dash=…)를 붙여 넣어 주세요. 이 폰에만 저장돼요.</p>
 <p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
-<header><h1>가계부 예산판</h1><p class="take" id="take"></p><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
+<header><h1>가계부 예산판</h1><div class="kp" style="margin:6px 0 0"><div class="pie" id="tpie" aria-hidden="true"></div><p class="take" id="take"></p></div><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
 <section class="card"><h2>💰 저축 · 이익잉여금</h2><div class="kp"><div class="pie" id="kpie" aria-hidden="true"></div><div><p class="take" id="kpt"></p><p class="note">저축 = 모임통장 · 이익잉여금 = 기업통장에 남은 돈. 저축으로 넘길 돈은 이익잉여금에서 정해요 (12/1 본인).</p></div></div><div class="tw"><table><tbody id="kpb"></tbody></table></div><p class="sub" id="kpn"></p></section>
 <section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">90% 넘으면 노랑, 100% 넘으면 빨강. 고정비를 예정대로 딱 낸 줄은 뺍니다.</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
@@ -53,6 +53,7 @@ function warn(r){return r.budget>0&&r.spent/r.budget>=0.9&&!(r.kind==='고정'&&
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function draw(){
  var B=0,S=0;D.rows.forEach(function(r){B+=r.budget;S+=r.spent});
+ var tu=B?Math.min(S/B*100,100):0,tc=S>B?'var(--bad)':S>=B*0.9?'var(--warn)':'var(--bar)';document.getElementById('tpie').style.background=B?'conic-gradient('+tc+' 0 '+tu.toFixed(1)+'%,var(--line) 0)':'var(--line)';
  document.getElementById('take').textContent=D.month.slice(5)+'월 예산 '+f(B)+'원 중 '+f(S)+'원('+(B?(S/B*100).toFixed(1):0)+'%)을 썼고, 남은 돈은 '+f(B-S)+'원이에요.';
  document.getElementById('at').textContent='시트에서 바로 읽음 · '+D.at;
  var al=document.getElementById('al');al.replaceChildren();
