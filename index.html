@@ -38,6 +38,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><p class="take" id="take"></p><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
+<section class="card"><h2>🏦 저축 · 이익잉여금</h2><p class="note">모임통장은 쓴 돈이 아니라 모은 돈이라 예산에 넣지 않아요. 이익잉여금은 예산보다 더 벌어 기업통장에 남은 돈이에요.</p><div class="tw"><table><tbody id="kpb"></tbody></table></div><p class="sub" id="kpn"></p></section>
 <section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">90% 넘으면 노랑, 100% 넘으면 빨강. 고정비를 예정대로 딱 낸 줄은 뺍니다.</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
@@ -80,6 +81,18 @@ function draw(){
   document.getElementById('sat').textContent='지금 쌓인 돈 '+f(S2.left)+'원 · 매달 '+f(S2.monthly)+'원씩';
   S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=x.item;[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
   document.getElementById('san').textContent='검산: '+S2.note}
+ var kpb=document.getElementById('kpb');kpb.replaceChildren();var K=D.keep,mm=D.month.slice(5).replace(/^0/,'')+'월';
+ function kr(a,b,c,bold){var r=kpb.insertRow(),x=r.insertCell();x.textContent=a;if(bold)x.style.fontWeight='700';var n=r.insertCell();n.className='n';n.textContent=b;if(bold)n.style.fontWeight='700';var m=r.insertCell();m.className='m';m.textContent=c||''}
+ if(!K){kr('저축 자료를 못 읽었어요','','')}else{
+  var R=K.retained,B0=R.base;
+  kr('💰 모임통장 (저축)',K.moim.balance==null?'—':f(K.moim.balance)+'원',K.moim.checkedOn?K.moim.checkedOn.slice(5).replace('-','/')+' 확인한 잔고 + 그 뒤 넣은 것':'',true);
+  kr('　└ '+mm+'에 넣은 것',f(K.moim.month)+'원','');
+  kr('📈 이익잉여금 (지금 어림)',B0?f(B0.base+R.net)+'원':'—',B0?'월말에 확정':'기준값이 아직 없어요',true);
+  if(B0)kr('　└ 지난 마감까지',f(B0.base)+'원',B0.asOf.slice(5).replace('-','/')+(B0.note?' · '+B0.note:''));
+  kr('　└ '+mm+' 번 돈',f(R.income)+'원','');
+  kr('　└ '+mm+' 쓴 돈','−'+f(R.spent)+'원','모임통장·현금인출은 빼고');
+  kr('　└ 모임통장으로 옮김','−'+f(R.moim)+'원','');
+  document.getElementById('kpn').textContent='저축 합계(어림) '+f((K.moim.balance||0)+(B0?B0.base+R.net:0))+'원 = 모임통장 + 이익잉여금'}
 }
 
 var KEY='budgetDashUrl';
