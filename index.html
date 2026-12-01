@@ -43,7 +43,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
 <section class="card"><h2>💸 예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈이에요 — 예산을 잡지 않은 줄(경조사·보험·특별 지출 등)로 나간 돈. 저축(모임통장)으로 옮긴 돈·돌려받는 돈·계좌 이동은 뺍니다 (12/1 본인).</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th>메모</th><th>금액</th></tr></thead><tbody id="svb"></tbody></table></div></section>
-<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요.</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><p class="sub" id="san"></p></section>
+<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요. 분납으로 보낸 돈은 이미 나간 돈이에요 — 저축·이익잉여금에 세지 않아요 (12/1 본인).</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><p class="sub" id="san"></p></section>
 </div></div>
 <script>
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
