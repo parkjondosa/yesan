@@ -65,7 +65,8 @@ function draw(){
   e.style.width=Math.min(100,p*100)+'%';e.style.background=c;var q=document.getElementById('wp');q.textContent=(p*100).toFixed(1)+'%';q.style.color=c})();
  var B=0,S=0;D.rows.forEach(function(r){B+=r.budget;S+=r.spent});
  var tu=B?Math.min(S/B*100,100):0,tc=S>B?'var(--bad)':S>=B*0.9?'var(--warn)':'var(--bar)';var tb=document.getElementById('tbar');tb.style.width=tu.toFixed(1)+'%';tb.style.background=tc;var tp=document.getElementById('tpct');tp.textContent=(B?(S/B*100).toFixed(1):0)+'%';tp.style.color=tc;
- document.getElementById('take').textContent=D.month.slice(5)+'월 예산 '+f(B)+'원 중 '+f(S)+'원('+(B?(S/B*100).toFixed(1):0)+'%)을 썼고, 남은 돈은 '+f(B-S)+'원이에요.';
+ (function(){var tk=document.getElementById('take'),cv=function(x,c){var e=el('b',null,x);e.style.color=c;return e};tk.replaceChildren();
+  tk.append(D.month.slice(5)+'월 예산 ',cv(f(B)+'원','var(--fg)'),' 중 ',cv(f(S)+'원('+(B?(S/B*100).toFixed(1):0)+'%)',tc),'을 썼고, 남은 돈은 ',cv(f(B-S)+'원',B-S>=0?'var(--ok)':'var(--bad)'),'이에요.')})();
  document.getElementById('at').textContent='시트에서 바로 읽음 · '+D.at;
  var al=document.getElementById('al');al.replaceChildren();
  var hits=D.rows.filter(warn).sort(function(a,b){return b.spent/b.budget-a.spent/a.budget});
@@ -75,10 +76,14 @@ function draw(){
  var rows=D.rows.slice().sort(function(a,b){return b.spent/b.budget-a.spent/a.budget}),mx=1.2;
  rows.forEach(function(r){mx=Math.max(mx,r.spent/r.budget)});
  rows.forEach(function(r){var p=r.spent/r.budget,b=el('button','row'+(sel===r.item?' on':''));b.type='button';
-  var t=el('div','top');t.append(el('span',null,r.item),el('span',null,(p*100).toFixed(1)+'%'));
-  var tr=el('div','tr'),fi=el('div','fi');fi.style.width=Math.min(100,p/mx*100)+'%';fi.style.background=p>=1?'var(--bad)':warn(r)?'var(--warn)':'var(--bar)';tr.append(fi);
+  var cc=p>=1?'var(--bad)':warn(r)?'var(--warn)':'var(--bar)',pc=el('span',null,(p*100).toFixed(1)+'%');pc.style.color=cc;pc.style.fontWeight='700';
+  var t=el('div','top');t.append(el('span',null,r.item),pc);
+  var tr=el('div','tr'),fi=el('div','fi');fi.style.width=Math.min(100,p/mx*100)+'%';fi.style.background=cc;tr.append(fi);
   [0.9,1].forEach(function(v){var k=el('div','tk');k.style.left=(v/mx*100)+'%';tr.append(k)});
-  b.append(t,tr,el('div','sub','예산 '+f(r.budget)+' · 쓴 것 '+f(r.spent)+' · '+(r.budget-r.spent>=0?'남은 것 '+f(r.budget-r.spent):f(r.spent-r.budget)+' 넘음')));
+  var sb=el('div','sub'),cv=function(x,c){var e=el('b',null,x);e.style.color=c;return e};
+  sb.append('예산 ',cv(f(r.budget),'var(--fg)'),' · 쓴 것 ',cv(f(r.spent),cc),' · ');
+  if(r.budget-r.spent>=0)sb.append('남은 것 ',cv(f(r.budget-r.spent),'var(--ok)'));else sb.append(cv(f(r.spent-r.budget),'var(--bad)'),' 넘음');
+  b.append(t,tr,sb);
   b.onclick=function(){sel=sel===r.item?null:r.item;draw();if(sel&&!matchMedia('(orientation:landscape) and (min-width:700px)').matches)document.getElementById('st').scrollIntoView({behavior:'smooth',block:'start'})};bars.append(b)});
  document.getElementById('st').textContent=sel?sel+' — 이번 달 거래 (같은 줄을 다시 누르면 접혀요)':'이번 달 거래';
  var tb=document.getElementById('tb');tb.replaceChildren();
