@@ -28,6 +28,8 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.2 가로 모드 (11/28 본인 — "왼쪽 예산 줄을 누르면 오른쪽에 세부 내역") */
 .split{display:grid;gap:14px;min-width:0}
 @media (orientation:landscape) and (min-width:700px){.w{max-width:1280px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.split>.card:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
+/* v5.13 분납 목표 막대 (12/5 본인) */
+.sg{display:grid;gap:8px;margin:12px 0 4px}.sg .gl{margin-top:0;grid-template-columns:7.5em 1fr 3.6em}.sg .gl b{text-align:right}.sg .gt{border-top:1px solid var(--line);padding-top:8px;color:var(--text);font-weight:700}
 /* v5.12 맨 위 잔고 카드 (12/5 본인) */
 .wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
 
@@ -48,7 +50,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="note">눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
 <section class="card"><h2>💸 예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈이에요 — 예산을 잡지 않은 줄(경조사·보험·특별 지출 등)로 나간 돈. 저축(모임통장)으로 옮긴 돈·돌려받는 돈·계좌 이동은 뺍니다 (12/1 본인).</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th>메모</th><th>금액</th></tr></thead><tbody id="svb"></tbody></table></div></section>
-<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요. 분납으로 보낸 돈은 이미 나간 돈이에요 — 저축·이익잉여금에 세지 않아요 (12/1 본인).</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><p class="sub" id="san"></p></section>
+<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요. 분납으로 보낸 돈은 이미 나간 돈이에요 — 저축·이익잉여금에 세지 않아요 (12/1 본인).</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
 </div></div>
 <script>
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
@@ -90,7 +92,13 @@ function draw(){
  if(!S2){document.getElementById('sat').textContent='분납 장부를 못 읽었어요.'}else{
   document.getElementById('sat').textContent='지금 쌓인 돈 '+f(S2.left)+'원 · 매달 '+f(S2.monthly)+'원씩';
   S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=x.item;[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
-  document.getElementById('san').textContent='검산: '+S2.note}
+  var sg=document.getElementById('sag');sg.replaceChildren();var G=S2.goal||{},tl=0,tg=0;
+  function bar(nm,l,g,cls){var p=g>0?Math.max(l,0)/g:0,c=p>=1?'#3ddc5f':p>=.9?'#58a6ff':p>=.5?'#e3b341':p>=.3?'#f0883e':'#ff3b5c';
+   var w=el('div','gl'+(cls?' '+cls:'')),t=el('div','tr'),fi=el('div','fi');fi.style.width=Math.min(100,p*100)+'%';fi.style.background=c;t.append(fi);
+   var lb=el('span',null,nm);lb.title=f(l)+' / '+f(g)+'원';var b=el('b',null,(p*100).toFixed(1)+'%');b.style.color=c;w.append(lb,t,b);sg.append(w)}
+  S2.rows.forEach(function(x){var g=G[x.item];if(!g)return;tl+=Math.max(x.left||0,0);tg+=g;bar(x.item.replace('K7 ',''),x.left||0,g)});
+  if(tg)bar('전체',tl,tg,'gt');
+  document.getElementById('san').textContent='막대 = 남은 돈 ÷ 다음에 낼 목돈(100%) · 실제 넣은 금액·이자·쓴 돈대로 움직여요. 검산: '+S2.note}
  var kpb=document.getElementById('kpb');kpb.replaceChildren();var K=D.keep;
  function kr(a,b,c,k){var r=kpb.insertRow(),h=r.insertCell();if(k){var d=el('span','dot');d.style.background=k;h.append(d)}h.append(a);var n=r.insertCell();n.className='n';n.textContent=b;var m=r.insertCell();m.className='m';m.textContent=c||''}
  if(!K){document.getElementById('kpt').textContent='저축 자료를 못 읽었어요.'}else{
