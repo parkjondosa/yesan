@@ -6,6 +6,8 @@
 
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
+/* v5.32 숫자 칸 머리글도 오른쪽 맞춤 (12/6 본인 스크린샷) */
+th.n{text-align:right}
 /* v5.31 분납 표 줄바꿈 없음 · 내용 이모지 뺌 (12/6 본인) */
 table:has(#sab) th,table:has(#sab) td{white-space:nowrap;padding-left:2px;padding-right:2px}
 /* v5.30 제목 이모지 뺌 · 누르는 곳 44px · 메모 14px (12/6 본인 — unslop 검사) */
@@ -60,9 +62,9 @@ body.need #main{display:none}body.need #setup{display:block}
 <section class="card"><h2>이번 주 저축</h2><div id="wk"></div></section>
 <section class="card"><h2>90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="take" id="take"></p><div class="gl" style="grid-template-columns:1fr auto;margin:0 0 12px"><div class="tr" style="height:14px;border-radius:7px"><div class="fi" id="tbar" style="border-radius:7px"></div></div><b id="tpct"></b></div><p class="note">예산 (쓴 / 남은) · 누르면 거래</p><div class="bars" id="bars"></div></section>
-<section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
+<section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th class="n">금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
 <section class="card"><h2>예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈 · 누르면 메모</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="svb"></tbody></table></div></section>
-<section class="card"><h2>분납 적립금</h2><p class="note">이미 나간 돈 · 저축에 안 셈</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
+<section class="card"><h2>분납 적립금</h2><p class="note">이미 나간 돈 · 저축에 안 셈</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th class="n">월 적립</th><th class="n">쌓인 것</th><th class="n">쓴 것</th><th class="n">남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
 </div></div>
 <script>
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
