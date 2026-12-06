@@ -6,6 +6,8 @@
 
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
+/* v5.31 분납 표 줄바꿈 없음 · 내용 이모지 뺌 (12/6 본인) */
+table:has(#sab) th,table:has(#sab) td{white-space:nowrap;padding-left:2px;padding-right:2px}
 /* v5.30 제목 이모지 뺌 · 누르는 곳 44px · 메모 14px (12/6 본인 — unslop 검사) */
 /* v5.29 언제나 다크 (12/6 본인 — 「내가 항상 다크모드로 본다는 걸 기본값으로」) · 폰 설정과 상관없이 */
 :root{color-scheme:dark;--bg:#12151c;--panel:#1b1f29;--fg:#e8eaf0;--muted:#98a1b3;--line:#2c3240;--bar:#6c95ee;--warn:#e0a92a;--bad:#ef6b6b;--ok:#4cbf83}
@@ -107,7 +109,7 @@ function draw(){
  var sab=document.getElementById('sab');sab.replaceChildren();var S2=D.save;
  if(!S2){document.getElementById('sat').textContent='분납 장부를 못 읽었어요.'}else{
   document.getElementById('sat').textContent='지금 쌓인 돈 '+f(S2.left)+'원 · 매달 '+f(S2.monthly)+'원씩';
-  S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=x.item;[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
+  S2.rows.forEach(function(x){var r=sab.insertRow();r.insertCell().textContent=String(x.item).replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u,'');[x.monthly,x.saved,x.used,x.left].forEach(function(v){var c=r.insertCell();c.className='n';c.textContent=f(v||0)})});
   var sg=document.getElementById('sag');sg.replaceChildren();var G=S2.goal||{},tl=0,tg=0;
   function bar(nm,l,g,cls){var p=g>0?Math.max(l,0)/g:0,c=p>=1?'#3ddc5f':p>=.9?'#58a6ff':p>=.5?'#e3b341':p>=.3?'#f0883e':'#ff3b5c';
    var w=el('div','gl'+(cls?' '+cls:'')),t=el('div','tr'),fi=el('div','fi');fi.style.width=Math.min(100,p*100)+'%';fi.style.background=c;t.append(fi);
@@ -120,7 +122,7 @@ function draw(){
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
   var C_N='var(--bad)',C_E='var(--warn)',C_D='var(--ok)',done=W.done||0,ok=done>0,est=Math.max(W.est,0);
   box.append(el('p','sub',md(W.payday)+' 주급 '+f(W.pay)+'원 · '+md(W.until)+'까지'));
-  var hv=el('div','wv');var hb=el('b',null,f(ok?done:W.est)+'원');hb.style.color=ok?C_D:C_E;hv.append(el('span',null,ok?'✅ 저축 확정':'💭 저축 예상 가능'),hb);box.append(hv);
+  var hv=el('div','wv');var hb=el('b',null,f(ok?done:W.est)+'원');hb.style.color=ok?C_D:C_E;hv.append(el('span',null,ok?'저축 확정':'저축 예상 가능'),hb);box.append(hv);
   if(ok){var t=el('p','sub',W.done>=W.est?'예상 가능 '+f(W.est)+'원 — 다 넣었어요':'예상 가능 '+f(W.est)+'원 중 '+f(W.est-done)+'원 더 넣을 수 있어요');box.append(t)}
   //  가로 막대: 기업통장 = 꼭 나갈 돈(빨강) + 넣은 것(초록) + 아직 넣을 수 있는 것(노랑)
   var tot=Math.max(W.biz,W.need+est,1),bar=el('div','wbar');
