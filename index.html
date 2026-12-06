@@ -6,6 +6,8 @@
 
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
+/* v5.33 표·줄 글자 끝을 제목 끝과 맞춤 (12/6 본인 — 「표제목들과 금액이 정렬 안 된 것 같은데」) */
+th:first-child,td:first-child{padding-left:0!important}th:last-child,td:last-child{padding-right:0!important}.bars .row{margin:0 -10px}
 /* v5.32 숫자 칸 머리글도 오른쪽 맞춤 (12/6 본인 스크린샷) */
 th.n{text-align:right}
 /* v5.31 분납 표 줄바꿈 없음 · 내용 이모지 뺌 (12/6 본인) */
