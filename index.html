@@ -6,6 +6,7 @@
 
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
+/* v5.30 제목 이모지 뺌 · 누르는 곳 44px · 메모 14px (12/6 본인 — unslop 검사) */
 /* v5.29 언제나 다크 (12/6 본인 — 「내가 항상 다크모드로 본다는 걸 기본값으로」) · 폰 설정과 상관없이 */
 :root{color-scheme:dark;--bg:#12151c;--panel:#1b1f29;--fg:#e8eaf0;--muted:#98a1b3;--line:#2c3240;--bar:#6c95ee;--warn:#e0a92a;--bad:#ef6b6b;--ok:#4cbf83}
 *{box-sizing:border-box}html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
@@ -17,13 +18,13 @@ h1{margin:0;font-size:24px}h2{margin:0 0 8px;font-size:17px}
 .al{list-style:none;margin:0;padding:0;display:grid;gap:6px}.al li{display:grid;grid-template-columns:5.2em auto 1fr;gap:8px;align-items:baseline}.al .pill{text-align:center}
 .pill{font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px}.pill.pb{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}.pill.pw{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .sub{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.bars{display:grid;gap:6px}.row{all:unset;display:grid;gap:4px;padding:6px 8px;border-radius:8px;cursor:pointer}
+.bars{display:grid;gap:6px}.row{all:unset;display:grid;gap:4px;padding:8px 10px;border-radius:8px;cursor:pointer}
 .row:hover,.row.on{background:color-mix(in srgb,var(--fg) 7%,transparent)}.row:focus-visible{outline:2px solid var(--bar)}
 .top{display:flex;justify-content:space-between;gap:8px}.top span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
 .tr{position:relative;height:10px;border-radius:5px;background:var(--line)}.fi{position:absolute;inset:0 auto 0 0;border-radius:5px}
 .tk{position:absolute;top:-3px;bottom:-3px;width:1px;background:var(--muted)}
 .tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.m{color:var(--muted);font-size:12px}
+th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}td.m{color:var(--muted);font-size:14px}
 /* v5.9 저축·이익잉여금 작은 원 (12/2 본인 — 숫자 없이 왼쪽에 동그랗게) */
 .kp{display:flex;gap:14px;align-items:center;margin-bottom:8px}.kp>div:last-child{min-width:0}.pie{flex:none;width:64px;height:64px;border-radius:50%;background:var(--line);-webkit-mask:radial-gradient(circle,transparent 51%,#000 52%);mask:radial-gradient(circle,transparent 51%,#000 52%)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;vertical-align:middle}
 /* v5.2 가로 모드 (11/28 본인 — "왼쪽 예산 줄을 누르면 오른쪽에 세부 내역") */
@@ -34,7 +35,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 .card::after{content:'';position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:1px solid rgba(170,177,191,.45);border-bottom:1px solid rgba(170,177,191,.45);border-bottom-right-radius:12px;pointer-events:none}
 .card{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.card::after{border-color:rgba(154,161,173,.35)}
 /* v5.20 예산 밖 지출 메모 펼치기 */
-.nw{white-space:nowrap}.svr{cursor:pointer}.svm{color:var(--muted);font-size:13px;white-space:nowrap}.svd td{color:var(--muted);font-size:13px;padding:2px 0 10px;border-top:none}
+.nw{white-space:nowrap}.svr{cursor:pointer}.svm{color:var(--muted);font-size:14px;white-space:nowrap}.svr td{padding-top:11px;padding-bottom:11px}.svd td{color:var(--muted);font-size:14px;padding:2px 0 10px;border-top:none}
 /* v5.15 이번 주 저축 */
 .wv{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:17px}.wv b{font-size:24px;font-variant-numeric:tabular-nums}.wbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:10px 0 4px}.wbar>div{height:100%;box-sizing:border-box}.wbar>div+div{border-left:2px solid var(--panel)}.wtab{width:100%;border-collapse:collapse;font-size:15px}.wtab td{padding:5px 0}.wtab td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.wtab .wsub td{font-size:13px;color:var(--muted);padding:2px 0}.wtab .wsub td.n{font-weight:400}.wtab .wtop td{border-top:1px solid var(--line);padding-top:8px}
 /* v5.13 분납 목표 막대 (12/5 본인) */
@@ -42,7 +43,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.12 맨 위 잔고 카드 (12/5 본인) */
 .wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
 
-.bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{font:inherit;font-size:13px;padding:4px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
+.bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
 #setup{display:none}#setup input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 8px}
 .err{color:var(--bad);font-size:13px;margin:0 0 6px}
 #main{display:grid;gap:14px;min-width:0}
@@ -54,12 +55,12 @@ body.need #main{display:none}body.need #setup{display:block}
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
 <section class="card wcard"><div class="wl"><div class="wr"><span>기업통장</span><b id="wb"></b></div><div class="wr"><span>저축(모임통장)</span><b id="wm" style="color:#e3b341"></b></div><div class="wr"><span>현금</span><b id="wc"></b></div><div class="wr wt"><span>총잔고</span><b id="wt"></b></div></div><div class="gl"><span>저축목표 1,000만</span><div class="tr"><div class="fi" id="wg"></div></div><b id="wp"></b></div></section>
-<section class="card"><h2>🗓 이번 주 저축</h2><div id="wk"></div></section>
-<section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
+<section class="card"><h2>이번 주 저축</h2><div id="wk"></div></section>
+<section class="card"><h2>90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="take" id="take"></p><div class="gl" style="grid-template-columns:1fr auto;margin:0 0 12px"><div class="tr" style="height:14px;border-radius:7px"><div class="fi" id="tbar" style="border-radius:7px"></div></div><b id="tpct"></b></div><p class="note">예산 (쓴 / 남은) · 누르면 거래</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
-<section class="card"><h2>💸 예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈 · 누르면 메모</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="svb"></tbody></table></div></section>
-<section class="card"><h2>🏦 분납 적립금</h2><p class="note">이미 나간 돈 · 저축에 안 셈</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
+<section class="card"><h2>예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈 · 누르면 메모</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="svb"></tbody></table></div></section>
+<section class="card"><h2>분납 적립금</h2><p class="note">이미 나간 돈 · 저축에 안 셈</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
 </div></div>
 <script>
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
