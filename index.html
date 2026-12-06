@@ -53,11 +53,11 @@ body.need #main{display:none}body.need #setup{display:block}
 <header><h1>가계부 예산판</h1><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
 <section class="card wcard"><div class="wl"><div class="wr"><span>기업통장</span><b id="wb"></b></div><div class="wr"><span>저축(모임통장)</span><b id="wm" style="color:#e3b341"></b></div><div class="wr"><span>현금</span><b id="wc"></b></div><div class="wr wt"><span>총잔고</span><b id="wt"></b></div></div><div class="gl"><span>저축목표 1,000만</span><div class="tr"><div class="fi" id="wg"></div></div><b id="wp"></b></div></section>
 <section class="card"><h2>🗓 이번 주 저축</h2><div id="wk"></div></section>
-<section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">90% 넘으면 노랑, 100% 넘으면 빨강. 고정비를 예정대로 딱 낸 줄은 뺍니다.</p><ul class="al" id="al"></ul></section>
-<div class="split"><section class="card"><h2>항목별 사용률</h2><p class="take" id="take"></p><div class="gl" style="grid-template-columns:1fr auto;margin:0 0 12px"><div class="tr" style="height:14px;border-radius:7px"><div class="fi" id="tbar" style="border-radius:7px"></div></div><b id="tpct"></b></div><p class="note">예산 (쓴 금액 / 남은 금액) · 눈금은 90%·100%. 줄을 누르면 그 항목 거래가 나와요 (가로로 돌리면 오른쪽에).</p><div class="bars" id="bars"></div></section>
+<section class="card"><h2>🚨 90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
+<div class="split"><section class="card"><h2>항목별 사용률</h2><p class="take" id="take"></p><div class="gl" style="grid-template-columns:1fr auto;margin:0 0 12px"><div class="tr" style="height:14px;border-radius:7px"><div class="fi" id="tbar" style="border-radius:7px"></div></div><b id="tpct"></b></div><p class="note">예산 (쓴 / 남은) · 누르면 거래</p><div class="bars" id="bars"></div></section>
 <section class="card"><h2 id="st"></h2><div class="tw"><table><thead><tr><th>날짜</th><th>상대</th><th>메모</th><th>금액</th></tr></thead><tbody id="tb"></tbody></table></div></section></div>
-<section class="card"><h2>💸 예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈이에요 — 예산을 잡지 않은 줄(경조사·보험·특별 지출 등)로 나간 돈. 저축(모임통장)으로 옮긴 돈·돌려받는 돈·계좌 이동은 뺍니다 (12/1 본인).</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="svb"></tbody></table></div></section>
-<section class="card"><h2>🏦 분납 적립금</h2><p class="note">분납통장에 계정별로 쌓인 것 · 쓴 것 · 남은 것이에요. 분납으로 보낸 돈은 이미 나간 돈이에요 — 저축·이익잉여금에 세지 않아요 (12/1 본인).</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
+<section class="card"><h2>💸 예산 밖 지출</h2><p class="note">이익잉여금에서 쓴 돈 · 누르면 메모</p><p class="take" id="svt"></p><div class="tw"><table><thead><tr><th>날짜</th><th>항목</th><th class="n">금액</th><th>메모</th></tr></thead><tbody id="svb"></tbody></table></div></section>
+<section class="card"><h2>🏦 분납 적립금</h2><p class="note">이미 나간 돈 · 저축에 안 셈</p><p class="take" id="sat"></p><div class="tw"><table><thead><tr><th>계정</th><th>월 적립</th><th>쌓인 것</th><th>쓴 것</th><th>남은 것</th></tr></thead><tbody id="sab"></tbody></table></div><div class="sg" id="sag"></div><p class="sub" id="san"></p></section>
 </div></div>
 <script>
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
@@ -72,7 +72,7 @@ function draw(){
  var tu=B?Math.min(S/B*100,100):0,tc=S>B?'var(--bad)':S>=B*0.9?'var(--warn)':'var(--bar)';var tb=document.getElementById('tbar');tb.style.width=tu.toFixed(1)+'%';tb.style.background=tc;var tp=document.getElementById('tpct');tp.textContent=(B?(S/B*100).toFixed(1):0)+'%';tp.style.color=tc;
  (function(){var tk=document.getElementById('take'),cv=function(x,c){var e=el('b',null,x);e.style.color=c;return e};tk.replaceChildren();
   tk.append(D.month.slice(5)+'월 예산 ',cv(f(B)+'원','var(--fg)'),' 중 ',cv(f(S)+'원('+(B?(S/B*100).toFixed(1):0)+'%)',tc),'을 썼고, 남은 돈은 ',cv(f(B-S)+'원',B-S>=0?'var(--ok)':'var(--bad)'),'이에요.')})();
- document.getElementById('at').textContent='시트에서 바로 읽음 · '+D.at;
+ document.getElementById('at').textContent=D.at;
  var al=document.getElementById('al');al.replaceChildren();
  var hits=D.rows.filter(warn).sort(function(a,b){return b.spent/b.budget-a.spent/a.budget});
  if(!hits.length)al.append(el('li',null,'✅ 90% 넘은 줄이 없어요.'));
@@ -111,18 +111,18 @@ function draw(){
    var lb=el('span',null,nm);lb.title=f(l)+' / '+f(g)+'원';var b=el('b',null,(p*100).toFixed(1)+'%');b.style.color=c;w.append(lb,t,b);sg.append(w)}
   S2.rows.forEach(function(x){var g=G[x.item];if(!g)return;tl+=Math.max(x.left||0,0);tg+=g;bar(x.item.replace('K7 ',''),x.left||0,g)});
   if(tg)bar('전체',tl,tg,'gt');
-  document.getElementById('san').textContent='막대 = 남은 돈 ÷ 다음에 낼 목돈(100%) · 실제 넣은 금액·이자·쓴 돈대로 움직여요. 검산: '+S2.note}
+  document.getElementById('san').textContent='막대 = 남은 돈 ÷ 다음 목돈'}
  (function(){var W=D.week,box=document.getElementById('wk');box.replaceChildren();
-  if(!W){box.append(el('p','sub','주급이 들어오면 여기에 이번 주 저축 가능 금액이 떠요.'));return}
+  if(!W){box.append(el('p','sub','주급 들어오면 떠요'));return}
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
   var C_N='var(--bad)',C_E='var(--warn)',C_D='var(--ok)',done=W.done||0,ok=done>0,est=Math.max(W.est,0);
-  box.append(el('p','sub',md(W.payday)+' 주급 '+f(W.pay)+'원 기준 · '+md(W.until)+'까지'));
+  box.append(el('p','sub',md(W.payday)+' 주급 '+f(W.pay)+'원 · '+md(W.until)+'까지'));
   var hv=el('div','wv');var hb=el('b',null,f(ok?done:W.est)+'원');hb.style.color=ok?C_D:C_E;hv.append(el('span',null,ok?'✅ 저축 확정':'💭 저축 예상 가능'),hb);box.append(hv);
   if(ok){var t=el('p','sub',W.done>=W.est?'예상 가능 '+f(W.est)+'원 — 다 넣었어요':'예상 가능 '+f(W.est)+'원 중 '+f(W.est-done)+'원 더 넣을 수 있어요');box.append(t)}
   //  가로 막대: 기업통장 = 꼭 나갈 돈(빨강) + 넣은 것(초록) + 아직 넣을 수 있는 것(노랑)
   var tot=Math.max(W.biz,W.need+est,1),bar=el('div','wbar');
   [[W.need,C_N],[Math.min(done,est),C_D],[Math.max(est-done,0),C_E]].forEach(function(x){if(x[0]<=0)return;var s=el('div');s.style.width=(x[0]/tot*100)+'%';s.style.background=x[1];bar.append(s)});
-  box.append(bar);box.append(el('p','sub','막대 = 기업통장 '+f(W.biz)+'원 중 · 꼭 나갈 돈 '+(W.need/tot*100).toFixed(0)+'% · 저축 가능 '+(est/tot*100).toFixed(0)+'%'));
+  box.append(bar);box.append(el('p','sub','나갈 돈 '+(W.need/tot*100).toFixed(0)+'% · 저축 가능 '+(est/tot*100).toFixed(0)+'%'));
   var tb=el('table','wtab');function row(k,v,c,dot,cls){var r=tb.insertRow(),a=r.insertCell();if(cls)r.className=cls;if(dot){var d=el('span','dot');d.style.background=dot;a.append(d)}a.append(k);var b=r.insertCell();b.className='n';b.textContent=v;if(c)b.style.color=c}
   row('기업통장',f(W.biz)+'원',null,null,'wtop');
   row('꼭 나갈 돈',f(W.need)+'원',C_N,C_N);
