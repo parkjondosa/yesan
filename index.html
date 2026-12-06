@@ -8,7 +8,7 @@
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
 /* v5.33 표·줄 글자 끝을 제목 끝과 맞춤 (12/6 본인 — 「표제목들과 금액이 정렬 안 된 것 같은데」) */
 th:first-child,td:first-child{padding-left:0!important}th:last-child,td:last-child{padding-right:0!important}.bars .row{margin:0 -10px}
-/* v5.32 숫자 칸 머리글도 오른쪽 맞춤 (12/6 본인 스크린샷) */
+/* v5.34 숫자 칸 머리글은 숫자 한가운데 (12/6 본인 — 「제목은 숫자 가운데 있어야 돼」) */
 th.n{text-align:right}
 /* v5.31 분납 표 줄바꿈 없음 · 내용 이모지 뺌 (12/6 본인) */
 table:has(#sab) th,table:has(#sab) td{white-space:nowrap;padding-left:2px;padding-right:2px}
@@ -72,6 +72,12 @@ body.need #main{display:none}body.need #setup{display:block}
 var D=null,sel=null,f=function(n){return Math.round(n).toLocaleString('ko-KR')};
 function warn(r){return r.budget>0&&r.spent/r.budget>=0.9&&!(r.kind==='고정'&&r.spent===r.budget)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+// v5.34 숫자 칸 머리글을 그 칸 가장 긴 숫자의 한가운데에 놓는다 (12/6 본인 — 「제목은 숫자 가운데 있어야 돼」)
+function heads(){var W=function(e){var g=document.createRange();g.selectNodeContents(e);return g.getBoundingClientRect().width};
+ document.querySelectorAll('th.n').forEach(function(th){var t=th.closest('table'),i=[].indexOf.call(th.parentNode.children,th),w=0,pr=0;
+  t.querySelectorAll('tbody tr').forEach(function(r){var c=r.children[i];if(c&&c.classList.contains('n')&&c.offsetHeight&&c.textContent.trim()){w=Math.max(w,W(c));pr=parseFloat(getComputedStyle(c).paddingRight)}});
+  var sp=th.firstElementChild;if(!sp){sp=document.createElement('span');sp.textContent=th.textContent;th.replaceChildren(sp)}sp.style.position='relative';sp.style.left='0';th.style.textAlign='right';th.style.paddingRight='0';
+  if(!w)return;sp.style.left=(-(pr+(w-W(sp))/2))+'px'})}
 function draw(){
  (function(){var W=D.wallet;if(!W)return;var t=0,g=function(id,v){document.getElementById(id).textContent=v==null?'—':f(v)+'원';if(v!=null)t+=v};
   g('wb',W.biz);g('wm',W.moim);g('wc',W.cash);document.getElementById('wt').textContent=f(t)+'원';
@@ -139,6 +145,7 @@ function draw(){
   if(ok)row('넣은 것',f(done)+'원',C_D,C_D);
   row(ok?'더 넣을 수 있는 것':'저축 예상 가능',f(Math.max(W.est-done,0))+'원',C_E,C_E,'wtop');
   box.append(tb)})();
+ heads();
 }
 
 var KEY='budgetDashUrl';
