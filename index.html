@@ -28,10 +28,10 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.2 가로 모드 (11/28 본인 — "왼쪽 예산 줄을 누르면 오른쪽에 세부 내역") */
 .split{display:grid;gap:14px;min-width:0}
 @media (orientation:landscape) and (min-width:700px){.w{max-width:1280px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.split>.card:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
-/* v5.21 잔고 카드 입체감 (12/6 본인) */
-.wcard{position:relative;box-shadow:5px 5px 8px -2px rgba(0,0,0,.25)}
-.wcard::after{content:'';position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:2px solid #aab1bf;border-bottom:2px solid #aab1bf;border-bottom-right-radius:12px;pointer-events:none}
-@media (prefers-color-scheme:dark){.wcard{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.wcard::after{border-color:#9aa1ad}}
+/* v5.27 모든 카드 입체감 · 오른쪽·아래 밝은 회색 줄 (12/6 본인) */
+.card{position:relative;box-shadow:5px 5px 8px -2px rgba(0,0,0,.25)}
+.card::after{content:'';position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:2px solid #aab1bf;border-bottom:2px solid #aab1bf;border-bottom-right-radius:12px;pointer-events:none}
+@media (prefers-color-scheme:dark){.card{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.card::after{border-color:#9aa1ad}}
 /* v5.20 예산 밖 지출 메모 펼치기 */
 .nw{white-space:nowrap}.svr{cursor:pointer}.svm{color:var(--muted);font-size:13px;white-space:nowrap}.svd td{color:var(--muted);font-size:13px;padding:2px 0 10px;border-top:none}
 /* v5.15 이번 주 저축 */
