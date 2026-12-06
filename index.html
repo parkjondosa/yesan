@@ -99,7 +99,7 @@ function draw(){
  var svb=document.getElementById('svb');svb.replaceChildren();var SV=D.sv||[],st=0;SV.forEach(function(x){st+=x.amount});
  document.getElementById('svt').textContent=SV.length?D.month.slice(5)+'월 '+SV.length+'건 · '+f(st)+'원':'✅ 이번 달은 저축을 건드리지 않았어요.';
  SV.forEach(function(x){var r=svb.insertRow();r.className='svr';r.insertCell().textContent=x.date.slice(5).replace('-','/');var it=r.insertCell();it.className='nw';it.textContent=x.item;var n=r.insertCell();n.className='n';n.textContent=f(x.amount);var m=r.insertCell();m.className='svm';m.textContent=x.memo?'▸ 보기':'';
-  if(!x.memo)return;var d=svb.insertRow();d.className='svd';d.hidden=true;var c=d.insertCell();c.colSpan=4;c.textContent=x.memo;
+  if(!x.memo)return;var d=svb.insertRow();d.className='svd';d.hidden=true;d.insertCell();var c=d.insertCell();c.colSpan=3;c.textContent=x.memo;
   r.onclick=function(){d.hidden=!d.hidden;m.textContent=d.hidden?'▸ 보기':'▾ 접기'}});
  var sab=document.getElementById('sab');sab.replaceChildren();var S2=D.save;
  if(!S2){document.getElementById('sat').textContent='분납 장부를 못 읽었어요.'}else{
