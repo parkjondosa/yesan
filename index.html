@@ -29,8 +29,8 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 .split{display:grid;gap:14px;min-width:0}
 @media (orientation:landscape) and (min-width:700px){.w{max-width:1280px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}.split{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:start}.split>.card:last-child{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto}}
 /* v5.21 잔고 카드 입체감 (12/6 본인) */
-.wcard{box-shadow:0 6px 18px rgba(0,0,0,.18),0 1px 3px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.06);background-image:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.06))}
-@media (prefers-color-scheme:dark){.wcard{box-shadow:0 8px 22px rgba(0,0,0,.55),0 2px 4px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07)}}
+.wcard{box-shadow:5px 5px 8px -2px rgba(0,0,0,.25)}
+@media (prefers-color-scheme:dark){.wcard{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}}
 /* v5.20 예산 밖 지출 메모 펼치기 */
 .nw{white-space:nowrap}.svr{cursor:pointer}.svm{color:var(--muted);font-size:13px;white-space:nowrap}.svd td{color:var(--muted);font-size:13px;padding:2px 0 10px;border-top:none}
 /* v5.15 이번 주 저축 */
