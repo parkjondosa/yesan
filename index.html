@@ -6,7 +6,8 @@
 
 <style>
 :root{--bg:#f6f7f9;--panel:#fff;--fg:#1d2230;--muted:#667085;--line:#e3e6ec;--bar:#3e6fd8;--warn:#c98a00;--bad:#d14343;--ok:#2f8f5b}
-@media (prefers-color-scheme:dark){:root{--bg:#12151c;--panel:#1b1f29;--fg:#e8eaf0;--muted:#98a1b3;--line:#2c3240;--bar:#6c95ee;--warn:#e0a92a;--bad:#ef6b6b;--ok:#4cbf83}}
+/* v5.29 언제나 다크 (12/6 본인 — 「내가 항상 다크모드로 본다는 걸 기본값으로」) · 폰 설정과 상관없이 */
+:root{color-scheme:dark;--bg:#12151c;--panel:#1b1f29;--fg:#e8eaf0;--muted:#98a1b3;--line:#2c3240;--bar:#6c95ee;--warn:#e0a92a;--bad:#ef6b6b;--ok:#4cbf83}
 *{box-sizing:border-box}html{background:var(--bg);min-height:100%}body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
 .w{max-width:760px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;gap:14px}
 h1{margin:0;font-size:24px}h2{margin:0 0 8px;font-size:17px}
@@ -31,7 +32,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.28 모든 카드 입체감 · 오른쪽·아래 밝은 회색 줄 1px·반투명 (12/6 본인) */
 .card{position:relative;box-shadow:5px 5px 8px -2px rgba(0,0,0,.25)}
 .card::after{content:'';position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:1px solid rgba(170,177,191,.45);border-bottom:1px solid rgba(170,177,191,.45);border-bottom-right-radius:12px;pointer-events:none}
-@media (prefers-color-scheme:dark){.card{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.card::after{border-color:rgba(154,161,173,.35)}}
+.card{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.card::after{border-color:rgba(154,161,173,.35)}
 /* v5.20 예산 밖 지출 메모 펼치기 */
 .nw{white-space:nowrap}.svr{cursor:pointer}.svm{color:var(--muted);font-size:13px;white-space:nowrap}.svd td{color:var(--muted);font-size:13px;padding:2px 0 10px;border-top:none}
 /* v5.15 이번 주 저축 */
