@@ -47,7 +47,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.13 분납 목표 막대 (12/5 본인) */
 .sg{display:grid;gap:8px;margin:12px 0 4px}.sg .gl{margin-top:0;grid-template-columns:7.5em 1fr 3.6em}.sg .gl b{text-align:right}.sg .gt{border-top:1px solid var(--line);padding-top:8px;color:var(--text);font-weight:700}
 /* v5.14 8주 그래프 (12/8) */
-.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 4px 0 2px;vertical-align:-1px}#w8 svg{width:100%;height:auto;display:block;margin-top:6px}#w8 text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.w8t{margin-top:10px}.w8r{display:grid;grid-template-columns:1fr 96px 96px;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.w8r span:first-child{color:var(--muted)}.w8r .p{text-align:right;color:var(--bar)}.w8r .s{text-align:right;color:#e3b341}.w8h{border-top:0;font-size:12px}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 4px 0 2px;vertical-align:-1px}#w8 svg{width:100%;height:auto;display:block;margin-top:6px}#w8 text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.w8t{margin-top:10px}.w8r{display:grid;grid-template-columns:1fr 76px 58px 64px;gap:8px;padding:5px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.w8r span:first-child{color:var(--muted)}.w8r .p{text-align:right;color:var(--bar)}.w8r .s{text-align:right;color:#e3b341}.w8h{border-top:0;font-size:12px}
 /* v5.12 맨 위 잔고 카드 (12/5 본인) */
 .wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
 
@@ -147,12 +147,12 @@ function draw(){
   A.forEach(function(x,i){var d=new Date(x.from+'T00:00:00'),lb=n('text',{x:X(i),y:H-B+15,'text-anchor':'middle'});lb.textContent=(d.getMonth()+1)+'/'+d.getDate();sv.append(lb);
    if(i===A.length-1){var c=n('text',{x:X(i),y:H-B+29,'text-anchor':'middle'});c.textContent='이번 주';c.style.fontSize='10px';sv.append(c)}});
   box.append(sv);var P=0,S=0;A.forEach(function(x){P+=x.pay;S+=x.save});
-  //  💰 v5.16 — 그래프 아래 주별 금액: 왼쪽 주급 · 오른쪽 저축 (12/8 본인)
-  var tb=el('div','w8t');var hd=el('div','w8r w8h');hd.append(el('span','',''),el('span','p','주급'),el('span','s','저축'));tb.append(hd);
+  //  💰 v5.18 — 주별 금액: 주급 · 매일 2만 · 주간 저축 (그래프는 합친 하나 · 12/8 본인)
+  var tb=el('div','w8t');var hd=el('div','w8r w8h');hd.append(el('span','',''),el('span','p','주급'),el('span','s','매일 2만'),el('span','s','주간 저축'));tb.append(hd);
   A.slice().reverse().forEach(function(x,i){var d=new Date(x.from+'T00:00:00'),r=el('div','w8r');
-   r.append(el('span','',(i===0?'이번 주 ':'')+(d.getMonth()+1)+'/'+d.getDate()+'~'),el('span','p',x.pay?f(x.pay)+'원':'—'),el('span','s',x.save?f(x.save)+'원':'—'));tb.append(r)});
+   r.append(el('span','',(i===0?'이번 주 ':'')+(d.getMonth()+1)+'/'+d.getDate()+'~'),el('span','p',x.pay?f(x.pay):'—'),el('span','s',x.daily?f(x.daily):'—'),el('span','s',x.weekly?f(x.weekly):'—'));tb.append(r)});
   box.append(tb);
-  document.getElementById('w8t').textContent='8주 합계 · 주급 '+f(P)+'원 · 저축 '+f(S)+'원'+(P?' ('+(S/P*100).toFixed(1)+'%)':'')})();
+  var Dl=0,Wk=0;A.forEach(function(x){Dl+=x.daily||0;Wk+=x.weekly||0});document.getElementById('w8t').textContent='8주 합계 · 주급 '+f(P)+'원 · 저축 '+f(S)+'원 (매일 '+f(Dl)+' + 주간 '+f(Wk)+')'+(P?' · 주급의 '+(S/P*100).toFixed(1)+'%':'')})();
  (function(){var W=D.week,box=document.getElementById('wk');box.replaceChildren();
   if(!W){box.append(el('p','sub','주급 들어오면 떠요'));return}
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
