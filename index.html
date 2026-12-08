@@ -46,6 +46,8 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 .wv{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0;font-size:17px}.wv b{font-size:24px;font-variant-numeric:tabular-nums}.wbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin:10px 0 4px}.wbar>div{height:100%;box-sizing:border-box}.wbar>div+div{border-left:2px solid var(--panel)}.wtab{width:100%;border-collapse:collapse;font-size:15px}.wtab td{padding:5px 0}.wtab td.n{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.wtab .wsub td{font-size:13px;color:var(--muted);padding:2px 0}.wtab .wsub td.n{font-weight:400}.wtab .wtop td{border-top:1px solid var(--line);padding-top:8px}
 /* v5.13 분납 목표 막대 (12/5 본인) */
 .sg{display:grid;gap:8px;margin:12px 0 4px}.sg .gl{margin-top:0;grid-template-columns:7.5em 1fr 3.6em}.sg .gl b{text-align:right}.sg .gt{border-top:1px solid var(--line);padding-top:8px;color:var(--text);font-weight:700}
+/* v5.14 8주 그래프 (12/8) */
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 4px 0 2px;vertical-align:-1px}#w8 svg{width:100%;height:auto;display:block;margin-top:6px}#w8 text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
 /* v5.12 맨 위 잔고 카드 (12/5 본인) */
 .wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
 
@@ -61,6 +63,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
 <section class="card wcard"><div class="wl"><div class="wr"><span>기업통장</span><b id="wb"></b></div><div class="wr"><span>저축(모임통장)</span><b id="wm" style="color:#e3b341"></b></div><div class="wr"><span>현금</span><b id="wc"></b></div><div class="wr wt"><span>총잔고</span><b id="wt"></b></div></div><div class="gl"><span>저축목표 1,000만</span><div class="tr"><div class="fi" id="wg"></div></div><b id="wp"></b></div></section>
+<section class="card"><h2>최근 8주 주급 · 저축</h2><p class="note"><span class="lg" style="--c:var(--bar)"></span>주급 <span class="lg" style="--c:#e3b341"></span>저축(모임통장) · 한 주 = 목~수</p><div id="w8"></div><p class="take" id="w8t"></p></section>
 <section class="card"><h2>이번 주 저축</h2><div id="wk"></div></section>
 <section class="card"><h2>90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
 <div class="split"><section class="card"><h2>항목별 사용률</h2><p class="take" id="take"></p><div class="gl" style="grid-template-columns:1fr auto;margin:0 0 12px"><div class="tr" style="height:14px;border-radius:7px"><div class="fi" id="tbar" style="border-radius:7px"></div></div><b id="tpct"></b></div><p class="note">예산 (쓴 / 남은) · 누르면 거래</p><div class="bars" id="bars"></div></section>
@@ -128,6 +131,20 @@ function draw(){
   S2.rows.forEach(function(x){var g=G[x.item];if(!g)return;tl+=Math.max(x.left||0,0);tg+=g;bar(x.item.replace('K7 ',''),x.left||0,g)});
   if(tg)bar('전체',tl,tg,'gt');
   document.getElementById('san').textContent='막대 = 남은 돈 ÷ 다음 목돈'}
+ (function(){var A=D.w8,box=document.getElementById('w8');if(!box)return;box.replaceChildren();if(!A||!A.length){box.append(el('p','sub','자료가 없어요'));return}
+  var NS='http://www.w3.org/2000/svg',W=360,H=190,L=12,B=34,T=18,cw=(W-L*2)/A.length,mx=1;A.forEach(function(x){mx=Math.max(mx,x.pay,x.save)});
+  var sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 '+W+' '+H);sv.style.overflow='visible';
+  function n(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+  function man(v){return v>=10000?Math.round(v/10000)+'만':v>0?f(v):''}
+  sv.append(n('line',{x1:L,x2:W-L,y1:H-B,y2:H-B,stroke:'var(--line)'}));
+  A.forEach(function(x,i){var x0=L+i*cw,bw=cw*0.34,h=function(v){return (H-B-T)*v/mx};
+   [[x.pay,'var(--bar)',x0+cw*0.14],[x.save,'#e3b341',x0+cw*0.52]].forEach(function(q){var hh=h(q[0]);
+    sv.append(n('rect',{x:q[2],y:H-B-hh,width:bw,height:Math.max(hh,q[0]>0?1.5:0),rx:2,fill:q[1]}));
+    if(q[0]>0){var t=n('text',{x:q[2]+bw/2,y:H-B-hh-4,'text-anchor':'middle'});t.textContent=man(q[0]);t.style.fontSize='8.5px';sv.append(t)}});
+   var d=new Date(x.from+'T00:00:00'),lb=n('text',{x:x0+cw/2,y:H-B+15,'text-anchor':'middle'});lb.textContent=(d.getMonth()+1)+'/'+d.getDate();sv.append(lb);
+   if(i===A.length-1){var c=n('text',{x:x0+cw/2,y:H-B+29,'text-anchor':'middle'});c.textContent='이번 주';c.style.fontSize='10px';sv.append(c)}});
+  box.append(sv);var P=0,S=0;A.forEach(function(x){P+=x.pay;S+=x.save});
+  document.getElementById('w8t').textContent='8주 합계 · 주급 '+f(P)+'원 · 저축 '+f(S)+'원'+(P?' ('+(S/P*100).toFixed(1)+'%)':'')})();
  (function(){var W=D.week,box=document.getElementById('wk');box.replaceChildren();
   if(!W){box.append(el('p','sub','주급 들어오면 떠요'));return}
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
