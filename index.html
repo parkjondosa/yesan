@@ -104,10 +104,11 @@ function draw(){
   var lf=r.budget-r.spent;sb.append(cv(f(r.budget),'var(--fg)'),' (',cv(f(r.spent),cc),' / ',cv(lf>=0?f(lf):'−'+f(-lf),lf>=0?'var(--ok)':'var(--bad)'),')');
   b.append(t,tr,sb);
   b.onclick=function(){sel=sel===r.item?null:r.item;draw();if(sel&&!matchMedia('(orientation:landscape) and (min-width:700px)').matches)document.getElementById('st').scrollIntoView({behavior:'smooth',block:'start'})};bars.append(b)});
- document.getElementById('st').textContent=sel?sel+' — 이번 달 거래 (같은 줄을 다시 누르면 접혀요)':'이번 달 거래';
  var tb=document.getElementById('tb');tb.replaceChildren();
  // v5.1 — 처음엔 접어 둔다 (11/28 본인 — "처음에는 아무것도 안 보이게… 아래까지 다 내려야 되니까")
  var tx=sel?D.tx.filter(function(x){return x.item===sel}).slice().reverse():[];
+ // v5.10 — 괄호 안내 빼고 합계 (12/8 본인)
+ var tt=0;tx.forEach(function(x){tt+=x.amount});document.getElementById('st').textContent=sel?sel+' — 이번 달 거래 · 합계 '+f(tt)+'원':'이번 달 거래';
  if(!sel){var e0=tb.insertRow().insertCell();e0.colSpan=4;e0.className='m';e0.textContent='항목 줄을 누르면 그 거래가 여기에 펼쳐져요.'}
  else if(!tx.length){var e=tb.insertRow().insertCell();e.colSpan=4;e.textContent='거래가 없어요.'}
  tx.forEach(function(x){var r=tb.insertRow();r.insertCell().textContent=x.date.slice(5).replace('-','/')+(sel?'':' · '+x.item);r.insertCell().textContent=x.who;var m=r.insertCell();m.className='m';m.textContent=x.memo;var n=r.insertCell();n.className='n';n.textContent=(x.amount<0?'+':'')+f(Math.abs(x.amount))});
