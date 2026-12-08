@@ -137,12 +137,15 @@ function draw(){
   function n(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
   function man(v){return v>=10000?Math.round(v/10000)+'만':v>0?f(v):''}
   sv.append(n('line',{x1:L,x2:W-L,y1:H-B,y2:H-B,stroke:'var(--line)'}));
-  A.forEach(function(x,i){var x0=L+i*cw,bw=cw*0.34,h=function(v){return (H-B-T)*v/mx};
-   [[x.pay,'var(--bar)',x0+cw*0.14],[x.save,'#e3b341',x0+cw*0.52]].forEach(function(q){var hh=h(q[0]);
-    sv.append(n('rect',{x:q[2],y:H-B-hh,width:bw,height:Math.max(hh,q[0]>0?1.5:0),rx:2,fill:q[1]}));
-    if(q[0]>0){var t=n('text',{x:q[2]+bw/2,y:H-B-hh-4,'text-anchor':'middle'});t.textContent=man(q[0]);t.style.fontSize='8.5px';sv.append(t)}});
-   var d=new Date(x.from+'T00:00:00'),lb=n('text',{x:x0+cw/2,y:H-B+15,'text-anchor':'middle'});lb.textContent=(d.getMonth()+1)+'/'+d.getDate();sv.append(lb);
-   if(i===A.length-1){var c=n('text',{x:x0+cw/2,y:H-B+29,'text-anchor':'middle'});c.textContent='이번 주';c.style.fontSize='10px';sv.append(c)}});
+  //  📈 v5.15 — 선 그래프로 (12/8 본인 — "막대 그래프 말고 선 그래프로")
+  var X=function(i){return L+cw*(i+0.5)},Y=function(v){return H-B-(H-B-T)*v/mx};
+  [[0.5,'var(--line)'],[1,'var(--line)']].forEach(function(g){var y=Y(mx*g[0]);sv.append(n('line',{x1:L,x2:W-L,y1:y,y2:y,stroke:g[1],'stroke-dasharray':'2 3'}))});
+  [['pay','var(--bar)',-7],['save','#e3b341',-7]].forEach(function(q){var k=q[0],pts=A.map(function(x,i){return X(i)+','+Y(x[k])}).join(' ');
+   sv.append(n('polyline',{points:pts,fill:'none',stroke:q[1],'stroke-width':2.5,'stroke-linejoin':'round','stroke-linecap':'round'}));
+   A.forEach(function(x,i){sv.append(n('circle',{cx:X(i),cy:Y(x[k]),r:3.2,fill:q[1]}));
+    if(x[k]>0){var t=n('text',{x:X(i),y:Y(x[k])+q[2],'text-anchor':'middle'});t.textContent=man(x[k]);t.style.fontSize='8.5px';t.style.fill=q[1];sv.append(t)}})});
+  A.forEach(function(x,i){var d=new Date(x.from+'T00:00:00'),lb=n('text',{x:X(i),y:H-B+15,'text-anchor':'middle'});lb.textContent=(d.getMonth()+1)+'/'+d.getDate();sv.append(lb);
+   if(i===A.length-1){var c=n('text',{x:X(i),y:H-B+29,'text-anchor':'middle'});c.textContent='이번 주';c.style.fontSize='10px';sv.append(c)}});
   box.append(sv);var P=0,S=0;A.forEach(function(x){P+=x.pay;S+=x.save});
   document.getElementById('w8t').textContent='8주 합계 · 주급 '+f(P)+'원 · 저축 '+f(S)+'원'+(P?' ('+(S/P*100).toFixed(1)+'%)':'')})();
  (function(){var W=D.week,box=document.getElementById('wk');box.replaceChildren();
