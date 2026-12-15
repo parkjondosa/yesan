@@ -180,18 +180,23 @@ var KEY='budgetDashUrl';
 function getU(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function setU(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}}
 function need(msg){document.body.classList.add('need');document.getElementById('err').textContent=msg||''}
-function load(){
+// ⚡ 12/15 본인 — "한번 읽어오는데 30초씩": 지난번 값을 바로 그리고, 새 값은 뒤에서 받아 바꾼다
+var LAST='budgetDashLast';
+function load(fresh){
  var u=getU();if(!u)return need('');
- document.getElementById('at').textContent='읽는 중…';
- fetch(u+'&json=1&_='+Date.now()).then(function(r){return r.json()}).then(function(d){
+ var at=document.getElementById('at');
+ try{var c=JSON.parse(localStorage.getItem(LAST)||'null');if(c&&c.ok&&!D){D=c;document.body.classList.remove('need');draw()}}catch(e){}
+ at.textContent=(D?'지난 값 · ':'')+'새로 읽는 중…';
+ fetch(u+'&json=1'+(fresh?'&fresh=1':'')+'&_='+Date.now()).then(function(r){return r.json()}).then(function(d){
   if(!d||!d.ok){setU(null);return need((d&&d.error)||'열쇠가 다릅니다')}
-  D=d;document.body.classList.remove('need');draw()
- }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — ↻ 를 눌러 다시'})}
+  D=d;try{localStorage.setItem(LAST,JSON.stringify(d))}catch(e){}
+  document.body.classList.remove('need');draw()
+ }).catch(function(){at.textContent=(D?'지난 값 · ':'')+'못 읽었어요 — ↻ 를 눌러 다시'})}
 document.getElementById('save').onclick=function(){
  var v=document.getElementById('u').value.trim();
  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^?]+\/exec\?(.*&)?dash=[^&]+/.test(v))return need('주소 모양이 달라요 — …/exec?dash=… 를 통째로');
  setU(v.replace(/&json=1/,''));load()};
-document.getElementById('re').onclick=load;
+document.getElementById('re').onclick=function(){load(true)};
 document.getElementById('reset').onclick=function(){setU(null);need('')};
 load();
 </script></body></html>
