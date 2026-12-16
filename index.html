@@ -199,4 +199,8 @@ document.getElementById('save').onclick=function(){
 document.getElementById('re').onclick=function(){load(true)};
 document.getElementById('reset').onclick=function(){setU(null);need('')};
 load();
+// 🔄 12/17 본인 — 보고 있는 동안 1분마다 새로 읽기 · 화면이 꺼져 있으면 쉰다 · 다시 보면 바로 읽기
+var BUSY=0;function tick(){if(document.visibilityState!=='visible'||BUSY||!getU())return;BUSY=1;load();setTimeout(function(){BUSY=0},50000)}
+setInterval(tick,60000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'){BUSY=0;tick()}});
 </script></body></html>
