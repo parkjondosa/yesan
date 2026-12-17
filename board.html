@@ -32,7 +32,8 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .node .lab{font-size:12.5px;line-height:1.25;height:34px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;word-break:keep-all}
 .node .dot{width:16px;height:16px;border-radius:50%;margin:6px auto 4px;border:2px solid var(--todo);background:var(--bg);position:relative;z-index:2}
 .node .lab span{background:#161a1f;padding:0 2px;position:relative;z-index:2}
-.node .tm{font-size:11.5px;color:var(--mut);height:14px}
+.node .tm{font-size:11.5px;color:var(--mut);height:14px;position:relative;z-index:2}
+.node .tm span{background:#161a1f;padding:0 3px}
 .node .l,.node .r,.node .d{position:absolute;background:var(--line);z-index:1}
 .node .l{top:47px;left:0;right:50%;height:3px}
 .node .r{top:47px;left:50%;right:0;height:3px}
@@ -84,7 +85,7 @@ function draw(b){
     if(i<N-1&&!last) seg+='<i class="'+outSide+outOn+'"></i>';
     if(i<N-1&&last) seg+='<i class="d'+outOn+'"></i>';
     var no=String.fromCharCode(0x2460+i);
-    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
+    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.done||n.at)?'<span>'+esc(n.done||'도착 '+n.at)+'</span>':'')+'</div></div>';
    }
    h+='</div>';
   }
