@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="용차현황">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0b0d10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -8,7 +12,7 @@
 :root{color-scheme:dark;--bg:#0b0d10;--fg:#f1f3f5;--mut:#a3aab3;--line:#454c55;--done:#4caf7d;--cur:#ffcc33;--todo:#5a616b}
 *{box-sizing:border-box}
 html{background:var(--bg);min-height:100%;overflow-x:hidden}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:16px 12px 40px}
+body{margin:0;padding-top:max(16px,env(safe-area-inset-top))!important;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:16px 12px 40px}
 h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .top{display:flex;align-items:center;gap:8px}.top h1{flex:1}
 #re{background:#232a32;color:var(--fg);border:1px solid #3a434d;border-radius:10px;font-size:15px;padding:9px 12px;min-height:44px;white-space:nowrap}
