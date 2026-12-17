@@ -40,12 +40,20 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .node.cur .lab{color:var(--cur);font-weight:700}
 .node.todo .lab{color:var(--mut)}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,204,51,.7)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(255,204,51,0)}}
+#notes{background:#161a1f;border-radius:12px;padding:12px 14px;margin-top:4px}
+#notes h2{font-size:15px;margin:0 0 8px}
+#notes .n{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:5px 0;border-top:1px solid #232a32}
+#notes .n:first-of-type{border-top:0}
+#notes .t{color:var(--cur);font-variant-numeric:tabular-nums;flex:0 0 42px}
+#notes .x{color:var(--fg)}
+#notes .e{color:var(--mut);font-size:13px}
 #need{display:none;color:var(--mut);font-size:14px;line-height:1.6}
 body.need #need{display:block}
 </style></head><body>
 <div class="top"><h1 id="ttl">현재 용차 진행 상황</h1><button id="re" aria-label="새로 고침">↻ 새로 고침</button></div>
 <div id="at">읽는 중…</div>
 <div id="cars"></div>
+<div id="notes"></div>
 <script>
 // 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
@@ -79,6 +87,10 @@ function draw(b){
   h+='</div></div>';
  });
  document.getElementById('cars').innerHTML=h;
+ var nt=(b.notes||[]).slice().reverse(), nh='<h2>📝 노트 · 수정·특이사항</h2>';
+ if(!nt.length) nh+='<div class="e">오늘은 아직 없어요</div>';
+ nt.forEach(function(n){nh+='<div class="n"><span class="t">'+esc(n.t)+'</span><span class="x">'+esc(n.x)+'</span></div>'});
+ document.getElementById('notes').innerHTML=nh;
  }
 function load(){
  var u=getU();if(!u){document.body.classList.add('need');return}
