@@ -1,14 +1,17 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b0d10">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>용차 진행 상황</title>
 <style>
-:root{--bg:#111418;--fg:#e8eaed;--mut:#8a9099;--line:#3a4048;--done:#4caf7d;--cur:#ffcc33;--todo:#5a616b}
+:root{color-scheme:dark;--bg:#0b0d10;--fg:#f1f3f5;--mut:#a3aab3;--line:#454c55;--done:#4caf7d;--cur:#ffcc33;--todo:#5a616b}
 *{box-sizing:border-box}
+html{background:var(--bg);min-height:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:16px 12px 40px}
 h1{font-size:20px;margin:0 0 2px}
 #at{color:var(--mut);font-size:13px;margin-bottom:18px}
-.car{margin:0 0 26px}
+.car{margin:0 0 18px;background:#161a1f;border-radius:12px;padding:12px 10px 8px}
 .head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .no{font-size:18px;font-weight:700}
 .nm{color:var(--mut);font-size:14px}
