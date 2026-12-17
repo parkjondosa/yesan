@@ -45,10 +45,10 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .node.cur .lab{color:var(--cur);font-weight:700}
 .node.todo .lab{color:var(--mut)}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,204,51,.7)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(255,204,51,0)}}
-.sum{display:flex;flex-wrap:wrap;gap:6px;margin:6px 2px 0;font-size:12.5px}
-.sum.in{flex:1 1 auto;align-self:center;margin:0 6px;align-content:center}
-.sum span{background:#232a32;color:var(--mut);border-radius:999px;padding:3px 9px;white-space:nowrap}
-.sum span.ok{background:#1d3a2b;color:#7fd8a4}
+.sum{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 4px 0}
+.sum.in{flex:1 1 auto;align-self:center;margin:18px 8px 0;align-content:center;justify-content:center}
+.sum span{color:#ff9f43;font-weight:700;font-size:14px;white-space:nowrap}
+.sum span.ok{color:#4ade80}
 #notes{background:#161a1f;border-radius:12px;padding:12px 14px;margin-top:4px}
 #notes h2{font-size:15px;margin:0 0 8px}
 #notes .n{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:5px 0;border-top:1px solid #232a32}
@@ -93,7 +93,7 @@ function draw(b){
     h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.done&&n.done!=='✓'||!n.done&&n.at)?'<span>'+esc(n.done||'도착 '+n.at)+'</span>':'')+'</div></div>';
    }
    var lastRow=(r+1)*per>=N, free=per-(N-r*per);
-   if(lastRow&&rev&&free>=2&&sm){h+='<div class="sum in">'+sm+'</div>';sm='';}
+   if(lastRow&&r>0&&free>=2&&sm){h+='<div class="sum in">'+sm+'</div>';sm='';}
    h+='</div>';
   }
   if(sm) h+='<div class="sum">'+sm+'</div>';
