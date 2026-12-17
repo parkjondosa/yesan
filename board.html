@@ -44,6 +44,10 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .node.cur .dot{background:var(--cur);border-color:var(--cur);animation:blink 1s infinite}
 .node.cur .lab{color:var(--cur);font-weight:700}
 .node.todo .lab{color:var(--mut)}
+.node i.go{background:repeating-linear-gradient(90deg,#ff9f43 0 8px,transparent 8px 14px);background-size:28px 3px;animation:go 1s linear infinite}
+.node .d.go{background:repeating-linear-gradient(180deg,#ff9f43 0 8px,transparent 8px 14px);background-size:3px 28px;animation:god 1s linear infinite}
+@keyframes go{to{background-position:28px 0}}
+@keyframes god{to{background-position:0 28px}}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,204,51,.7)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(255,204,51,0)}}
 .sum{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:8px 14px 0}
 .sum.in{flex:1 1 auto;align-self:flex-start;margin:6px 14px 0}
@@ -68,7 +72,7 @@ body.need #need{display:block}
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='14';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='15';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
@@ -80,11 +84,13 @@ function draw(b){
   // 12/17 본인 — 폰 폭에서 막히면 ㄷ자로 내려와 반대로 · ①②③ 번호로 순서
   var W=document.getElementById('cars').clientWidth-20, per=Math.max(3,Math.min(8,Math.floor(W/(W>=680?110:80)))), N=c.nodes.length;
   var sm=(c.sum||[]).map(function(x){return '<span class="'+(x.done?'ok':'')+'">'+(x.done?'✓ ':'<i style="visibility:hidden;font-style:normal">✓ </i>')+esc(x.t)+'</span>'}).join('');
+  // 🚚 하차 칸은 입문(당진)·배차지정표(인천)가 와야 불이 들어온다 — 그 전엔 가는 길만 움직인다 (12/17 본인)
+  var cn=c.nodes[c.cur], wi=(cn&&cn.k==='unload'&&!cn.at&&!cn.done)?c.cur:-1;
   for(var r=0;r*per<N;r++){
    var rev=r%2===1; h+='<div class="row'+(rev?' rev':'')+'">';
    for(var i=r*per;i<Math.min(N,(r+1)*per);i++){
-    var n=c.nodes[i],cls=i===c.cur?'cur':(n.done?'done':'todo');
-    var inOn=i>0&&(n.done||i===c.cur)?' on':'', outOn=n.done&&i<N-1?' on':'';
+    var n=c.nodes[i],cls=i===c.cur&&i!==wi?'cur':(n.done?'done':'todo');
+    var inOn=i===wi?' go':(i>0&&(n.done||i===c.cur)?' on':''), outOn=i+1===wi?' go':(n.done&&i<N-1?' on':'');
     var first=i===r*per, last=i===Math.min(N,(r+1)*per)-1;
     var inSide=rev?'r':'l', outSide=rev?'l':'r', seg='';
     if(i>0&&!first) seg+='<i class="'+inSide+inOn+'"></i>';
