@@ -39,12 +39,11 @@ body.need #need{display:block}
 </style></head><body>
 <h1 id="ttl">현재 용차 진행 상황</h1>
 <div id="at">읽는 중…</div>
-<div id="need">예산판을 이 폰에서 한 번 열어 주세요. 같은 열쇠로 읽습니다.</div>
 <div id="cars"></div>
 <script>
 // 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
-var KEY='budgetDashUrl',LAST='truckBoardLast';
-function getU(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
+function getU(){return SRC}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
@@ -66,7 +65,7 @@ function draw(b){
 function load(){
  var u=getU();if(!u){document.body.classList.add('need');return}
  try{var c=JSON.parse(localStorage.getItem(LAST)||'null');if(c&&c.ok)draw(c)}catch(e){}
- fetch(u+'&board=1&_='+Date.now()).then(function(r){return r.json()}).then(function(b){
+ fetch(u+'?_='+Date.now()).then(function(r){return r.json()}).then(function(b){
   if(!b||!b.ok){document.getElementById('at').textContent=(b&&b.error)||'못 읽었어요';return}
   try{localStorage.setItem(LAST,JSON.stringify(b))}catch(e){}draw(b)
  }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — 1분 뒤 다시'})}
