@@ -51,8 +51,8 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .node.todo .lab{color:var(--mut)}
 .node i.go{background:repeating-linear-gradient(90deg,#ff9f43 0 8px,transparent 8px 14px);background-size:28px 3px;animation:go 1s linear infinite}
 .node .d.go{background:repeating-linear-gradient(180deg,#ff9f43 0 8px,transparent 8px 14px);background-size:3px 28px;animation:god 1s linear infinite}
-@keyframes go{to{background-position:28px 0}}
-@keyframes god{to{background-position:0 28px}}
+@keyframes go{to{background-position:-28px 0}}
+@keyframes god{to{background-position:0 -28px}}
 @keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,204,51,.7)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(255,204,51,0)}}
 .sum{display:flex;flex-direction:column;align-items:flex-start;gap:3px;margin:8px 14px 0}
 .sum.in{flex:1 1 auto;align-self:flex-start;margin:6px 14px 0}
@@ -79,7 +79,7 @@ body.need #need{display:block}
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='1.18';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='1.19';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
