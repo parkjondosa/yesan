@@ -20,7 +20,6 @@ h1{font-size:20px;margin:0 0 2px}
 .track{padding:4px 0 6px}
 .track{scrollbar-width:none}.track::-webkit-scrollbar{display:none}
 .row{display:flex;align-items:flex-start;margin-bottom:10px}
-.row.rev{flex-direction:row-reverse}
 .node{width:25%;flex:0 0 25%;position:relative;text-align:center;height:74px}
 .node .lab{font-size:12.5px;line-height:1.25;height:34px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;word-break:keep-all}
 .node .dot{width:16px;height:16px;border-radius:50%;margin:6px auto 4px;border:2px solid var(--todo);background:var(--bg);position:relative;z-index:2}
@@ -29,7 +28,8 @@ h1{font-size:20px;margin:0 0 2px}
 .node .l,.node .r,.node .d{position:absolute;background:var(--line);z-index:1}
 .node .l{top:47px;left:0;right:50%;height:3px}
 .node .r{top:47px;left:50%;right:0;height:3px}
-.node .d{top:47px;left:calc(50% - 1.5px);width:3px;height:84px}
+.node .l.stub{left:-4px;right:50%}.node .r.stub{right:8px}
+.node .wrap{position:absolute;top:38px;right:-4px;font-size:15px;color:var(--mut);font-weight:400}
 .on{background:var(--done)!important}
 .node.done .dot{background:var(--done);border-color:var(--done)}
 .node.done .lab{color:#b9c4bd}
@@ -56,19 +56,18 @@ function draw(b){
   var nd=c.nodes.filter(function(n){return n.done}).length,pc=c.nodes.length?Math.round(nd*100/c.nodes.length):0;
   var pt=pc>=100?'완료':pc+'% 진행 중';
   h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="pc">('+pt+')</span><span class="nm">'+esc(c.name)+'</span><span class="ln">'+esc(c.line)+'</span></div><div class="track">';
-  // 🐍 12/17 본인 — 폰 폭에서 막히면 아래로 꺾어 반대로 (S자)
+  // 12/17 본인 — 폰 폭에서 막히면 다음 줄 왼쪽부터 (책 읽듯) · ①②③ 번호
   var W=document.getElementById('cars').clientWidth-20, per=Math.max(3,Math.min(8,Math.floor(W/(W>=680?110:80)))), N=c.nodes.length;
   for(var r=0;r*per<N;r++){
-   var rev=r%2===1; h+='<div class="row'+(rev?' rev':'')+'">';
+   h+='<div class="row">';
    for(var i=r*per;i<Math.min(N,(r+1)*per);i++){
     var n=c.nodes[i],cls=i===c.cur?'cur':(n.done?'done':'todo');
     var inOn=i>0&&(n.done||i===c.cur)?' on':'', outOn=n.done&&i<N-1?' on':'';
-    var first=i===r*per, last=i===Math.min(N,(r+1)*per)-1;
-    var inSide=rev?'r':'l', outSide=rev?'l':'r', seg='';
-    if(i>0&&!first) seg+='<i class="'+inSide+inOn+'"></i>';
-    if(i<N-1&&!last) seg+='<i class="'+outSide+outOn+'"></i>';
-    if(i<N-1&&last) seg+='<i class="d'+outOn+'"></i>';
-    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+esc(n.t)+'</span></div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
+    var first=i===r*per, last=i===Math.min(N,(r+1)*per)-1, seg='';
+    if(i>0) seg+='<i class="l'+inOn+(first?' stub':'')+'"></i>';
+    if(i<N-1) seg+='<i class="r'+outOn+(last?' stub':'')+'"></i>'+(last?'<b class="wrap">↵</b>':'');
+    var no=String.fromCharCode(0x2460+i);
+    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+'</span></div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
    }
    h+='</div>';
   }
