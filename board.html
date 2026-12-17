@@ -59,6 +59,8 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 .sum span{color:#ff9f43;font-weight:700;font-size:14px;white-space:nowrap}
 .sum span.ok{color:#4ade80}
 #notes{background:#161a1f;border-radius:12px;padding:12px 14px;margin-top:4px}
+/* 📱↔ 가로 화면·폴더블: 왼쪽 ㄷ자 진행판 · 오른쪽 노트(따로 내려 봄) (12/17 본인) */
+@media (min-width:640px){#wrap{display:flex;gap:12px;align-items:flex-start}#cars{flex:0 0 min(440px,58%);min-width:0}#notes{flex:1 1 auto;min-width:0;margin-top:0;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}}
 #notes h2{font-size:15px;margin:0 0 8px}
 #notes .n{display:flex;gap:10px;font-size:13.5px;line-height:1.5;padding:5px 0;border-top:1px solid #232a32}
 #notes .n:first-of-type{border-top:0}
@@ -70,14 +72,14 @@ body.need #need{display:block}
 </style></head><body>
 <div class="top"><h1 id="ttl">현재 용차 진행 상황</h1><button id="re" aria-label="새로 고침">↻ 새로 고침</button></div>
 <div id="at">읽는 중…</div>
-<div id="cars"></div>
-<div id="notes"></div>
+<div id="wrap"><div id="cars"></div>
+<div id="notes"></div></div>
 <script>
 // 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='1.13';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='1.14';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
@@ -88,7 +90,7 @@ function draw(b){
   h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="pc">('+pt+')</span><span class="nm">'+esc(c.name)+'</span></div><div class="track">';
   // 12/17 본인 — 폰 폭에서 막히면 ㄷ자로 내려와 반대로 · ①②③ 번호로 순서
   var W=document.getElementById('cars').clientWidth-20, N=c.nodes.length, per=Math.max(3,Math.min(12,Math.floor(W/(W>=680?100:80))));
-  if(W>=560&&N<=Math.floor(W/64)) per=N;   // 📱 폴더블·가로 화면 — 다 들어가면 꺾지 않고 한 줄로 (12/17 본인)
+  // 가로 화면은 ㄷ자를 그대로 두고 노트를 오른쪽에 (12/17 본인 — 한 줄로 펼치지 않음)
   var sm=(c.sum||[]).map(function(x){return '<span class="'+(x.done?'ok':'')+'">'+(x.done?'✓ ':'<i style="visibility:hidden;font-style:normal">✓ </i>')+esc(x.t)+'</span>'}).join('');
   // 🚚 하차 칸은 입문(당진)·배차지정표(인천)가 와야 불이 들어온다 — 그 전엔 가는 길만 움직인다 (12/17 본인)
   var cn=c.nodes[c.cur], wi=(cn&&cn.k==='unload'&&!cn.at&&!cn.done)?c.cur:-1;
