@@ -22,9 +22,9 @@ h1{font-size:20px;margin:0 0 2px}
 .row{display:flex;align-items:flex-start;margin-bottom:10px}
 .row.rev{flex-direction:row-reverse}
 .node{width:25%;flex:0 0 25%;position:relative;text-align:center;height:74px}
-@media(min-width:700px){.node{width:110px;flex:0 0 110px}}
 .node .lab{font-size:12.5px;line-height:1.25;height:34px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;word-break:keep-all}
 .node .dot{width:16px;height:16px;border-radius:50%;margin:6px auto 4px;border:2px solid var(--todo);background:var(--bg);position:relative;z-index:2}
+.node .lab span{background:#161a1f;padding:0 2px;position:relative;z-index:2}
 .node .tm{font-size:11.5px;color:var(--mut);height:14px}
 .node .l,.node .r,.node .d{position:absolute;background:var(--line);z-index:1}
 .node .l{top:47px;left:0;right:50%;height:3px}
@@ -57,7 +57,7 @@ function draw(b){
   var pt=pc>=100?'완료':pc+'% 진행 중';
   h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="pc">('+pt+')</span><span class="nm">'+esc(c.name)+'</span><span class="ln">'+esc(c.line)+'</span></div><div class="track">';
   // 🐍 12/17 본인 — 폰 폭에서 막히면 아래로 꺾어 반대로 (S자)
-  var W=document.getElementById('cars').clientWidth-20, per=Math.max(3,Math.min(8,Math.floor(W/(W>=680?110:88)))), N=c.nodes.length;
+  var W=document.getElementById('cars').clientWidth-20, per=Math.max(3,Math.min(8,Math.floor(W/(W>=680?110:80)))), N=c.nodes.length;
   for(var r=0;r*per<N;r++){
    var rev=r%2===1; h+='<div class="row'+(rev?' rev':'')+'">';
    for(var i=r*per;i<Math.min(N,(r+1)*per);i++){
@@ -68,7 +68,7 @@ function draw(b){
     if(i>0&&!first) seg+='<i class="'+inSide+inOn+'"></i>';
     if(i<N-1&&!last) seg+='<i class="'+outSide+outOn+'"></i>';
     if(i<N-1&&last) seg+='<i class="d'+outOn+'"></i>';
-    h+='<div class="node '+cls+'">'+seg+'<div class="lab">'+esc(n.t)+'</div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
+    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+esc(n.t)+'</span></div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
    }
    h+='</div>';
   }
