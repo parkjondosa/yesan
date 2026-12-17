@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>용차 진행 상황</title>
+<style>
+:root{--bg:#111418;--fg:#e8eaed;--mut:#8a9099;--line:#3a4048;--done:#4caf7d;--cur:#ffcc33;--todo:#5a616b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;padding:16px 12px 40px}
+h1{font-size:20px;margin:0 0 2px}
+#at{color:var(--mut);font-size:13px;margin-bottom:18px}
+.car{margin:0 0 26px}
+.head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.no{font-size:18px;font-weight:700}
+.nm{color:var(--mut);font-size:14px}
+.ln{color:var(--mut);font-size:12px;margin-left:auto;text-align:right}
+.track{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 6px}
+.track{scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.row{display:flex;align-items:flex-start;min-width:max-content}
+.node{width:92px;flex:0 0 92px;position:relative;text-align:center}
+.node .lab{font-size:12.5px;line-height:1.25;height:34px;display:flex;align-items:flex-end;justify-content:center;padding:0 3px;word-break:keep-all}
+.node .dot{width:16px;height:16px;border-radius:50%;margin:6px auto 4px;border:2px solid var(--todo);background:var(--bg);position:relative;z-index:2}
+.node .tm{font-size:11.5px;color:var(--mut);height:14px}
+.node::before{content:"";position:absolute;top:47px;left:0;right:50%;height:3px;background:var(--line);z-index:1}
+.node::after{content:"";position:absolute;top:47px;left:50%;right:0;height:3px;background:var(--line);z-index:1}
+.node:first-child::before,.node:last-child::after{display:none}
+.node.done .dot{background:var(--done);border-color:var(--done)}
+.node.done::before,.node.done::after,.node.cur::before{background:var(--done)}
+.node.done .lab{color:#b9c4bd}
+.node.cur .dot{background:var(--cur);border-color:var(--cur);animation:blink 1s infinite}
+.node.cur .lab{color:var(--cur);font-weight:700}
+.node.todo .lab{color:var(--mut)}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,204,51,.7)}50%{opacity:.25;box-shadow:0 0 0 7px rgba(255,204,51,0)}}
+#need{display:none;color:var(--mut);font-size:14px;line-height:1.6}
+body.need #need{display:block}
+</style></head><body>
+<h1 id="ttl">현재 용차 진행 상황</h1>
+<div id="at">읽는 중…</div>
+<div id="need">예산판을 이 폰에서 한 번 열어 주세요. 같은 열쇠로 읽습니다.</div>
+<div id="cars"></div>
+<script>
+// 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
+var KEY='budgetDashUrl',LAST='truckBoardLast';
+function getU(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function draw(b){
+ document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
+ document.getElementById('at').textContent=b.at+' 기준 · 1분마다 새로';
+ var h='';
+ b.cars.forEach(function(c){
+  h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="nm">'+esc(c.name)+'</span><span class="ln">'+esc(c.line)+'</span></div><div class="track"><div class="row">';
+  c.nodes.forEach(function(n,i){
+   var cls=i===c.cur?'cur':(n.done?'done':'todo');
+   h+='<div class="node '+cls+'"><div class="lab">'+esc(n.t)+'</div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
+  });
+  h+='</div></div></div>';
+ });
+ document.getElementById('cars').innerHTML=h;
+ document.querySelectorAll('.track').forEach(function(t){var c=t.querySelector('.cur');if(c)t.scrollLeft=Math.max(0,c.offsetLeft-t.clientWidth/2+46)});
+}
+function load(){
+ var u=getU();if(!u){document.body.classList.add('need');return}
+ try{var c=JSON.parse(localStorage.getItem(LAST)||'null');if(c&&c.ok)draw(c)}catch(e){}
+ fetch(u+'&board=1&_='+Date.now()).then(function(r){return r.json()}).then(function(b){
+  if(!b||!b.ok){document.getElementById('at').textContent=(b&&b.error)||'못 읽었어요';return}
+  try{localStorage.setItem(LAST,JSON.stringify(b))}catch(e){}draw(b)
+ }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — 1분 뒤 다시'})}
+setInterval(function(){if(document.visibilityState==='visible')load()},60000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load()});
+load();
+</script></body></html>
