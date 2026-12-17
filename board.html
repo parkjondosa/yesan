@@ -14,6 +14,7 @@ h1{font-size:20px;margin:0 0 2px}
 .car{margin:0 0 18px;background:#161a1f;border-radius:12px;padding:12px 10px 8px}
 .head{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
 .no{font-size:18px;font-weight:700}
+.pc{color:var(--cur);font-size:14px;font-weight:700}
 .nm{color:var(--mut);font-size:14px}
 .ln{color:var(--mut);font-size:12px;margin-left:auto;text-align:right}
 .track{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 0 6px}
@@ -50,7 +51,9 @@ function draw(b){
  document.getElementById('at').textContent=b.at+' 기준 · 1분마다 새로';
  var h='';
  b.cars.forEach(function(c){
-  h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="nm">'+esc(c.name)+'</span><span class="ln">'+esc(c.line)+'</span></div><div class="track"><div class="row">';
+  var nd=c.nodes.filter(function(n){return n.done}).length,pc=c.nodes.length?Math.round(nd*100/c.nodes.length):0;
+  var pt=pc>=100?'완료':pc+'% 진행 중';
+  h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="pc">('+pt+')</span><span class="nm">'+esc(c.name)+'</span><span class="ln">'+esc(c.line)+'</span></div><div class="track"><div class="row">';
   c.nodes.forEach(function(n,i){
    var cls=i===c.cur?'cur':(n.done?'done':'todo');
    h+='<div class="node '+cls+'"><div class="lab">'+esc(n.t)+'</div><div class="dot"></div><div class="tm">'+esc(n.done||(n.at?'도착 '+n.at:''))+'</div></div>';
