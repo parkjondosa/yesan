@@ -68,10 +68,10 @@ body.need #need{display:block}
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='13';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='14';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
- document.getElementById('at').textContent=b.at+' 기준 · 1분마다 새로';
+ document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
  var h='';
  b.cars.forEach(function(c){
   var nd=c.nodes.filter(function(n){return n.done}).length,pc=c.nodes.length?Math.round(nd*100/c.nodes.length):0;
