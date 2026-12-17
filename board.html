@@ -90,7 +90,7 @@ function draw(b){
     if(i<N-1&&!last) seg+='<i class="'+outSide+outOn+'"></i>';
     if(i<N-1&&last) seg+='<i class="d'+outOn+'"></i>';
     var no=String.fromCharCode(0x2460+i);
-    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.done||n.at)?'<span>'+esc(n.done||'도착 '+n.at)+'</span>':'')+'</div></div>';
+    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.done&&n.done!=='✓'||!n.done&&n.at)?'<span>'+esc(n.done||'도착 '+n.at)+'</span>':'')+'</div></div>';
    }
    var lastRow=(r+1)*per>=N, free=per-(N-r*per);
    if(lastRow&&rev&&free>=2&&sm){h+='<div class="sum in">'+sm+'</div>';sm='';}
