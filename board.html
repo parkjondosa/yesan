@@ -69,7 +69,7 @@ h1{font-size:18px;margin:0 0 2px;word-break:keep-all}
 #notes .e{color:var(--mut);font-size:13px}
 #need{display:none;color:var(--mut);font-size:14px;line-height:1.6}
 body.need #need{display:block}
-</style><style>body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:999;pointer-events:none}</style><style>/* v1.17 예산판처럼 상자 오른쪽·아래 선 + 그림자 (12/17 본인) */.car{position:relative;box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.car::after{content:"";position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:1px solid rgba(154,161,173,.35);border-bottom:1px solid rgba(154,161,173,.35);border-bottom-right-radius:12px;pointer-events:none}#notes{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7);border-right:1px solid rgba(154,161,173,.35);border-bottom:1px solid rgba(154,161,173,.35)}</style></head><body>
+</style><style>body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:999;pointer-events:none}</style><style>/* v1.17 예산판처럼 상자 오른쪽·아래 선 + 그림자 (12/17 본인) */.car{position:relative;box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}.car::after{content:"";position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:1px solid rgba(154,161,173,.35);border-bottom:1px solid rgba(154,161,173,.35);border-bottom-right-radius:12px;pointer-events:none}#notes{box-shadow:6px 6px 10px -2px rgba(0,0,0,.7);border-right:1px solid rgba(154,161,173,.35);border-bottom:1px solid rgba(154,161,173,.35)}</style><style>/* v1.20 누적 탕수 표 */#mt{width:100%;border-collapse:collapse;margin:0 0 14px;background:#161a1f;border-radius:12px;overflow:hidden;box-shadow:6px 6px 10px -2px rgba(0,0,0,.7);font-variant-numeric:tabular-nums}#mt th,#mt td{padding:7px 4px;text-align:center;font-size:14px;border-bottom:1px solid #262b32}#mt tr:last-child th,#mt tr:last-child td{border-bottom:0}#mt th{color:var(--mut);font-weight:600}#mt tr:first-child th{color:var(--fg)}#mt th.c{color:#ffcc33}#mt td{font-size:16px;font-weight:700}</style></head><body>
 <div class="top"><h1 id="ttl">현재 용차 진행 상황</h1><button id="re" aria-label="새로 고침">↻ 새로 고침</button></div>
 <div id="at">읽는 중…</div>
 <div id="wrap"><div id="cars"></div>
@@ -78,8 +78,15 @@ body.need #need{display:block}
 // 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
+function mtab(b){   // 📊 v1.20 차량별 이번 달 누적 탕수 (12/18 본인) — 가로 차량 · 세로 인천·당진·시내 · 모서리에 달
+ var m=b.month; if(!m) return '';
+ var t='<table id="mt"><tr><th class="c">'+esc(m.m)+'</th>'+m.cars.map(function(c){return '<th>'+esc(c)+'</th>'}).join('')+'</tr>';
+ ['인천','당진','시내'].forEach(function(k){t+='<tr><th>'+k+'</th>'+(m.rows[k]||[]).map(function(v){return '<td>'+v+'</td>'}).join('')+'</tr>'});
+ return t+'</table>';
+}
+
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='1.19';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='1.20';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 현재 용차 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
@@ -115,7 +122,7 @@ function draw(b){
   if(sm) h+='<div class="sum">'+sm+'</div>';
   h+='</div></div>';
  });
- document.getElementById('cars').innerHTML=h;
+ document.getElementById('cars').innerHTML=mtab(b)+h;
  var nt=(b.notes||[]).slice().reverse(), nh='<h2>📝 노트 · 수정·특이사항</h2>';
  if(!nt.length) nh+='<div class="e">오늘은 아직 없어요</div>';
  nt.forEach(function(n){nh+='<div class="n"><span class="t">'+esc(n.t)+'</span><span class="x">'+esc(n.x)+'</span></div>'});
