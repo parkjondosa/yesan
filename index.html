@@ -57,12 +57,17 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 .err{color:var(--bad);font-size:13px;margin:0 0 6px}
 #main{display:grid;gap:14px;min-width:0}
 body.need #main{display:none}body.need #setup{display:block}
-/* 🖥 패드 가로 — 상자를 두 단으로 흘려 빈자리 없이 (12/18 본인 「패드 가로모드에서 보기 좋도록」) */
+/* 🖥 패드 가로 — 두 칸씩 짝지어 같은 높이로 (12/18 본인 「박스 높이가 안 맞아」)
+   줄1 잔고 | 90% 넘은 줄 · 줄2 8주 그래프 | 이번 주 저축 · 줄3 항목별 | 거래 · 줄4 예산 밖 | 분납 */
 @media (orientation:landscape) and (min-width:820px){
-#main{display:block;column-count:2;column-gap:14px}
-#main>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px;display:block}
-#main>.split{display:grid;grid-template-columns:minmax(0,1fr)}
+#main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+#main>header{grid-column:1/-1;order:0}
+#main>.wcard{order:1}#main>section:has(#al){order:2}
+#main>section:has(#w8){order:3}#main>section:has(#wk){order:4}
+#main>.split{order:5;grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
 #main>.split>.card:last-child{position:static;max-height:none}
+#main>section:has(#svb){order:6}#main>section:has(#sab){order:7}
+#main>section{margin:0}
 }
 </style></head><body><div class="w">
 <section class="card" id="setup"><h2>처음 한 번만</h2>
