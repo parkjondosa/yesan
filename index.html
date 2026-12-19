@@ -50,7 +50,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 /* v5.14 8주 그래프 (12/8) */
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin:0 4px 0 2px;vertical-align:-1px}#w8 svg{width:100%;height:auto;display:block;margin-top:6px}#w8 text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}.w8t{margin-top:10px}.w8r{display:grid;grid-template-columns:1fr 84px 70px 66px;gap:6px;padding:5px 0;border-top:1px solid var(--line);font-size:13px;font-variant-numeric:tabular-nums}.w8r span:first-child{color:var(--muted);white-space:nowrap}.w8r .p{text-align:right;color:var(--bar)}.w8r .s{text-align:right;color:#e3b341}.w8h{border-top:0;font-size:12px}.w8r.w8h span{text-align:center}.w8sum{font-weight:600;font-size:12px;letter-spacing:-.2px;border-top:1px solid var(--muted)}.w8sum span:first-child{color:inherit}
 /* v5.12 맨 위 잔고 카드 (12/5 본인) */
-.wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:17px}.pr b{font-size:26px;color:var(--ok);font-variant-numeric:tabular-nums}.pcard .note{margin:4px 0 0}.wl{display:grid;gap:2px}.wr{display:flex;justify-content:space-between;gap:8px;font-size:17px}.wr span{color:var(--muted)}.wr b{font-variant-numeric:tabular-nums}.wt{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}.wt span,.wt b{color:var(--ok);font-weight:700}.gl{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}.gl b{font-variant-numeric:tabular-nums}
 
 .bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn{font:inherit;font-size:14px;min-height:44px;min-width:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer}
 #setup{display:none}#setup input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 8px}
@@ -61,7 +61,7 @@ body.need #main{display:none}body.need #setup{display:block}
    줄1 잔고 | 90% 넘은 줄 · 줄2 8주 그래프 | 이번 주 저축 · 줄3 항목별 | 거래 · 줄4 예산 밖 | 분납 */
 @media (orientation:landscape) and (min-width:820px){
 #main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
-#main>header{grid-column:1/-1;order:0}
+#main>header{grid-column:1/-1;order:0}#main>.pcard{grid-column:1/-1;order:0}
 #main>.wcard{order:1}#main>section:has(#al){order:2}
 #main>section:has(#w8){order:3}#main>section:has(#wk){order:4}
 #main>.split{order:5;grid-column:1/-1;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
@@ -75,6 +75,7 @@ body.need #main{display:none}body.need #setup{display:block}
 <p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
+<section class="card pcard" id="pc" hidden><div class="pr"><span>다음 주 받을 주급</span><b id="pv"></b></div><p class="note" id="pn"></p></section>
 <section class="card wcard"><div class="wl"><div class="wr"><span>기업통장</span><b id="wb"></b></div><div class="wr"><span>저축(모임통장)</span><b id="wm" style="color:#e3b341"></b></div><div class="wr"><span>현금</span><b id="wc"></b></div><div class="wr wt"><span>총잔고</span><b id="wt"></b></div></div><div class="gl"><span>저축목표 1,000만</span><div class="tr"><div class="fi" id="wg"></div></div><b id="wp"></b></div></section>
 <section class="card"><h2>최근 8주 주급 · 저축</h2><p class="note"><span class="lg" style="--c:var(--bar)"></span>주급 <span class="lg" style="--c:#e3b341"></span>저축(모임통장) · 주급 주 = 목~수 · 매일 2만 = 그 다음 월~금</p><div id="w8"></div><p class="take" id="w8t"></p></section>
 <section class="card"><h2>이번 주 저축</h2><div id="wk"></div></section>
@@ -95,6 +96,10 @@ function heads(){var W=function(e){var g=document.createRange();g.selectNodeCont
   var sp=th.firstElementChild;if(!sp){sp=document.createElement('span');sp.textContent=th.textContent;th.replaceChildren(sp)}sp.style.position='relative';sp.style.left='0';th.style.textAlign='right';th.style.paddingRight='0';
   if(!w)return;sp.style.left=(-(pr+(w-W(sp))/2))+'px'})}
 function draw(){
+ (function(){var P=D.pay,c=document.getElementById('pc');c.hidden=!P;if(!P)return;
+  var w=function(s){var d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+'일월화수목금토'[d.getDay()]+')'};
+  document.getElementById('pv').textContent=f(P.pay)+'원';
+  document.getElementById('pn').textContent=w(P.from)+'~'+w(P.to)+' '+P.count+'건 · '+w(P.payday)+'까지 받을 돈'+(P.left?' · 오늘 남은 '+P.left+'건까지 하면 '+f(P.pay+P.leftPay)+'원':'')})();
  (function(){var W=D.wallet;if(!W)return;var t=0,g=function(id,v){document.getElementById(id).textContent=v==null?'—':f(v)+'원';if(v!=null)t+=v};
   g('wb',W.biz);g('wm',W.moim);g('wc',W.cash);document.getElementById('wt').textContent=f(t)+'원';
   var p=W.moim==null?0:W.moim/W.goal,c=p>=1?'#3ddc5f':p>=.9?'#58a6ff':p>=.5?'#e3b341':p>=.3?'#f0883e':'#ff3b5c',e=document.getElementById('wg');
