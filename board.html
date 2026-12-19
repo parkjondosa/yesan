@@ -78,7 +78,7 @@ body.need #need{display:block}
 <div id="wrap"><div id="cars"></div>
 <div id="notes"></div></div>
 <script>
-// 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 1분마다 새로
+// 🚛 12/17 본인 — 6720·7556·6735 오늘 진행을 가로 선으로 · 지금 칸은 깜빡 · 일이 생기면 바로, 없으면 1분마다
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',LAST='truckBoardLast';
 function getU(){return SRC}
 var MTF=true;   // v1.33 페이지를 열 때마다 접힌 채로 (12/18 본인)
@@ -93,7 +93,7 @@ function mtab(b){   // 📊 v1.20 차량별 이번 달 누적 탕수 (12/18 본�
 }
 
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='1.39';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='1.40';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
@@ -140,15 +140,16 @@ var PAST=null;
 function load(){
  if(PAST) return;
  var u=getU();if(!u){document.body.classList.add('need');return}
- try{var c=JSON.parse(localStorage.getItem(LAST)||'null');if(c&&c.ok){LASTB=c;draw(c)}}catch(e){}
+ if(!LASTB)try{var c=JSON.parse(localStorage.getItem(LAST)||'null');if(c&&c.ok){LASTB=c;draw(c)}}catch(e){}
  fetch(u+'?_='+Date.now()).then(function(r){return r.json()}).then(function(b){
   if(!b||!b.ok){document.getElementById('at').textContent=(b&&b.error)||'못 읽었어요';return}
   if(b.pv&&b.pv!==PV&&sessionStorage.getItem('pvTried')!==b.pv){sessionStorage.setItem('pvTried',b.pv);location.replace(location.pathname+'?v='+b.pv);return}
-  try{localStorage.setItem(LAST,JSON.stringify(b))}catch(e){}LASTB=b;if(!PAST)draw(b)   // 지난 판을 보는 동안은 덮지 않는다 (12/19)
- }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — 1분 뒤 다시'})}
-var LASTB=null;window.addEventListener('resize',function(){if(LASTB&&!PAST)draw(LASTB)});
-setInterval(function(){if(document.visibilityState==='visible')load()},60000);
-document.getElementById('re').onclick=function(){document.getElementById('at').textContent='새로 읽는 중…';load()};
+  var j=JSON.stringify(b);if(j===LASTJ&&Date.now()-DRAWN<60000)return;LASTJ=j;DRAWN=Date.now();   // 바뀐 게 없으면 다시 안 그린다
+  try{localStorage.setItem(LAST,j)}catch(e){}LASTB=b;if(!PAST)draw(b)   // 지난 판을 보는 동안은 덮지 않는다 (12/19)
+ }).catch(function(){document.getElementById('at').textContent='못 읽었어요 — 곧 다시'})}
+var LASTB=null,LASTJ='',DRAWN=0;window.addEventListener('resize',function(){if(LASTB&&!PAST)draw(LASTB)});
+setInterval(function(){if(document.visibilityState==='visible')load()},10000);
+document.getElementById('re').onclick=function(){LASTJ='';document.getElementById('at').textContent='새로 읽는 중…';load()};
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load()});
 
 // 🗂 v1.27 지난 판 다시 보기 (12/18 본인 「어제 완료본 다시 찾아볼 수 있게」)
@@ -185,7 +186,7 @@ function cal(){
 }
 function showPast(d){
  var bar=document.getElementById('pastbar');
- if(!d){PAST=null;bar.innerHTML='';load();return}
+ if(!d){PAST=null;bar.innerHTML='';LASTJ='';if(LASTB)draw(LASTB);load();return}
  PAST=d;document.getElementById('at').textContent='지난 판 읽는 중…';
  // 📸 v1.28 완료본 사진이 있으면 사진을 먼저 (12/18 본인)
  fetch(getU()+'?img='+d+'&_='+Date.now()).then(function(r){return r.json()}).then(function(x){
