@@ -93,7 +93,7 @@ function mtab(b){   // 📊 v1.20 차량별 이번 달 누적 탕수 (12/18 본�
 }
 
 function esc(s){return String(s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
-var PV='1.37';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
+var PV='1.38';  // 페이지 판 — 모양을 고치면 올리고 truck_board.PV 도 같이 (폰이 옛 페이지를 붙잡지 않게)
 function draw(b){
  document.getElementById('ttl').textContent=b.date+' 진행 상황';
  document.getElementById('at').textContent=b.at+' 기준 · v'+PV;
@@ -121,7 +121,7 @@ function draw(b){
     if(i<N-1&&!last) seg+='<i class="'+outSide+outOn+'"></i>';
     if(i<N-1&&last) seg+='<i class="d'+outOn+'"></i>';
     var no=String.fromCharCode(0x2460+i);
-    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.tx||n.done&&n.done!=='✓'||!n.done&&(n.at||n.ar))?'<span>'+esc(n.tx||n.done||(/하차/.test(n.t)&&n.t!=='마당 하차'&&n.at?'입문 ':'도착 ')+(n.at||n.ar)).replace(/\n/g,'<br>')+'</span>':'')+'</div></div>';
+    h+='<div class="node '+cls+'" style="width:'+(100/per)+'%;flex:0 0 '+(100/per)+'%">'+seg+'<div class="lab"><span>'+no+' '+esc(n.t)+(n.co&&i===c.cur?' 진행 중':'')+'</span></div><div class="dot"></div><div class="tm">'+((n.tx||n.done&&n.done!=='✓'||!n.done&&(n.at||n.ar))?'<span>'+esc(n.tx||n.done||(/하차/.test(n.t)&&n.t!=='마당 하차'&&n.at?'입문 ':'도착 ')+(n.at||n.ar)).replace(/(^|\n)(입문|출문|도착|출발) (?=\d)/g,function(m,b,w){return b+w[0]+' '}).replace(/\n/g,'<br>')+'</span>':'')+'</div></div>';
    }
    var lastRow=(r+1)*per>=N, free=per-(N-r*per);
    if(lastRow&&r>0&&free>=2&&sm){h+='<div class="sum in">'+sm+'</div>';sm='';}
