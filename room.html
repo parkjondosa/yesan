@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 <title>관제실</title>
 <style>
-:root{color-scheme:dark;--bg:#0b0d10;--card:#161a1f;--fg:#f1f3f5;--mut:#a3aab3;--line:#39414b;--g:#4ade80;--b:#5aa9f5;--y:#ffb84d;--r:#ff6b6b;--off:#6b7380}
+:root{color-scheme:dark;--bg:#0b0d10;--card:#161a1f;--fg:#f1f3f5;--mut:#a3aab3;--line:#454c55;--g:#4caf7d;--b:#5aa9f5;--y:#ffcc33;--go:#ff9f43;--r:#ff6b6b;--off:#5a616b}
 *{box-sizing:border-box}
 html{background:var(--bg)}
 body{margin:0 auto;max-width:1240px;background:var(--bg);color:var(--fg);font-family:-apple-system,"Apple SD Gothic Neo",sans-serif;
@@ -16,8 +16,11 @@ body{margin:0 auto;max-width:1240px;background:var(--bg);color:var(--fg);font-fa
 button{font:inherit;color:inherit;background:none;border:0;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:2px solid var(--b);outline-offset:2px}
 .top{display:flex;align-items:center;gap:8px}
-h1{font-size:22px;margin:0;flex:1}
-#re{background:#232a32;border:1px solid #3a434d;border-radius:8px;font-size:13px;padding:6px 11px;min-height:40px}
+h1{font-size:18px;margin:0;flex:1}
+#re{background:#232a32;border:1px solid #3a434d;border-radius:8px;font-size:12.5px;padding:5px 9px;min-height:32px;white-space:nowrap;position:relative}#re::after{content:"";position:absolute;inset:-6px}#re:active{transform:scale(.96)}
+/* 예산판·용차현황과 같은 상자 — 오른쪽·아래 선 + 그림자 */
+.team,.box,#health,.boss{position:relative;box-shadow:6px 6px 10px -2px rgba(0,0,0,.7)}
+.team::after,.box::after,#health::after,.boss::after{content:"";position:absolute;top:12px;left:12px;right:-1px;bottom:-1px;border-right:1px solid rgba(154,161,173,.35);border-bottom:1px solid rgba(154,161,173,.35);border-bottom-right-radius:12px;pointer-events:none}
 #at{color:var(--mut);font-size:13px;margin:2px 0 12px}
 #health{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:18px;font-size:15.5px;font-weight:700;line-height:1.4}
 #health small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
@@ -26,19 +29,19 @@ h1{font-size:22px;margin:0;flex:1}
 /* 신호등 */
 .lamp{--c:var(--off);flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:var(--c);position:relative}
 .lamp.g{--c:var(--g)}.lamp.b{--c:var(--b)}.lamp.y{--c:var(--y)}.lamp.r{--c:var(--r)}.lamp.off{--c:var(--off)}
-.lamp.run::after,.lamp.hot::after,.lamp.r::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);animation:ring 2.4s ease-out infinite}
-.lamp.hot::after,.lamp.r::after{animation-duration:.9s}
-@keyframes ring{0%{transform:scale(1);opacity:.65}80%,100%{transform:scale(2.7);opacity:0}}
+.lamp.run::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--c);animation:ring 2.4s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.5}80%,100%{transform:scale(2.4);opacity:0}}
+.lamp.hot,.lamp.r{animation:blink 1s infinite}   /* 용차현황의 「지금 칸」과 같은 깜빡임 */
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{opacity:.3;box-shadow:0 0 0 6px rgba(255,255,255,0)}}
 /* 위 두 칸 */
-.boss{display:block;width:min(420px,100%);margin:0 auto;border-radius:12px;padding:12px 16px;text-align:center;background:var(--card);border:1.5px solid #8a7433}
+.boss{display:block;width:min(420px,100%);margin:0 auto;border-radius:12px;padding:12px 16px;text-align:center;background:var(--card)}
 .boss b{font-size:18px}.boss div{font-size:13.5px;color:var(--mut);margin-top:3px;line-height:1.45}
-.boss.mgr{border-color:#2f6ea8}
-.boss.mgr.on{border-color:var(--b)}
+.boss:first-of-type b,.boss.me b{color:var(--y)}
 #state{display:inline-flex;align-items:center;gap:8px;color:var(--fg);font-size:13.5px}
-.wire{width:2px;height:30px;margin:0 auto;background:var(--line);position:relative;overflow:hidden}
-.wire::after{content:"";position:absolute;left:0;width:2px;height:12px;background:var(--b);animation:drop 1.6s linear infinite}
-.stale .wire::after{display:none}
-@keyframes drop{from{transform:translateY(-12px)}to{transform:translateY(32px)}}
+/* 용차현황의 「가는 길」과 같은 주황 점선 */
+.wire{width:3px;height:32px;margin:2px auto;background:repeating-linear-gradient(180deg,var(--go) 0 8px,transparent 8px 14px);background-size:3px 28px;animation:god 1s linear infinite}
+.stale .wire{background:var(--line);animation:none}
+@keyframes god{to{background-position:0 28px}}
 /* 팀 */
 #teams{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:700px){#teams{grid-template-columns:1fr 1fr}}
@@ -52,13 +55,15 @@ h1{font-size:22px;margin:0;flex:1}
 @media(hover:hover){.it:hover{background:#1e242b}}
 .it .w{flex:1;font-size:15px;line-height:1.35}
 .it .w i{font-style:normal;color:var(--mut);margin-right:5px;font-variant-numeric:tabular-nums}
-.it .t{flex:0 0 auto;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+.it .t{flex:0 0 auto;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:50px;text-align:right}
+.at{flex:0 0 auto;font-size:11.5px;line-height:18px;padding:0 6px;border-radius:5px;border:1px solid #3a434d;color:var(--mut)}
+.at.구글{color:#8ab8ff;border-color:#34507a}.at.깃허브{color:#cfa8ff;border-color:#57427a}
 .it.hot .t{color:var(--fg);font-weight:700}.it.bad .t{color:var(--r);font-weight:700}
 .safe{margin-top:14px}
 @media(min-width:700px){.safe .list{display:grid;grid-template-columns:1fr 1fr}}
 /* 방금 한 일 */
 #low{display:grid;gap:14px;margin-top:14px}
-@media(min-width:700px){#low{grid-template-columns:3fr 2fr;align-items:start}}
+@media(min-width:700px){#low{grid-template-columns:1fr}}
 .box{background:var(--card);border-radius:12px;padding:13px 16px}
 .box h2{font-size:17px;margin:0 0 6px}
 .ev{display:flex;gap:12px;font-size:14px;line-height:1.5;padding:6px 0;border-top:1px solid #232a32}
@@ -75,26 +80,29 @@ dialog[open]{animation:up .2s ease-out}
 .in .no{font-size:13.5px;color:var(--mut);margin:0}
 .in h3{font-size:20px;margin:4px 0 12px;line-height:1.35}
 .now{display:flex;align-items:center;gap:12px;background:#11151a;border-radius:10px;padding:12px 14px;font-size:15px;font-weight:700;margin-bottom:8px}
+.rule{margin:14px 0 6px;font-size:15px;color:var(--y)}
+ul{margin:0 0 12px;padding:0 0 0 20px}li{font-size:15px;line-height:1.5;padding:4px 0}li::marker{color:var(--y)}
 dl{margin:0}dl div{display:flex;gap:14px;padding:10px 0;border-top:1px solid #2b323b;font-size:14.5px;line-height:1.5}
 dl div:first-child{border-top:0}
 dt{flex:0 0 86px;color:var(--mut)}dd{margin:0;flex:1}
 .x{display:block;width:100%;text-align:center;background:#2a323c;border-radius:10px;min-height:46px;margin-top:12px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*,*::after{animation:none!important}}
 </style></head><body>
-<div class="top"><h1>🧭 관제실</h1><button id="re">새로 고침</button></div>
+<div class="top"><h1>🧭 관제실</h1><button id="re">↻ 새로 고침</button></div>
 <div id="at">읽는 중…</div>
 <div id="health"><span class="lamp off"></span><div>신호를 기다리는 중</div></div>
 <div class="legend"><span><i class="lamp g"></i>혼자 돈다</span><span><i class="lamp b"></i>매니저가 부른다</span><span><i class="lamp y"></i>시험 끝, 곧 붙임</span><span><i class="lamp r" style="animation:none"></i>멈춤</span></div>
-<div class="boss"><b>🙋 총괄 박시진</b><div>방향을 정하고, 보내기 전에 「예 / 아니요」</div></div>
+<div class="legend" id="lg"></div>
+<div class="boss me"><b>🙋 총괄 박시진</b><div>방향을 정하고, 보내기 전에 「예 / 아니요」</div></div>
 <div class="wire"></div>
 <div class="boss mgr" id="mgr"><b>🤖 매니저 Claude Code</b><div>살아 있나, 맞게 했나 보고 고친다</div><div id="state"></div></div>
 <div class="wire"></div>
 <div id="teams"></div><div id="safe"></div>
-<div id="low"><div class="box"><h2>방금 한 일</h2><div id="feed"></div></div><div class="box"><h2>어디서 도나</h2><div id="where"></div></div></div>
+<div id="low"><div class="box"><h2>방금 한 일</h2><div id="feed"></div></div></div>
 <dialog id="dlg"><div class="in" id="in"></div></dialog>
 <script>
 // room.py 가 만든다 — 직접 고치지 말고 room_page.html 을 고친 뒤 room.py --page
-var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',PV='1.0',T=[{"name": "🛰 감시팀", "sub": "늘 켜 두고 지켜본다", "items": [{"w": "감시를 묶어 돌리고, 죽으면 되살린다", "p": "watch_hub", "c": "g", "k": "watch_hub", "m": ["늘 켜져 있어요", "감시가 모두 멈춰요. 맥이 다시 켜지면 저절로 돌아와요"]}, {"w": "단톡방 새 글을 읽는다", "p": "watch_kakao", "c": "g", "k": "watch_kakao", "m": ["늘 켜져 있어요", "단톡방 글을 놓쳐요. 감시 1번이 10초 뒤 되살려요"]}, {"w": "은행 문자를 읽는다", "p": "watch_sms · mac_sms", "c": "g", "k": "watch_sms", "m": ["늘 켜져 있어요", "은행 문자가 늦게 들어가요. 감시 1번이 되살려요"]}, {"w": "위치 신호를 받는다", "p": "loc_daemon", "c": "g", "k": "loc_daemon", "m": ["늘 켜져 있어요", "도착·출발이 캘린더에 안 적혀요. 시트에는 남아 있어서 나중에 채울 수 있어요"]}, {"w": "캘린더 칸이 겹치면 알린다", "p": "watch_cal_overlap", "c": "g", "k": "watch_cal_overlap", "m": ["늘 켜져 있어요", "겹친 칸을 늦게 알아채요. 감시 1번이 되살려요"]}, {"w": "노트북 전원·배터리를 본다", "p": "watch_hub 안", "c": "g", "k": "battery", "m": ["1분마다 봐요", "전원이 빠진 걸 모르고 지나갈 수 있어요"]}]}, {"name": "🚛 운행팀", "sub": "6720 하루를 짜고 적는다", "items": [{"w": "배차 → 하루 칸 · 마감 · 체크표", "p": "day_run", "c": "y", "k": "day_run", "m": ["배차가 나올 때 · 마지막 마당 도착 때", "매니저가 예전처럼 하나씩 처리해요"]}, {"w": "신호 → 캘린더 실측 · 다음 주소", "p": "on_signal", "c": "g", "k": "on_signal", "m": ["도착·출발 신호가 올 때마다", "매니저가 캘린더를 직접 고쳐요"]}, {"w": "캘린더 칸을 고치고 옮긴다", "p": "cal", "c": "b", "k": "cal", "m": ["일정이 바뀔 때 매니저가 불러요", "일정이 옛날 시각으로 남아요"]}, {"w": "시트에 납품 줄을 넣는다", "p": "append_delivery", "c": "b", "k": "append_delivery", "m": ["출근보고 바로 뒤에", "그날 납품 줄이 비어요"]}, {"w": "계근 전표 → 수량", "p": "slip", "c": "b", "k": "slip", "m": ["전표가 올 때마다", "수량이 비어요. 출발했는데 전표가 없으면 매니저가 알려요"]}, {"w": "구간별 실제 이동시간", "p": "leg_times", "c": "b", "k": "leg_times", "m": ["도착 예정을 셀 때", "어림으로 셈해서 시각이 틀리기 쉬워요"]}]}, {"name": "🗺 용차팀", "sub": "네 대 동선을 보여 준다", "items": [{"w": "현황판을 1분마다 올린다", "p": "truck_board", "c": "g", "k": "truck_board", "m": ["1분마다", "현황판과 이 화면이 같이 멈춰요"]}, {"w": "공지에서 네 대 배차를 읽는다", "p": "notice_read", "c": "b", "k": "notice_read", "m": ["배차 공지가 올라올 때", "내일 배차가 늦게 잡혀요"]}, {"w": "그날 탕수를 근거로 검산한다", "p": "tally_check", "c": "b", "k": "tally_check", "m": ["집에 온 뒤 하루 한 번", "탕수가 어긋나도 늦게 알아요"]}, {"w": "폰·패드로 보는 화면", "p": "board.html (깃허브)", "c": "g", "k": "board", "m": ["열어 볼 때마다 새로 읽어요", "화면이 마지막 모습으로 멈춰요"]}]}, {"name": "💬 연락팀", "sub": "보고하고 알린다", "items": [{"w": "출근·마감보고 초안을 쓴다", "p": "report", "c": "b", "k": "report", "m": ["마당 첫 신호 · 마지막 마당 도착", "매니저가 양식대로 직접 써요"]}, {"w": "방통방에 보낸다 — 총괄 「예」 뒤에만", "p": "send_kakao", "c": "b", "k": "send_kakao", "m": ["총괄이 「예」 한 뒤에만", "보고가 안 나가요"]}, {"w": "대광방 입문·출 글을 올린다", "p": "kakao_auto", "c": "g", "k": "kakao_auto", "m": ["입문·출문 때 저절로", "매니저가 직접 올려요"]}, {"w": "개인 톡 · 주급 청구", "p": "kakao_to · claim", "c": "b", "k": "kakao_to", "m": ["총괄이 부탁할 때", "글이 안 나가요"]}, {"w": "기상 알람을 폰에 건다", "p": "wake_ntfy", "c": "b", "k": "wake_ntfy", "m": ["기상 칸을 짤 때마다", "폰 알람이 안 울려요"]}, {"w": "관제실 화면에 신호를 올린다", "p": "room", "c": "g", "k": "room", "m": ["1분마다 · 용차 1번과 함께", "이 화면의 신호가 멈춰요"]}]}, {"name": "💰 돈 관리팀", "sub": "장부 둘을 따로 적는다", "items": [{"w": "개인 → 가계부", "p": "add_tx", "c": "b", "k": "add_tx", "m": ["문자나 영수증이 올 때", "장부가 비어요"]}, {"w": "회사 → 6720 시트 (주유·수리·식대)", "p": "corp_card", "c": "b", "k": "corp_card", "m": ["영수증이 올 때", "장부가 비어요"]}, {"w": "예산 90% 넘으면 알린다", "p": "budget_alert", "c": "g", "k": "budget_alert", "m": ["장부에 넣을 때마다 저절로", "넘친 줄을 늦게 알아요"]}, {"w": "토요일 마감보고 때 주를 닫는다", "p": "close_week", "c": "g", "k": "close_week", "m": ["토요일 마감보고 때 저절로", "매니저가 직접 닫아요"]}, {"w": "가계부 검수", "p": "audit", "c": "b", "k": "audit", "m": ["집에 온 뒤 하루 한 번", "빠진 줄을 늦게 찾아요"]}, {"w": "폰으로 보는 예산판", "p": "build_dash_page (깃허브)", "c": "g", "k": "build_dash_page", "m": ["모양을 고칠 때", "화면이 옛 모양으로 남아요"]}]}, {"name": "📚 기록팀", "sub": "깨달음을 볼트에 쌓는다", "items": [{"w": "분류하고 등급을 매긴다", "p": "/tag", "c": "b", "k": "tag", "m": ["새 글이 들어올 때", "글을 찾기 어려워요"]}, {"w": "위키로 엮고 통찰 글을 쓴다", "p": "/ingest", "c": "b", "k": "ingest", "m": ["분류가 끝난 뒤", "글이 이어지지 않아요"]}, {"w": "깨진 링크·빠진 글을 찾는다", "p": "/lint", "c": "b", "k": "lint", "m": ["정리가 끝난 뒤", "깨진 링크가 쌓여요"]}, {"w": "음성메모·대화를 다이어리에", "p": "voice_pull · chat_note", "c": "b", "k": "voice_pull", "m": ["집에 온 뒤 하나씩 여쭙고", "메모가 시트에만 남아요"]}, {"w": "건강을 적는다", "p": "/health", "c": "b", "k": "health", "m": ["말씀하실 때마다", "기록이 비어요"]}]}, {"name": "🛡 안전장치", "sub": "매니저와 프로그램을 함께 지킨다", "safe": 1, "items": [{"w": "고칠 때마다 지난 날로 시험", "p": "board_test · day_run_test", "c": "g", "k": "board_test", "m": ["프로그램을 고쳐 저장할 때마다", "옛날에 되던 것이 깨져도 몰라요. 그래서 통과 못 하면 저장이 안 돼요"]}, {"w": "규칙을 잊지 않게 막는 문 넷", "p": "card · sms · kakao · handoff gate", "c": "g", "k": "card", "m": ["매니저가 답할 때마다", "매니저가 규칙을 빠뜨릴 수 있어요"]}, {"w": "맥이 10분 조용하면 폰 알림", "p": "macWatch (구글 서버)", "c": "g", "k": "macWatch", "m": ["구글 서버가 5분마다 봐요", "맥이 꺼져도 폰이 조용해요"]}, {"w": "재부팅되면 다시 켠다", "p": "boot · restore", "c": "g", "k": "boot", "m": ["맥이 다시 켜질 때", "매니저가 하나씩 다시 켜요"]}]}],W=["💻 맥북 — 카톡 · 문자 · 감시 · Claude", "☁️ 구글 — 시트 · 캘린더 · 위치 기록", "🌐 깃허브 — 예산판 · 용차현황 화면", "📚 볼트 — 글 · 매뉴얼 · 기억"],D=null,OPEN=null,KEEP='roomLast';
+var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',PV='1.1',T=[{"name": "🛰 감시팀", "sub": "늘 켜 두고 지켜본다", "items": [{"w": "감시를 묶어 돌리고, 죽으면 되살린다", "p": "watch_hub", "c": "g", "k": "watch_hub", "m": ["늘 켜져 있어요", "감시가 모두 멈춰요. 맥이 다시 켜지면 저절로 돌아와요"], "at": "맥", "as": "맥에서 돌아요", "r": ["감시는 한 번만 켠다. 같은 감시를 두 벌 돌리지 않는다", "죽은 감시는 10초 뒤 저절로 다시 켠다"]}, {"w": "단톡방 새 글을 읽는다", "p": "watch_kakao", "c": "g", "k": "watch_kakao", "m": ["늘 켜져 있어요", "단톡방 글을 놓쳐요. 감시 1번이 10초 뒤 되살려요"], "at": "맥", "as": "맥에서 돌아요", "r": ["우리 차와 관련된 글만 알린다. 남의 글은 조용히 넘긴다", "배차가 바뀐 글은 언제나 매니저를 깨운다", "못 읽었으면 매니저가 직접 내려서 읽는다. 총괄께 봐 달라고 하지 않는다"]}, {"w": "은행 문자를 읽는다", "p": "watch_sms · mac_sms", "c": "g", "k": "watch_sms", "m": ["늘 켜져 있어요", "은행 문자가 늦게 들어가요. 감시 1번이 되살려요"], "at": "맥", "as": "맥에서 돌아요", "r": ["들어온 문자는 하나도 빠짐없이 알린다", "건수, 한 줄 내용, 마지막 잔액까지 말한다"]}, {"w": "위치 신호를 받는다", "p": "loc_daemon", "c": "g", "k": "loc_daemon", "m": ["늘 켜져 있어요", "도착·출발이 캘린더에 안 적혀요. 시트에는 남아 있어서 나중에 채울 수 있어요"], "at": "맥", "as": "폰이 구글 시트에 남긴 신호를 맥이 읽어요", "r": ["버튼은 도착·시작·완료·출발 넷이다", "정문 입문이 하차지 도착이다", "신호 자리가 캘린더와 어긋나면 고치지 않고 여쭙는다"]}, {"w": "캘린더 칸이 겹치면 알린다", "p": "watch_cal_overlap", "c": "g", "k": "watch_cal_overlap", "m": ["늘 켜져 있어요", "겹친 칸을 늦게 알아채요. 감시 1번이 되살려요"], "at": "맥", "as": "맥에서 돌고, 구글 캘린더를 봐요", "r": ["칸과 칸 사이는 1분 이상 띄운다", "한 칸을 옮기면 앞뒤 칸도 같이 본다"]}, {"w": "노트북 전원·배터리를 본다", "p": "watch_hub 안", "c": "g", "k": "battery", "m": ["1분마다 봐요", "전원이 빠진 걸 모르고 지나갈 수 있어요"], "at": "맥", "as": "맥에서 돌아요", "r": ["배터리로 돌거나 20% 아래면 바로 알린다", "출근 전에 전원이 꽂혔는지 꼭 본다"]}]}, {"name": "🚛 운행팀", "sub": "6720 하루를 짜고 적는다", "items": [{"w": "배차 → 하루 칸 · 마감 · 체크표", "p": "day_run", "c": "y", "k": "day_run", "m": ["배차가 나올 때 · 마지막 마당 도착 때", "매니저가 예전처럼 하나씩 처리해요"], "at": "맥", "as": "맥에서 돌고, 구글 캘린더와 시트에 적어요", "r": ["모르는 이동시간이나 못 읽은 배차가 있으면 지어내지 않고 멈춘다", "총괄이 「예」 하기 전에는 아무것도 보내지 않는다", "지난 날 시험을 통과해야 고친 것이 저장된다"]}, {"w": "신호 → 캘린더 실측 · 다음 주소", "p": "on_signal", "c": "g", "k": "on_signal", "m": ["도착·출발 신호가 올 때마다", "매니저가 캘린더를 직접 고쳐요"], "at": "맥", "as": "맥에서 돌고, 구글 캘린더에 적어요", "r": ["실제 시각으로 덮어쓴다. 지우고 새로 만들지 않는다", "도착하면 걸린 시간과 다음 주소를 함께 알린다", "주소는 좌표가 아니라 일반 주소로 보여 준다"]}, {"w": "캘린더 칸을 고치고 옮긴다", "p": "cal", "c": "b", "k": "cal", "m": ["일정이 바뀔 때 매니저가 불러요", "일정이 옛날 시각으로 남아요"], "at": "맥", "as": "맥에서 돌고, 구글 캘린더를 고쳐요", "r": ["만들기 전에 그날 일정을 먼저 읽는다", "기상에서 집 출발까지는 언제나 60분이다", "마당에는 상차 15분 전에 닿게 짠다", "대기는 상차·하차 칸에 합친다"]}, {"w": "시트에 납품 줄을 넣는다", "p": "append_delivery", "c": "b", "k": "append_delivery", "m": ["출근보고 바로 뒤에", "그날 납품 줄이 비어요"], "at": "맥", "as": "맥에서 돌고, 구글 시트에 적어요", "r": ["출근보고 바로 뒤에 수량을 비워 만든다", "줄 순서는 실제 납품한 순서다"]}, {"w": "계근 전표 → 수량", "p": "slip", "c": "b", "k": "slip", "m": ["전표가 올 때마다", "수량이 비어요. 출발했는데 전표가 없으면 매니저가 알려요"], "at": "맥", "as": "맥에서 돌고, 구글 시트에 적어요", "r": ["출발했는데 전표가 없으면 바로 알린다", "감량 이유가 없으면 기본감량으로 적는다", "전표에 찍힌 공차 시각이 출문 시각이다", "전표 사진은 저장하지 않는다"]}, {"w": "구간별 실제 이동시간", "p": "leg_times", "c": "b", "k": "leg_times", "m": ["도착 예정을 셀 때", "어림으로 셈해서 시각이 틀리기 쉬워요"], "at": "맥", "as": "맥에서 돌아요", "r": ["어림보다 실제로 걸린 시간을 먼저 쓴다", "유난히 오래 걸린 날은 넣을지 여쭙는다"]}]}, {"name": "🗺 용차팀", "sub": "네 대 동선을 보여 준다", "items": [{"w": "현황판을 1분마다 올린다", "p": "truck_board", "c": "g", "k": "truck_board", "m": ["1분마다", "현황판과 이 화면이 같이 멈춰요"], "at": "맥", "as": "맥에서 만들어 구글 서버로 올려요", "r": ["기사님들이 올린 글만 근거로 쓴다", "글이 없어 어림한 시각은 「어림」이라고 적는다", "모두 끝나고 내일 배차가 나오면, 여쭙고 다음 날 판으로 넘긴다"]}, {"w": "공지에서 네 대 배차를 읽는다", "p": "notice_read", "c": "b", "k": "notice_read", "m": ["배차 공지가 올라올 때", "내일 배차가 늦게 잡혀요"], "at": "맥", "as": "맥에서 돌아요", "r": ["공지가 잘려 보이면 끝까지 열어 읽는다", "처음 가는 곳 주소는 공지 아래 업체 주소에서 찾는다"]}, {"w": "그날 탕수를 근거로 검산한다", "p": "tally_check", "c": "b", "k": "tally_check", "m": ["집에 온 뒤 하루 한 번", "탕수가 어긋나도 늦게 알아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["하차한 근거가 있는 것과 어림한 것을 갈라서 센다", "집에 온 뒤 하루 한 번 한다"]}, {"w": "폰·패드로 보는 화면", "p": "board.html (깃허브)", "c": "g", "k": "board", "m": ["열어 볼 때마다 새로 읽어요", "화면이 마지막 모습으로 멈춰요"], "at": "깃허브", "as": "화면은 깃허브에 있고, 내용은 구글 서버에서 받아 와요", "r": ["폰과 패드에서 글자가 겹치지 않는지 보고 올린다", "모양을 고치면 판 번호를 올린다"]}]}, {"name": "💬 연락팀", "sub": "보고하고 알린다", "items": [{"w": "출근·마감보고 초안을 쓴다", "p": "report", "c": "b", "k": "report", "m": ["마당 첫 신호 · 마지막 마당 도착", "매니저가 양식대로 직접 써요"], "at": "맥", "as": "맥에서 돌아요", "r": ["마당 첫 신호에 출근보고, 마지막 납품 뒤 마당 도착에 마감보고", "내일 배차를 함께 적고, 없으면 배차미정", "토요일에는 월요일 배차를 적는다", "보낸 뒤 바뀐 것은 마감보고에 담는다"]}, {"w": "방통방에 보낸다 — 총괄 「예」 뒤에만", "p": "send_kakao", "c": "b", "k": "send_kakao", "m": ["총괄이 「예」 한 뒤에만", "보고가 안 나가요"], "at": "맥", "as": "맥에서 돌아요", "r": ["보낼 글 전체를 먼저 보여 드린다", "총괄이 「예」 한 뒤에만 보낸다"]}, {"w": "대광방 입문·출 글을 올린다", "p": "kakao_auto", "c": "g", "k": "kakao_auto", "m": ["입문·출문 때 저절로", "매니저가 직접 올려요"], "at": "맥", "as": "맥에서 돌아요", "r": ["날마다 되풀이되고 근거가 확실한 글만 묻지 않고 올린다", "이미 올라온 글은 다시 올리지 않는다", "처음이거나 애매하면 먼저 여쭙는다"]}, {"w": "개인 톡 · 주급 청구", "p": "kakao_to · claim", "c": "b", "k": "kakao_to", "m": ["총괄이 부탁할 때", "글이 안 나가요"], "at": "맥", "as": "맥에서 돌아요", "r": ["언제나 보낼 글을 먼저 보여 드리고 보낸다"]}, {"w": "기상 알람을 폰에 건다", "p": "wake_ntfy", "c": "b", "k": "wake_ntfy", "m": ["기상 칸을 짤 때마다", "폰 알람이 안 울려요"], "at": "맥", "as": "맥이 예약하고, 폰 알림 앱이 울려요", "r": ["기상 칸을 짜거나 옮기면 알람도 다시 건다"]}, {"w": "관제실 화면에 신호를 올린다", "p": "room", "c": "g", "k": "room", "m": ["1분마다 · 용차 1번과 함께", "이 화면의 신호가 멈춰요"], "at": "맥", "as": "맥에서 만들어 구글 서버로 올려요", "r": ["글 내용과 금액은 올리지 않는다", "은행 문자·돈 관리·기록팀은 시각도 올리지 않는다"]}]}, {"name": "💰 돈 관리팀", "sub": "장부 둘을 따로 적는다", "items": [{"w": "개인 → 가계부", "p": "add_tx", "c": "b", "k": "add_tx", "m": ["문자나 영수증이 올 때", "장부가 비어요"], "at": "맥", "as": "맥에서 돌고, 구글 시트에 적어요", "r": ["개인 장부와 회사 장부를 섞지 않는다", "모르는 항목은 규칙과 지난 줄에서 찾고, 그래도 모르면 여쭙는다", "메모에는 총괄이 말한 것만 적는다"]}, {"w": "회사 → 6720 시트 (주유·수리·식대)", "p": "corp_card", "c": "b", "k": "corp_card", "m": ["영수증이 올 때", "장부가 비어요"], "at": "맥", "as": "맥에서 돌고, 구글 시트에 적어요", "r": ["회사 카드로 쓴 것은 회사 시트에만 적는다", "한 번에 한 항목씩 넣고 승인번호를 남긴다", "영수증 사진은 저장하지 않는다"]}, {"w": "예산 90% 넘으면 알린다", "p": "budget_alert", "c": "g", "k": "budget_alert", "m": ["장부에 넣을 때마다 저절로", "넘친 줄을 늦게 알아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["90%를 처음 넘을 때 폰으로 한 번 알린다", "넘친 줄은 그 자리에서 말씀드린다"]}, {"w": "토요일 마감보고 때 주를 닫는다", "p": "close_week", "c": "g", "k": "close_week", "m": ["토요일 마감보고 때 저절로", "매니저가 직접 닫아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["토요일 마감보고 때 저절로 닫고 결과만 알린다"]}, {"w": "가계부 검수", "p": "audit", "c": "b", "k": "audit", "m": ["집에 온 뒤 하루 한 번", "빠진 줄을 늦게 찾아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["예산·잔액·문자·겹친 줄을 맞춰 본다", "집에 온 뒤 하루 한 번 한다"]}, {"w": "폰으로 보는 예산판", "p": "build_dash_page (깃허브)", "c": "g", "k": "build_dash_page", "m": ["모양을 고칠 때", "화면이 옛 모양으로 남아요"], "at": "깃허브", "as": "화면은 깃허브에 있고, 내용은 구글 시트에서 받아 와요", "r": ["언제나 어두운 화면으로 만든다", "열쇠가 있어야 내용이 보인다"]}]}, {"name": "📚 기록팀", "sub": "깨달음을 볼트에 쌓는다", "items": [{"w": "분류하고 등급을 매긴다", "p": "/tag", "c": "b", "k": "tag", "m": ["새 글이 들어올 때", "글을 찾기 어려워요"], "at": "맥", "as": "맥에서 돌아요", "r": ["정해 둔 낱말에서만 고른다", "원본 글은 고치지 않는다"]}, {"w": "위키로 엮고 통찰 글을 쓴다", "p": "/ingest", "c": "b", "k": "ingest", "m": ["분류가 끝난 뒤", "글이 이어지지 않아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["중요도 1~3만 위키로 올린다", "새 글은 있던 글과 이어 쓴다"]}, {"w": "깨진 링크·빠진 글을 찾는다", "p": "/lint", "c": "b", "k": "lint", "m": ["정리가 끝난 뒤", "깨진 링크가 쌓여요"], "at": "맥", "as": "맥에서 돌아요", "r": ["파일은 지우지 않고 여쭙는다", "확실한 링크만 저절로 고친다"]}, {"w": "음성메모·대화를 다이어리에", "p": "voice_pull · chat_note", "c": "b", "k": "voice_pull", "m": ["집에 온 뒤 하나씩 여쭙고", "메모가 시트에만 남아요"], "at": "맥", "as": "맥에서 돌아요", "r": ["하나씩 여쭙고 고른 것만 옮긴다", "깨달음은 총괄의 말 그대로 살린다"]}, {"w": "건강을 적는다", "p": "/health", "c": "b", "k": "health", "m": ["말씀하실 때마다", "기록이 비어요"], "at": "맥", "as": "맥에서 돌고, 구글 시트에 적어요", "r": ["적기만 한다. 진단이나 판단은 하지 않는다"]}]}, {"name": "🛡 안전장치", "sub": "매니저와 프로그램을 함께 지킨다", "safe": 1, "items": [{"w": "고칠 때마다 지난 날로 시험", "p": "board_test · day_run_test", "c": "g", "k": "board_test", "m": ["프로그램을 고쳐 저장할 때마다", "옛날에 되던 것이 깨져도 몰라요. 그래서 통과 못 하면 저장이 안 돼요"], "at": "맥", "as": "맥에서 돌아요", "r": ["시험을 통과하지 못하면 저장되지 않는다", "그날 실제 글을 저녁마다 시험으로 더한다"]}, {"w": "규칙을 잊지 않게 막는 문 넷", "p": "card · sms · kakao · handoff gate", "c": "g", "k": "card", "m": ["매니저가 답할 때마다", "매니저가 규칙을 빠뜨릴 수 있어요"], "at": "맥", "as": "맥에서 돌아요", "r": ["모르면 카드, 캘린더, 볼트 순서로 찾고 그다음 여쭙는다", "총괄께 손일을 넘기기 전에 도구부터 찾는다"]}, {"w": "맥이 10분 조용하면 폰 알림", "p": "macWatch (구글 서버)", "c": "g", "k": "macWatch", "m": ["구글 서버가 5분마다 봐요", "맥이 꺼져도 폰이 조용해요"], "at": "구글", "as": "구글 서버에서 돌아요. 그래서 맥이 꺼져도 알릴 수 있어요", "r": ["10분 동안 소식이 없으면 폰으로 알린다", "돌아오면 「다시 연결」이라고 알린다"]}, {"w": "재부팅되면 다시 켠다", "p": "boot · restore", "c": "g", "k": "boot", "m": ["맥이 다시 켜질 때", "매니저가 하나씩 다시 켜요"], "at": "맥", "as": "맥에서 돌아요", "r": ["앱, 카톡, 감시, 매니저 순서로 다시 켠다", "이미 켜진 것은 또 켜지 않는다"]}]}],D=null,OPEN=null,KEEP='roomLast';
 function $(i){return document.getElementById(i)}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function now(){return Date.now()/1000}
@@ -119,7 +127,7 @@ function card(t,ti){
  var up=0,must=0;t.items.forEach(function(it){var s=(D&&D.s[it.k])||{};if('a' in s){must++;up+=s.a}});
  var h='<section class="team'+(t.safe?' safe':'')+'"><h2>'+esc(t.name)+(must&&!stale()?'<span>'+up+'/'+must+' 도는 중</span>':'')+'</h2><p>'+esc(t.sub)+'</p><div class="list">';
  t.items.forEach(function(it,i){var v=look(it);
-  h+='<button class="it'+(v.hot?' hot':'')+(v.bad?' bad':'')+'" onclick="show('+ti+','+i+')"><span class="lamp '+v.l+'"></span><span class="w"><i>'+(i+1)+'</i>'+esc(it.w)+'</span><span class="t">'+esc(v.t)+'</span></button>'});
+  h+='<button class="it'+(v.hot?' hot':'')+(v.bad?' bad':'')+'" onclick="show('+ti+','+i+')"><span class="lamp '+v.l+'"></span><span class="w"><i>'+(i+1)+'</i>'+esc(it.w)+'</span><span class="at '+it.at+'">'+it.at+'</span><span class="t">'+esc(v.t)+'</span></button>'});
  return h+'</div></section>'}
 function draw(){
  var old=stale();document.body.classList.toggle('stale',old);
@@ -136,18 +144,17 @@ function draw(){
  $('state').innerHTML=D&&!old?'<span class="lamp '+(m?'b hot':'off')+'"></span>'+(m?'지금 일하는 중':'지켜보는 중 · 마지막 일 '+ago(D.mgr)):'';
  var by={};T.forEach(function(t){t.items.forEach(function(it,i){by[it.k]=nm(t).replace('팀','')+' '+(i+1)+'번'})});
  $('feed').innerHTML=D&&D.feed.length?D.feed.map(function(f){return '<div class="ev"><b>'+hm(f[0])+'</b><span>'+esc(f[2])+' <small>'+esc(by[f[1]]||'')+'</small></span></div>'}).join(''):'<div class="ev"><span>최근 여섯 시간 동안 한 일이 없어요</span></div>';
- $('where').innerHTML=W.map(function(w){return '<div class="ev"><span>'+esc(w)+'</span></div>'}).join('');
  if(OPEN&&$('dlg').open)fill()}
 function fill(){
  var t=T[OPEN[0]],it=t.items[OPEN[1]],v=look(it),s=(D&&D.s[it.k])||{},name=nm(t).replace('팀','')+' '+(OPEN[1]+1)+'번';
  var priv=/돈|기록/.test(t.name)||it.k==='watch_sms';
- var r=[['언제 도나',it.m[0]],['멈추면',it.m[1]]];
+ var r=[['언제 도나',it.m[0]],['어디서 도나',it.as],['멈추면',it.m[1]]];
  if(priv)r.push(['마지막','개인 기록이라 여기엔 시각을 안 보여요']);
  else if(s.l)r.push(['마지막',ago(s.l)+(/전|어제|\//.test(ago(s.l))?' ('+hm(s.l)+')':'')]);
  if(s.n)r.push(['오늘',s.n+'번']);
  r.push(['누가 돌리나',{g:'혼자 돌아요',b:'매니저가 불러요',y:'곧 혼자 돌아요'}[it.c]]);
  r.push(['프로그램',it.p]);r.push(['부를 때','「관제실 '+name+'」']);
- $('in').innerHTML='<p class="no">'+esc(t.name)+' '+(OPEN[1]+1)+'번</p><h3>'+esc(it.w)+'</h3><div class="now"><span class="lamp '+v.l+'"></span>'+esc(v.say)+'</div><dl>'+r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl><button class="x" onclick="$(\'dlg\').close()">닫기</button>'}
+ $('in').innerHTML='<p class="no">'+esc(t.name)+' '+(OPEN[1]+1)+'번</p><h3>'+esc(it.w)+'</h3><div class="now"><span class="lamp '+v.l+'"></span>'+esc(v.say)+'</div><p class="rule"><b>운영 규칙</b></p><ul>'+it.r.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><dl>'+r.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>'}).join('')+'</dl><button class="x" onclick="$(\'dlg\').close()">닫기</button>'}
 function show(a,b){OPEN=[a,b];fill();$('dlg').showModal()}
 $('dlg').addEventListener('click',function(e){if(e.target===this)this.close()});
 T.forEach(function(t){t.items.forEach(function(it){if(it.k==='board'||it.k==='build_dash_page')it.web=1})});
@@ -156,6 +163,7 @@ function load(){fetch(SRC+'?room=1&_='+Date.now()).then(function(r){return r.jso
   if(d.pv!==PV&&sessionStorage.getItem('pv')!==d.pv){sessionStorage.setItem('pv',d.pv);location.replace(location.pathname+'?v='+d.pv);return}
   D=d;try{localStorage.setItem(KEEP,JSON.stringify(d))}catch(e){}draw()}).catch(function(){draw();$('at').textContent='신호를 못 읽었어요 · 1분 뒤 다시 읽어요'})}
 try{D=JSON.parse(localStorage.getItem(KEEP)||'null')}catch(e){}
+(function(){var n={};T.forEach(function(t){t.items.forEach(function(it){n[it.at]=(n[it.at]||0)+1})});$('lg').innerHTML=['맥','구글','깃허브'].map(function(k){return '<span><i class="at '+k+'" style="font-style:normal">'+k+'</i>'+{'맥':'노트북','구글':'구글 서버','깃허브':'웹 화면'}[k]+' '+(n[k]||0)+'칸</span>'}).join('')})();
 draw();load();
 setInterval(function(){if(document.visibilityState==='visible')load()},60000);
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')load()});
