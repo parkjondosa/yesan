@@ -100,9 +100,9 @@ function draw(){
   var w=function(s){var d=new Date(s+'T00:00:00');return (d.getMonth()+1)+'/'+d.getDate()+'('+'일월화수목금토'[d.getDay()]+')'};
   var Q=P.prev;document.getElementById('p0').hidden=!Q;
   if(Q){document.getElementById('pv0').textContent=f(Q.got||Q.pay)+'원';
-   document.getElementById('pn0').textContent=Q.got?w(Q.gotOn)+' 받았어요':(Q.to?w(Q.from)+'~'+w(Q.to)+' '+Q.count+'건\n':'')+w(Q.payday)+'까지 받을 돈'}
+   document.getElementById('pn0').textContent=Q.got?w(Q.gotOn)+' 받았어요':(Q.to?w(Q.from)+'~'+w(Q.to)+' '+Q.count+'건\n':'')+w(Q.payday)+' 지급분'}
   document.getElementById('pv').textContent=f(P.pay)+'원';
-  document.getElementById('pn').textContent=(P.count?w(P.from)+'~'+w(P.to)+' '+P.count+'건\n'+w(P.payday)+'까지 받을 돈':'일한 만큼 쌓여요\n'+w(P.payday)+'까지 받을 돈')+(P.left?'\n남은 '+P.left+'건까지 '+f(P.pay+P.leftPay)+'원':'')})();
+  document.getElementById('pn').textContent=(P.count?w(P.from)+'~'+w(P.to)+' '+P.count+'건\n'+w(P.payday)+' 지급분':'일한 만큼 쌓여요\n'+w(P.payday)+' 지급분')+(P.left?'\n남은 '+P.left+'건까지 '+f(P.pay+P.leftPay)+'원':'')})();
  (function(){var W=D.wallet;if(!W)return;var t=0,g=function(id,v){document.getElementById(id).textContent=v==null?'—':f(v)+'원';if(v!=null)t+=v};
   g('wb',W.biz);g('wm',W.moim);g('wc',W.cash);document.getElementById('wt').textContent=f(t)+'원';
   var p=W.moim==null?0:W.moim/W.goal,c=p>=1?'#3ddc5f':p>=.9?'#58a6ff':p>=.5?'#e3b341':p>=.3?'#f0883e':'#ff3b5c',e=document.getElementById('wg');
