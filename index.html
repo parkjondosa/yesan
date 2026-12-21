@@ -75,8 +75,8 @@ body.need #main{display:none}body.need #setup{display:block}
 <p class="err" id="err"></p><input id="u" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec?dash=…">
 <button class="btn" id="save" type="button">저장하고 열기</button></section><div id="main">
 <header><h1>가계부 예산판</h1><div class="bar2"><p class="at" id="at"></p><button class="btn" id="re" type="button">↻</button><button class="btn" id="reset" type="button">주소 다시 넣기</button></div></header>
-<section class="card pcard" id="pc" hidden><div class="p2"><div id="p0"><span>이번 주급</span><b id="pv0"></b><p class="note" id="pn0"></p></div><div><span>다음 주급</span><b id="pv"></b><p class="note" id="pn"></p></div></div></section>
 <section class="card wcard"><div class="wl"><div class="wr"><span>기업통장</span><b id="wb"></b></div><div class="wr"><span>저축(모임통장)</span><b id="wm" style="color:#e3b341"></b></div><div class="wr"><span>현금</span><b id="wc"></b></div><div class="wr wt"><span>총잔고</span><b id="wt"></b></div></div><div class="gl"><span>저축목표 1,000만</span><div class="tr"><div class="fi" id="wg"></div></div><b id="wp"></b></div></section>
+<section class="card pcard" id="pc" hidden><div class="p2"><div id="p0"><span>이번 주급</span><b id="pv0"></b><p class="note" id="pn0"></p></div><div><span>다음 주급</span><b id="pv"></b><p class="note" id="pn"></p></div></div></section>
 <section class="card"><h2>최근 8주 주급 · 저축</h2><p class="note"><span class="lg" style="--c:var(--bar)"></span>주급 <span class="lg" style="--c:#e3b341"></span>저축(모임통장) · 주급 주 = 목~수 · 매일 2만 = 그 다음 월~금</p><div id="w8"></div><p class="take" id="w8t"></p></section>
 <section class="card"><h2>이번 주 저축</h2><div id="wk"></div></section>
 <section class="card"><h2>90% 넘은 줄</h2><p class="note">노랑 90%↑ · 빨강 100%↑</p><ul class="al" id="al"></ul></section>
@@ -102,7 +102,7 @@ function draw(){
   if(Q){document.getElementById('pv0').textContent=f(Q.got||Q.pay)+'원';
    document.getElementById('pn0').textContent=Q.got?w(Q.gotOn)+' 받았어요':(Q.to?w(Q.from)+'~'+w(Q.to)+' '+Q.count+'건\n':'')+w(Q.payday)+' 지급분'}
   document.getElementById('pv').textContent=f(P.pay)+'원';
-  document.getElementById('pn').textContent=(P.count?w(P.from)+'~'+w(P.to)+' '+P.count+'건\n'+w(P.payday)+' 지급분':'일한 만큼 쌓여요\n'+w(P.payday)+' 지급분')+(P.left?'\n금일진행(미정) '+P.left+'건':'')})();
+  document.getElementById('pn').textContent=(P.count?w(P.from)+'~'+w(P.to)+' '+P.count+'건\n'+w(P.payday)+' 지급분':w(P.payday)+' 지급분')+(P.left?'\n금일진행(미정) '+P.left+'건\n'+f(P.leftPay)+'원':'')})();
  (function(){var W=D.wallet;if(!W)return;var t=0,g=function(id,v){document.getElementById(id).textContent=v==null?'—':f(v)+'원';if(v!=null)t+=v};
   g('wb',W.biz);g('wm',W.moim);g('wc',W.cash);document.getElementById('wt').textContent=f(t)+'원';
   var p=W.moim==null?0:W.moim/W.goal,c=p>=1?'#3ddc5f':p>=.9?'#58a6ff':p>=.5?'#e3b341':p>=.3?'#f0883e':'#ff3b5c',e=document.getElementById('wg');
