@@ -181,8 +181,9 @@ function draw(){
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
   var C_N='var(--bad)',C_E='var(--warn)',C_D='var(--ok)',done=W.done||0,ok=done>0,est=Math.max(W.est,0);
   box.append(el('p','sub',md(W.payday)+' 주급 '+f(W.pay)+'원 · '+md(W.until)+'까지'));
-  var hv=el('div','wv');var hb=el('b',null,f(ok?done:W.est)+'원');hb.style.color=ok?C_D:C_E;hv.append(el('span',null,ok?'저축 확정':'저축 예상 가능'),hb);box.append(hv);
-  if(ok){var t=el('p','sub',W.done>=W.est?'예상 가능 '+f(W.est)+'원 — 다 넣었어요':'예상 가능 '+f(W.est)+'원 중 '+f(W.est-done)+'원 더 넣을 수 있어요');box.append(t)}
+  //  🔒 넣고 나면 「저축 마감」 — 넣은 돈이 기업통장에서 빠져 예상이 마이너스로 보이던 것 (12/22 본인 「저축이 마감됐는데 왜 마이너스」)
+  var hv=el('div','wv');var hb=el('b',null,f(ok?done:est)+'원');hb.style.color=ok?C_D:C_E;hv.append(el('span',null,ok?'🔒 저축 마감':'저축 예상 가능'),hb);box.append(hv);
+  if(ok){var t=el('p','sub',W.est>0?'이번 주 저축 마감 · 기업통장에 '+f(W.est)+'원 더 남아 있어요':'이번 주 저축 마감 — 다음 주급 때 다시 떠요');box.append(t)}
   //  가로 막대: 기업통장 = 꼭 나갈 돈(빨강) + 넣은 것(초록) + 아직 넣을 수 있는 것(노랑)
   var tot=Math.max(W.biz,W.need+est,1),bar=el('div','wbar');
   [[W.need,C_N],[Math.min(done,est),C_D],[Math.max(est-done,0),C_E]].forEach(function(x){if(x[0]<=0)return;var s=el('div');s.style.width=(x[0]/tot*100)+'%';s.style.background=x[1];bar.append(s)});
@@ -192,7 +193,7 @@ function draw(){
   row('꼭 나갈 돈',f(W.need)+'원',C_N,C_N);
   W.detail.forEach(function(x){row('　'+x[0],f(x[1])+'원',null,null,'wsub')});
   if(ok)row('넣은 것',f(done)+'원',C_D,C_D);
-  row(ok?'더 넣을 수 있는 것':'저축 예상 가능',f(Math.max(W.est-done,0))+'원',C_E,C_E,'wtop');
+  if(!ok)row('저축 예상 가능',f(est)+'원',C_E,C_E,'wtop');
   box.append(tb)})();
  heads();
 }
