@@ -21,16 +21,17 @@ footer form{display:flex;gap:8px;max-width:720px;margin:0 auto}
 textarea{flex:1;resize:none;height:46px;max-height:140px;border-radius:12px;border:1px solid #2f3542;background:#0f1115;color:#e7e9ee;padding:11px 12px;font:inherit}
 button{min-width:64px;min-height:46px;border:0;border-radius:12px;background:#f5d547;color:#1a1a1a;font-weight:700;font-size:16px}
 button:active{transform:scale(.96)}button:disabled{opacity:.5}
-#lock{color:#9aa3b2;font-size:13px;text-align:center;padding:6px}
+#lock{color:#9aa3b2;font-size:14px;text-align:center;padding:6px}#lock button{margin-top:6px;min-height:40px;padding:0 14px}[hidden]{display:none!important}
 </style></head><body>
 <header><a href="room.html">← 관제실</a><h1>💬 팀 단톡방</h1><span id="st"></span></header>
 <main id="list"></main>
-<footer><div id="lock" hidden>입력은 총괄만 할 수 있어요 · 받은 링크로 한 번 열어 주세요</div>
+<footer><div id="lock" hidden>입력은 총괄만 할 수 있어요<br><button id="pk" type="button">🔑 열쇠 넣기 (카톡 링크 붙여넣기)</button></div>
 <form id="f"><textarea id="tx" placeholder="매니저와 팀장들에게 한마디"></textarea><button id="go">보내기</button></form></footer>
 <script>
 var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',AV={'매니저':'🧭','총괄':'🙂','정보팀장':'📚','서비스개발팀장':'🛠','모니터링팀장':'🛰','용차운용팀장':'🚛','행정지원팀장':'🗂','재무팀장':'💰'};
 var h=location.hash.match(/k=([\w-]+)/);if(h){localStorage.setItem('ukey',h[1]);history.replaceState(null,'',location.pathname)}
-var KEY=localStorage.getItem('ukey');if(!KEY){document.getElementById('f').hidden=true;document.getElementById('lock').hidden=false}
+var KEY=localStorage.getItem('ukey');function lockUI(){document.getElementById('f').hidden=!KEY;document.getElementById('lock').hidden=!!KEY}lockUI();
+document.getElementById('pk').addEventListener('click',function(){var v=prompt('카톡 「나와의 채팅」의 팀 단톡방 링크를 길게 눌러 복사한 뒤 여기에 붙여 넣어 주세요');if(!v)return;var m=v.match(/k=([\w-]+)/)||v.trim().match(/^([\w-]{16,})$/);if(!m){alert('링크를 못 알아봤어요 · 다시 붙여 넣어 주세요');return}KEY=m[1];localStorage.setItem('ukey',KEY);lockUI()});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var LAST=-1;
 function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
@@ -40,6 +41,6 @@ function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;var atEnd=inne
  document.getElementById('list').innerHTML=o;if(atEnd||LAST>0)scrollTo(0,document.body.scrollHeight)}
 function load(){fetch(SRC+'?team=1&n=150&_='+Date.now()).then(function(r){return r.json()}).then(function(d){draw(d.msgs||[]);document.getElementById('st').textContent=new Date().toTimeString().slice(0,5)+' 읽음'}).catch(function(){document.getElementById('st').textContent='못 읽음 · 곧 다시'})}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('tx'),v=t.value.trim();if(!v)return;var b=document.getElementById('go');b.disabled=true;
- fetch(SRC,{method:'POST',body:JSON.stringify({ukey:KEY,say:v})}).then(function(r){return r.json()}).then(function(d){if(d.ok){t.value='';load()}else alert(d.error||'못 보냈어요')}).catch(function(){alert('못 보냈어요 · 다시 눌러 주세요')}).finally(function(){b.disabled=false})});
+ fetch(SRC,{method:'POST',body:JSON.stringify({ukey:KEY,say:v})}).then(function(r){return r.json()}).then(function(d){if(d.ok){t.value='';load()}else{alert(d.error||'못 보냈어요');if(/열쇠/.test(d.error||'')){localStorage.removeItem('ukey');KEY=null;lockUI()}}}).catch(function(){alert('못 보냈어요 · 다시 눌러 주세요')}).finally(function(){b.disabled=false})});
 load();setInterval(load,15000);
 </script></body></html>
