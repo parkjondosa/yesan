@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1115"><title>💬 팀 단톡방</title><link rel="apple-touch-icon" href="icon-room-180.png">
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#0f1115;color:#e7e9ee;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
+header{position:sticky;top:0;z-index:2;background:#161a21;border-bottom:1px solid #262b35;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header a{color:#9aa3b2;text-decoration:none;font-size:15px}header h1{font-size:18px;margin:0;flex:1}#st{font-size:12px;color:#7d8594}
+main{padding:12px 12px 120px;max-width:720px;margin:0 auto}
+.day{text-align:center;color:#7d8594;font-size:12px;margin:14px 0 6px}
+.m{display:flex;gap:8px;margin:8px 0;align-items:flex-end}
+.m .av{width:34px;height:34px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:18px;background:#232833}
+.m .col{max-width:78%}.m .who{font-size:12px;color:#9aa3b2;margin:0 0 3px 2px}
+.m .b{padding:9px 12px;border-radius:14px;background:#1f242e;white-space:pre-wrap;word-break:break-word}
+.m .tm{font-size:11px;color:#6f7786;white-space:nowrap;margin-bottom:2px}
+.m.mgr .b{background:#1d3550}.m.mgr .av{background:#1d3550}
+.m.me{flex-direction:row-reverse}.m.me .b{background:#f5d547;color:#1a1a1a}.m.me .who{text-align:right}
+.tag{display:inline-block;font-size:11px;padding:0 6px;border-radius:8px;margin-right:6px;background:#2d3340;color:#c9cfda}
+.tag.지시{background:#5a2d2d;color:#ffd5d5}.tag.보고{background:#24402c;color:#cdf0d6}.tag.건의{background:#4a3b1c;color:#ffe7b0}.tag.의견{background:#2b3552;color:#d3dcff}
+footer{position:fixed;left:0;right:0;bottom:0;background:#161a21;border-top:1px solid #262b35;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+footer form{display:flex;gap:8px;max-width:720px;margin:0 auto}
+textarea{flex:1;resize:none;height:46px;max-height:140px;border-radius:12px;border:1px solid #2f3542;background:#0f1115;color:#e7e9ee;padding:11px 12px;font:inherit}
+button{min-width:64px;min-height:46px;border:0;border-radius:12px;background:#f5d547;color:#1a1a1a;font-weight:700;font-size:16px}
+button:active{transform:scale(.96)}button:disabled{opacity:.5}
+#lock{color:#9aa3b2;font-size:13px;text-align:center;padding:6px}
+</style></head><body>
+<header><a href="room.html">← 관제실</a><h1>💬 팀 단톡방</h1><span id="st"></span></header>
+<main id="list"></main>
+<footer><div id="lock" hidden>입력은 총괄만 할 수 있어요 · 받은 링크로 한 번 열어 주세요</div>
+<form id="f"><textarea id="tx" placeholder="매니저와 팀장들에게 한마디"></textarea><button id="go">보내기</button></form></footer>
+<script>
+var SRC='https://script.google.com/macros/s/AKfycbzLEU3UxZDwYKKIh967393_4n5ZA2P9kQO8N6I7_lLL-X--yIHr0omyx0mpG9LzdW4XmA/exec',AV={'매니저':'🧭','총괄':'🙂','정보팀장':'📚','서비스개발팀장':'🛠','모니터링팀장':'🛰','용차운용팀장':'🚛','행정지원팀장':'🗂','재무팀장':'💰'};
+var h=location.hash.match(/k=([\w-]+)/);if(h){localStorage.setItem('ukey',h[1]);history.replaceState(null,'',location.pathname)}
+var KEY=localStorage.getItem('ukey');if(!KEY){document.getElementById('f').hidden=true;document.getElementById('lock').hidden=false}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var LAST=-1;
+function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
+ var o='',d='';ms.forEach(function(m){var day=m.t.slice(0,10);if(day!==d){d=day;o+='<div class="day">'+esc(day)+'</div>'}
+  var c=m.who==='총괄'?'me':m.who==='매니저'?'mgr':'';
+  o+='<div class="m '+c+'"><div class="av">'+(AV[m.who]||'🧑‍✈️')+'</div><div class="col"><div class="who">'+esc(m.who==='총괄'?'총괄 (오빠)':m.who)+'</div><div class="b">'+(m.kind?'<span class="tag '+esc(m.kind)+'">'+esc(m.kind)+'</span>':'')+esc(m.text)+'</div></div><div class="tm">'+esc(m.t.slice(11))+'</div></div>'});
+ document.getElementById('list').innerHTML=o;if(atEnd||LAST>0)scrollTo(0,document.body.scrollHeight)}
+function load(){fetch(SRC+'?team=1&n=150&_='+Date.now()).then(function(r){return r.json()}).then(function(d){draw(d.msgs||[]);document.getElementById('st').textContent=new Date().toTimeString().slice(0,5)+' 읽음'}).catch(function(){document.getElementById('st').textContent='못 읽음 · 곧 다시'})}
+document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('tx'),v=t.value.trim();if(!v)return;var b=document.getElementById('go');b.disabled=true;
+ fetch(SRC,{method:'POST',body:JSON.stringify({ukey:KEY,say:v})}).then(function(r){return r.json()}).then(function(d){if(d.ok){t.value='';load()}else alert(d.error||'못 보냈어요')}).catch(function(){alert('못 보냈어요 · 다시 눌러 주세요')}).finally(function(){b.disabled=false})});
+load();setInterval(load,15000);
+</script></body></html>
