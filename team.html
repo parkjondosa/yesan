@@ -41,6 +41,7 @@ function say(i){var s=window.speechSynthesis;if(!s){alert('이 브라우저는 �
  var was=PLAY;s.cancel();PLAY=-1;mark();if(was===i)return;var m=MS[i];if(!m)return;
  var txt=(m.who==='총괄'?'총괄':m.who)+(m.kind?' '+m.kind:'')+'. '+m.text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/#(\d+)/g,'$1번 글');
  var u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=1.05;var v=koVoice();if(v)u.voice=v;u.pitch=1;
+ var kv=(s.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)});document.getElementById('st').textContent='🔊 '+(v?v.name:'기본 목소리')+' · 한국어 '+kv.length+'개 · v3';
  u.onend=u.onerror=function(){if(PLAY===i){PLAY=-1;mark()}};PLAY=i;mark();s.speak(u)}
 // 🗣 목소리 고르기 — 아이폰엔 일부러 로봇처럼 만든 목소리(Grandpa·Rocko·Eddy…)가 한국어로도 섞여 있어 그게 먼저 잡힌다 (12/24 총괄 「중저음에 로봇 같아」)
 //    유나(Yuna) 고급·향상 → 유나 → 그 밖의 보통 한국어 목소리 순 · 장난 목소리는 뺀다
