@@ -23,9 +23,14 @@ button{min-width:64px;min-height:46px;border:0;border-radius:12px;background:#f5
 button:active{transform:scale(.96)}button:disabled{opacity:.5}
 .pl{min-width:0;min-height:0;width:34px;height:34px;margin:5px 0 0 2px;padding:0;border-radius:50%;background:#2a303c;color:#e7e9ee;font-size:14px;font-weight:400;line-height:34px}
 .m.me .pl{float:right;margin:5px 2px 0 0}.pl.on{background:#f5d547;color:#1a1a1a}
+#vb{min-width:40px;min-height:40px;padding:0;background:#232833;color:#e7e9ee;font-size:18px;border-radius:10px}
+#vp{position:sticky;top:60px;z-index:3;background:#161a21;border-bottom:1px solid #262b35;padding:8px 12px;max-height:50vh;overflow:auto}
+#vl button{display:block;width:100%;min-height:44px;margin:4px 0;text-align:left;padding:0 12px;background:#232833;color:#e7e9ee;font-weight:400;font-size:15px}
+#vl button.on{background:#f5d547;color:#1a1a1a;font-weight:700}#vl p{color:#9aa3b2;font-size:13px;margin:4px 2px}
 #lock{color:#9aa3b2;font-size:14px;text-align:center;padding:6px}#lock button{margin-top:6px;min-height:40px;padding:0 14px}[hidden]{display:none!important}
 </style></head><body>
-<header><a href="room.html">← 관제실</a><h1>💬 팀 단톡방</h1><span id="st"></span></header>
+<header><a href="room.html">← 관제실</a><h1>💬 팀 단톡방</h1><button id="vb" type="button" aria-label="목소리 고르기">🗣</button><span id="st"></span></header>
+<div id="vp" hidden><div id="vl"></div></div>
 <main id="list"></main>
 <footer><div id="lock" hidden>입력은 총괄만 할 수 있어요<br><button id="pk" type="button">🔑 열쇠 넣기 (카톡 링크 붙여넣기)</button></div>
 <form id="f"><textarea id="tx" placeholder="매니저와 팀장들에게 한마디"></textarea><button id="go">보내기</button></form></footer>
@@ -46,10 +51,20 @@ function say(i){var s=window.speechSynthesis;if(!s){alert('이 브라우저는 �
 // 🗣 목소리 고르기 — 아이폰엔 일부러 로봇처럼 만든 목소리(Grandpa·Rocko·Eddy…)가 한국어로도 섞여 있어 그게 먼저 잡힌다 (12/24 총괄 「중저음에 로봇 같아」)
 //    유나(Yuna) 고급·향상 → 유나 → 그 밖의 보통 한국어 목소리 순 · 장난 목소리는 뺀다
 var BADV=/grandpa|grandma|rocko|eddy|flo|reed|sandy|shelley|eloquence|bells|bubbles|organ|whisper|zarvox|trinoids|albert|bahh|boing|cellos|fred|junior|ralph|wobble|bad news|good news|jester|superstar/i;
-function koVoice(){var vs=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)&&!BADV.test(x.name+' '+(x.voiceURI||''))});
+function koVoice(){var pick=localStorage.getItem('voice');if(pick){var f=(speechSynthesis.getVoices()||[]).filter(function(x){return x.voiceURI===pick})[0];if(f)return f}
+ var vs=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)&&!BADV.test(x.name+' '+(x.voiceURI||''))});
  function sc(x){var n=(x.name+' '+(x.voiceURI||'')).toLowerCase();return(/yuna|유나/.test(n)?10:0)+(/premium|프리미엄/.test(n)?4:/enhanced|향상/.test(n)?3:0)+(x.localService?1:0)}
  vs.sort(function(a,b){return sc(b)-sc(a)});return vs[0]||null}
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
+// 🗣 목소리 직접 고르기 — 위 🗣 를 누르면 이 아이폰의 한국어 목소리가 다 나온다 · 누르면 한 줄 들려주고 그걸로 정한다 (12/24)
+function voicePanel(){var p=document.getElementById('vp');if(!p.hidden){p.hidden=true;return}
+ var all=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)}),cur=(koVoice()||{}).voiceURI,o='<p>한국어 목소리 '+all.length+'개 · 눌러서 들어 보고 고르세요</p>';
+ all.forEach(function(x){o+='<button type="button" data-v="'+esc(x.voiceURI)+'" class="'+(x.voiceURI===cur?'on':'')+'">'+esc(x.name)+(BADV.test(x.name)?' (장난 목소리)':'')+(x.localService?'':' · 인터넷')+'</button>'});
+ if(!all.length)o+='<p>이 아이폰엔 한국어 목소리가 없어요 — 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 한국어에서 「유나」를 받아 주세요</p>';
+ document.getElementById('vl').innerHTML=o;p.hidden=false}
+document.getElementById('vb').addEventListener('click',voicePanel);
+document.getElementById('vl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('voice',b.dataset.v);
+ document.querySelectorAll('#vl button').forEach(function(x){x.classList.toggle('on',x===b)});var s=speechSynthesis;s.cancel();var u=new SpeechSynthesisUtterance('이 목소리로 읽어 드릴게요');u.lang='ko-KR';u.voice=koVoice();s.speak(u)});
 function mark(){document.querySelectorAll('.pl').forEach(function(b){var on=+b.dataset.i===PLAY;b.classList.toggle('on',on);b.textContent=on?'■':'▶';b.setAttribute('aria-label',on?'멈추기':'읽어 주기')})}
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(b)say(+b.dataset.i)});
 function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;MS=ms;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
