@@ -40,8 +40,15 @@ var LAST=-1,MS=[],PLAY=-1;
 function say(i){var s=window.speechSynthesis;if(!s){alert('이 브라우저는 읽어 주기를 못 해요');return}
  var was=PLAY;s.cancel();PLAY=-1;mark();if(was===i)return;var m=MS[i];if(!m)return;
  var txt=(m.who==='총괄'?'총괄':m.who)+(m.kind?' '+m.kind:'')+'. '+m.text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/#(\d+)/g,'$1번 글');
- var u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=1.05;var v=s.getVoices().filter(function(x){return/^ko/i.test(x.lang)})[0];if(v)u.voice=v;
+ var u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=1.05;var v=koVoice();if(v)u.voice=v;u.pitch=1;
  u.onend=u.onerror=function(){if(PLAY===i){PLAY=-1;mark()}};PLAY=i;mark();s.speak(u)}
+// 🗣 목소리 고르기 — 아이폰엔 일부러 로봇처럼 만든 목소리(Grandpa·Rocko·Eddy…)가 한국어로도 섞여 있어 그게 먼저 잡힌다 (12/24 총괄 「중저음에 로봇 같아」)
+//    유나(Yuna) 고급·향상 → 유나 → 그 밖의 보통 한국어 목소리 순 · 장난 목소리는 뺀다
+var BADV=/grandpa|grandma|rocko|eddy|flo|reed|sandy|shelley|eloquence|bells|bubbles|organ|whisper|zarvox|trinoids|albert|bahh|boing|cellos|fred|junior|ralph|wobble|bad news|good news|jester|superstar/i;
+function koVoice(){var vs=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)&&!BADV.test(x.name+' '+(x.voiceURI||''))});
+ function sc(x){var n=(x.name+' '+(x.voiceURI||'')).toLowerCase();return(/yuna|유나/.test(n)?10:0)+(/premium|프리미엄/.test(n)?4:/enhanced|향상/.test(n)?3:0)+(x.localService?1:0)}
+ vs.sort(function(a,b){return sc(b)-sc(a)});return vs[0]||null}
+if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
 function mark(){document.querySelectorAll('.pl').forEach(function(b){var on=+b.dataset.i===PLAY;b.classList.toggle('on',on);b.textContent=on?'■':'▶';b.setAttribute('aria-label',on?'멈추기':'읽어 주기')})}
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(b)say(+b.dataset.i)});
 function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;MS=ms;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
