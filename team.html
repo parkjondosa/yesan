@@ -21,6 +21,8 @@ footer form{display:flex;gap:8px;max-width:720px;margin:0 auto}
 textarea{flex:1;resize:none;height:46px;max-height:140px;border-radius:12px;border:1px solid #2f3542;background:#0f1115;color:#e7e9ee;padding:11px 12px;font:inherit}
 button{min-width:64px;min-height:46px;border:0;border-radius:12px;background:#f5d547;color:#1a1a1a;font-weight:700;font-size:16px}
 button:active{transform:scale(.96)}button:disabled{opacity:.5}
+.pl{min-width:0;min-height:0;width:34px;height:34px;margin:5px 0 0 2px;padding:0;border-radius:50%;background:#2a303c;color:#e7e9ee;font-size:14px;font-weight:400;line-height:34px}
+.m.me .pl{float:right;margin:5px 2px 0 0}.pl.on{background:#f5d547;color:#1a1a1a}
 #lock{color:#9aa3b2;font-size:14px;text-align:center;padding:6px}#lock button{margin-top:6px;min-height:40px;padding:0 14px}[hidden]{display:none!important}
 </style></head><body>
 <header><a href="room.html">← 관제실</a><h1>💬 팀 단톡방</h1><span id="st"></span></header>
@@ -33,12 +35,20 @@ var h=location.hash.match(/k=([\w-]+)/);if(h){localStorage.setItem('ukey',h[1]);
 var KEY=localStorage.getItem('ukey');function lockUI(){document.getElementById('f').hidden=!KEY;document.getElementById('lock').hidden=!!KEY}lockUI();
 document.getElementById('pk').addEventListener('click',function(){var v=prompt('카톡 「나와의 채팅」의 팀 단톡방 링크를 길게 눌러 복사한 뒤 여기에 붙여 넣어 주세요');if(!v)return;var m=v.match(/k=([\w-]+)/)||v.trim().match(/^([\w-]{16,})$/);if(!m){alert('링크를 못 알아봤어요 · 다시 붙여 넣어 주세요');return}KEY=m[1];localStorage.setItem('ukey',KEY);lockUI()});
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var LAST=-1;
-function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
- var o='',d='';ms.forEach(function(m){var day=m.t.slice(0,10);if(day!==d){d=day;o+='<div class="day">'+esc(day)+'</div>'}
+var LAST=-1,MS=[],PLAY=-1;
+// 🔊 말풍선 아래 ▶ — 그 글을 한국어 음성으로 읽어 준다 · 다시 누르면 멈춘다 (12/24 총괄)
+function say(i){var s=window.speechSynthesis;if(!s){alert('이 브라우저는 읽어 주기를 못 해요');return}
+ var was=PLAY;s.cancel();PLAY=-1;mark();if(was===i)return;var m=MS[i];if(!m)return;
+ var txt=(m.who==='총괄'?'총괄':m.who)+(m.kind?' '+m.kind:'')+'. '+m.text.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu,'').replace(/#(\d+)/g,'$1번 글');
+ var u=new SpeechSynthesisUtterance(txt);u.lang='ko-KR';u.rate=1.05;var v=s.getVoices().filter(function(x){return/^ko/i.test(x.lang)})[0];if(v)u.voice=v;
+ u.onend=u.onerror=function(){if(PLAY===i){PLAY=-1;mark()}};PLAY=i;mark();s.speak(u)}
+function mark(){document.querySelectorAll('.pl').forEach(function(b){var on=+b.dataset.i===PLAY;b.classList.toggle('on',on);b.textContent=on?'■':'▶';b.setAttribute('aria-label',on?'멈추기':'읽어 주기')})}
+document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(b)say(+b.dataset.i)});
+function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;MS=ms;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
+ var o='',d='';ms.forEach(function(m,i){var day=m.t.slice(0,10);if(day!==d){d=day;o+='<div class="day">'+esc(day)+'</div>'}
   var c=m.who==='총괄'?'me':m.who==='매니저'?'mgr':'';
-  o+='<div class="m '+c+'"><div class="av">'+(AV[m.who]||'🧑‍✈️')+'</div><div class="col"><div class="who">'+esc(m.who==='총괄'?'총괄 (오빠)':m.who)+'</div><div class="b">'+(m.kind?'<span class="tag '+esc(m.kind)+'">'+esc(m.kind)+'</span>':'')+esc(m.text)+'</div></div><div class="tm">'+esc(m.t.slice(11))+'</div></div>'});
- document.getElementById('list').innerHTML=o;if(atEnd||LAST>0)scrollTo(0,document.body.scrollHeight)}
+  o+='<div class="m '+c+'"><div class="av">'+(AV[m.who]||'🧑‍✈️')+'</div><div class="col"><div class="who">'+esc(m.who==='총괄'?'총괄 (오빠)':m.who)+'</div><div class="b">'+(m.kind?'<span class="tag '+esc(m.kind)+'">'+esc(m.kind)+'</span>':'')+esc(m.text)+'</div><button type="button" class="pl" data-i="'+i+'" aria-label="읽어 주기">▶</button></div><div class="tm">'+esc(m.t.slice(11))+'</div></div>'});
+ document.getElementById('list').innerHTML=o;mark();if(atEnd||LAST>0)scrollTo(0,document.body.scrollHeight)}
 function load(){fetch(SRC+'?team=1&n=150&_='+Date.now()).then(function(r){return r.json()}).then(function(d){draw(d.msgs||[]);document.getElementById('st').textContent=new Date().toTimeString().slice(0,5)+' 읽음'}).catch(function(){document.getElementById('st').textContent='못 읽음 · 곧 다시'})}
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();var t=document.getElementById('tx'),v=t.value.trim();if(!v)return;var b=document.getElementById('go');b.disabled=true;
  fetch(SRC,{method:'POST',body:JSON.stringify({ukey:KEY,say:v})}).then(function(r){return r.json()}).then(function(d){if(d.ok){t.value='';load()}else{alert(d.error||'못 보냈어요');if(/열쇠/.test(d.error||'')){localStorage.removeItem('ukey');KEY=null;lockUI()}}}).catch(function(){alert('못 보냈어요 · 다시 눌러 주세요')}).finally(function(){b.disabled=false})});
