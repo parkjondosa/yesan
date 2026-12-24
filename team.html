@@ -26,6 +26,7 @@ button:active{transform:scale(.96)}button:disabled{opacity:.5}
 #vb{min-width:40px;min-height:40px;padding:0;background:#232833;color:#e7e9ee;font-size:18px;border-radius:10px}
 #vp{position:sticky;top:60px;z-index:3;background:#161a21;border-bottom:1px solid #262b35;padding:8px 12px;max-height:50vh;overflow:auto}
 #vl button{display:block;width:100%;min-height:44px;margin:4px 0;text-align:left;padding:0 12px;background:#232833;color:#e7e9ee;font-weight:400;font-size:15px}
+#vl button.x{text-align:center;background:#3a4150;font-weight:700}#vp{top:0!important;z-index:5!important}
 #vl button.on{background:#f5d547;color:#1a1a1a;font-weight:700}#vl p{color:#9aa3b2;font-size:13px;margin:4px 2px}
 #lock{color:#9aa3b2;font-size:14px;text-align:center;padding:6px}#lock button{margin-top:6px;min-height:40px;padding:0 14px}[hidden]{display:none!important}
 </style></head><body>
@@ -58,13 +59,13 @@ function koVoice(){var pick=localStorage.getItem('voice');if(pick){var f=(speech
 if(window.speechSynthesis){speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){speechSynthesis.getVoices()}}
 // 🗣 목소리 직접 고르기 — 위 🗣 를 누르면 이 아이폰의 한국어 목소리가 다 나온다 · 누르면 한 줄 들려주고 그걸로 정한다 (12/24)
 function voicePanel(){var p=document.getElementById('vp');if(!p.hidden){p.hidden=true;return}
- var all=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)}),cur=(koVoice()||{}).voiceURI,o='<p>한국어 목소리 '+all.length+'개 · 눌러서 들어 보고 고르세요</p>';
- all.forEach(function(x){o+='<button type="button" data-v="'+esc(x.voiceURI)+'" class="'+(x.voiceURI===cur?'on':'')+'">'+esc(x.name)+(BADV.test(x.name)?' (장난 목소리)':'')+(x.localService?'':' · 인터넷')+'</button>'});
+ var all=(speechSynthesis.getVoices()||[]).filter(function(x){return/^ko/i.test(x.lang)}),cur=(koVoice()||{}).voiceURI,o='<button type="button" id="vx" class="x">✕ 접기</button><p>한국어 목소리 '+all.length+'개 · 눌러서 들어 보면 정해지고 저절로 접혀요</p>';
+ all.forEach(function(x){o+='<button type="button" data-v="'+esc(x.voiceURI)+'" class="'+(x.voiceURI===cur?'on':'')+'">'+esc(x.name)+(BADV.test(x.name)?' (옛 기계식 목소리)':'')+(x.localService?'':' · 인터넷')+'</button>'});
  if(!all.length)o+='<p>이 아이폰엔 한국어 목소리가 없어요 — 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 한국어에서 「유나」를 받아 주세요</p>';
  document.getElementById('vl').innerHTML=o;p.hidden=false}
 document.getElementById('vb').addEventListener('click',voicePanel);
-document.getElementById('vl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;localStorage.setItem('voice',b.dataset.v);
- document.querySelectorAll('#vl button').forEach(function(x){x.classList.toggle('on',x===b)});var s=speechSynthesis;s.cancel();var u=new SpeechSynthesisUtterance('이 목소리로 읽어 드릴게요');u.lang='ko-KR';u.voice=koVoice();s.speak(u)});
+document.getElementById('vl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='vx'){document.getElementById('vp').hidden=true;return}localStorage.setItem('voice',b.dataset.v);
+ document.querySelectorAll('#vl button').forEach(function(x){x.classList.toggle('on',x===b)});var s=speechSynthesis;s.cancel();var u=new SpeechSynthesisUtterance('이 목소리로 읽어 드릴게요');u.lang='ko-KR';u.voice=koVoice();u.onend=function(){document.getElementById('vp').hidden=true};s.speak(u);setTimeout(function(){document.getElementById('vp').hidden=true},4000)});
 function mark(){document.querySelectorAll('.pl').forEach(function(b){var on=+b.dataset.i===PLAY;b.classList.toggle('on',on);b.textContent=on?'■':'▶';b.setAttribute('aria-label',on?'멈추기':'읽어 주기')})}
 document.addEventListener('click',function(e){var b=e.target.closest('.pl');if(b)say(+b.dataset.i)});
 function draw(ms){if(!ms.length||ms[ms.length-1].id===LAST)return;MS=ms;var atEnd=innerHeight+scrollY>=document.body.scrollHeight-80;LAST=ms[ms.length-1].id;
