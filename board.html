@@ -100,7 +100,7 @@ function draw(b){
  var h='';
  b.cars.forEach(function(c){
   var nd=c.nodes.filter(function(n){return n.done}).length,pc=c.nodes.length?Math.round(nd*100/c.nodes.length):0;
-  var pt=pc>=100?'완료':pc+'% 진행 중';
+  var pt=!c.line?'배차 없음':pc>=100?'완료':pc+'% 진행 중';   // 🚛 배차 없는 차는 진행률이 아니다 (12/26 총괄 8375)
   h+='<div class="car"><div class="head"><span class="no">'+esc(c.car)+'</span><span class="pc">('+pt+')</span><span class="nm">'+esc(c.name)+'</span></div><div class="track">';
   // 12/17 본인 — 폰 폭에서 막히면 ㄷ자로 내려와 반대로 · ①②③ 번호로 순서
   var W=document.getElementById('cars').clientWidth-20, N=c.nodes.length, per=Math.max(3,Math.min(12,Math.floor(W/(W>=680?100:80))));
