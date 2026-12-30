@@ -171,7 +171,7 @@ function draw(){
   //  💰 v5.18 — 주별 금액: 주급 · 매일 2만 · 주간 저축 (그래프는 합친 하나 · 12/8 본인)
   var tb=el('div','w8t');var hd=el('div','w8r w8h');hd.append(el('span','','구분'),el('span','p','주급'),el('span','s','매일 2만'),el('span','s','주간 저축'));tb.append(hd);
   A.slice().reverse().forEach(function(x,i){var d=new Date(x.from+'T00:00:00'),r=el('div','w8r');
-   r.append(el('span','',i===0?'이번 주':(d.getMonth()+1)+'/'+d.getDate()+'~'),el('span','p',x.pay?f(x.pay):'—'),el('span','s',x.daily?f(x.daily):'—'),el('span','s',x.weekly?f(x.weekly):'—'));tb.append(r)});
+   r.append(el('span','',(d.getMonth()+1)+'/'+d.getDate()+'~'+(i===0?' (이번 주)':'')),el('span','p',x.pay?f(x.pay):'—'),el('span','s',x.daily?f(x.daily):'—'),el('span','s',x.weekly?f(x.weekly):'—'));tb.append(r)});
   var Dl=0,Wk=0;A.forEach(function(x){Dl+=x.daily||0;Wk+=x.weekly||0});
   var sm=el('div','w8r w8sum');sm.append(el('span','','8주 합계'),el('span','p',f(P)),el('span','s',f(Dl)),el('span','s',f(Wk)));tb.append(sm);
   box.append(tb);
@@ -180,7 +180,7 @@ function draw(){
   if(!W){box.append(el('p','sub','주급 들어오면 떠요'));return}
   var md=function(s){var t=new Date(s+'T00:00:00');return (t.getMonth()+1)+'/'+t.getDate()+'('+'일월화수목금토'[t.getDay()]+')'};
   var C_N='var(--bad)',C_E='var(--warn)',C_D='var(--ok)',done=W.done||0,ok=done>0,est=Math.max(W.est,0);
-  box.append(el('p','sub',md(W.payday)+' 주급 '+f(W.pay)+'원 · '+md(W.until)+'까지'));
+  box.append(el('p','sub',md(W.payday)+' 받은 주급 '+f(W.pay)+'원 · '+md(W.until)+'까지 (위 「이번 주급」은 1/1 받을 다음 몫)'));
   //  🔒 넣고 나면 「저축 마감」 — 넣은 돈이 기업통장에서 빠져 예상이 마이너스로 보이던 것 (12/22 본인 「저축이 마감됐는데 왜 마이너스」)
   var short=!ok&&W.est<0;var hv=el('div','wv');var hb=el('b',null,short?'−'+f(-W.est)+'원 (모자람)':f(ok?done:est)+'원');hb.style.color=ok?C_D:(short?C_N:C_E);hv.append(el('span',null,ok?'🔒 저축 마감':'저축 예상 가능'),hb);box.append(hv);
   if(ok){var t=el('p','sub',W.est>0?'이번 주 저축 마감 · 기업통장에 '+f(W.est)+'원 더 남아 있어요':'이번 주 저축 마감 — 다음 주급 때 다시 떠요');box.append(t)}
