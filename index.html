@@ -56,6 +56,7 @@ th{font-size:12px;color:var(--muted);font-weight:600}td.n{text-align:right;white
 #setup{display:none}#setup input{width:100%;font:inherit;font-size:16px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);margin:6px 0 8px}
 .err{color:var(--bad);font-size:13px;margin:0 0 6px}
 #main{display:grid;gap:14px;min-width:0}
+#main section:has(#st){scroll-margin-top:calc(env(safe-area-inset-top) + 14px)}
 body.need #main{display:none}body.need #setup{display:block}
 /* 🖥 패드 가로 — 두 칸씩 짝지어 같은 높이로 (12/18 본인 「박스 높이가 안 맞아」)
    줄1 잔고 | 90% 넘은 줄 · 줄2 8주 그래프 | 이번 주 저축 · 줄3 항목별 | 거래 · 줄4 예산 밖 | 분납 */
@@ -127,7 +128,7 @@ function draw(){
   var sb=el('div','sub'),cv=function(x,c){var e=el('b',null,x);e.style.color=c;return e};
   var lf=r.budget-r.spent;sb.append(cv(f(r.budget),'var(--fg)'),' (',cv(f(r.spent),cc),' / ',cv(lf>=0?f(lf):'−'+f(-lf),lf>=0?'var(--ok)':'var(--bad)'),')');
   b.append(t,tr,sb);
-  b.onclick=function(){sel=sel===r.item?null:r.item;draw();if(sel&&!matchMedia('(orientation:landscape) and (min-width:700px)').matches)document.getElementById('st').scrollIntoView({behavior:'smooth',block:'start'})};bars.append(b)});
+  b.onclick=function(){sel=sel===r.item?null:r.item;draw();if(sel&&!matchMedia('(orientation:landscape) and (min-width:700px)').matches)goTx()};bars.append(b)});
  var tb=document.getElementById('tb');tb.replaceChildren();
  // v5.1 — 처음엔 접어 둔다 (11/28 본인 — "처음에는 아무것도 안 보이게… 아래까지 다 내려야 되니까")
  var tx=sel?D.tx.filter(function(x){return x.item===sel}).slice().reverse():[];
@@ -198,6 +199,8 @@ function draw(){
  heads();
 }
 
+function goTx(){var e=document.getElementById('st'),c=e.closest('section')||e,go=function(){c.scrollIntoView({behavior:'smooth',block:'start'})};
+ requestAnimationFrame(function(){requestAnimationFrame(go)});setTimeout(go,250)}
 var KEY='budgetDashUrl';
 function getU(){try{return localStorage.getItem(KEY)}catch(e){return null}}
 function setU(v){try{if(v)localStorage.setItem(KEY,v);else localStorage.removeItem(KEY)}catch(e){}}
