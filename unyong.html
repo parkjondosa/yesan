@@ -101,6 +101,9 @@ svg{width:100%;height:auto;display:block}
 .pcard>.pr{gap:2px}
 }
 @media (min-width:600px) and (prefers-reduced-motion:reduce){.pcard{animation:none;box-shadow:0 0 22px 3px rgba(255,79,139,.8),inset 0 0 18px rgba(255,79,139,.16)}}
+.inst{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;background:var(--panel);border:1px solid var(--wine);border-radius:14px;padding:12px 14px;max-width:420px;margin:0 auto}
+.inst.on{display:block}.inst p{margin:0 0 8px;font-size:15px}.inst .ios{display:none;color:var(--muted);font-size:13px;line-height:1.5}.inst.help .ios{display:block}
+.inst .bt{display:flex;gap:8px;justify-content:flex-end}.inst button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--fg);font-size:15px}.inst button.go{background:var(--wine);border-color:var(--wine)}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
@@ -114,7 +117,7 @@ svg{width:100%;height:auto;display:block}
 <section class="card c-c"><h2>월별 추이</h2><p class="dh" id="yl"></p><div class="row3 ys" id="ys"></div><div id="be"></div><div id="chart"></div><p class="note" style="margin-top:6px">만원 · 0선 위는 흑자, 아래는 적자 · 초록은 흑자·빨강은 적자 · 막대 옆 숫자는 이익금과 이익률 · 월 아래는 납품 건수</p></section>
 <section class="card c-w"><h2 id="wt">주별</h2><p class="dh" id="wl"></p><div id="wk"></div><div id="wc"></div><p class="note" style="margin-top:6px">만원 · 파랑 막대가 매출, 와인 막대가 매입(세후 급여+차량비), 점은 이익(초록 흑자·빨강 적자)</p></section>
 </div></div>
-<script>
+<div class="inst" id="inst"><p id="it">바탕화면에 아이콘을 만들까요?</p><p class="ios">아래 공유 버튼(네모에 위쪽 화살표)을 누른 뒤 「홈 화면에 추가」를 고르세요.</p><div class="bt"><button type="button" id="ino">나중에</button><button type="button" class="go" id="iok">만들기</button></div></div><script>
 var D=null,SEL=null,KEY='unyongLink',LAST='unyongLast';
 function $(i){return document.getElementById(i)}
 function won(n){return Math.round(n).toLocaleString('ko-KR')+'원'}
@@ -262,5 +265,18 @@ var RT=null;window.addEventListener('resize',function(){clearTimeout(RT);RT=setT
 var MQ=window.matchMedia('(min-width:600px)');function place(){var b=$('bar2');(MQ.matches?$('pr'):$('bslot')).appendChild(b)}place();MQ.addListener?MQ.addListener(place):0;
 $('pv').onclick=function(){SEL--;draw()};$('nx').onclick=function(){SEL++;draw()};$('re').onclick=load;
 document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'&&getComputedStyle($('re')).display!=='none')load()});
-load();
+var PV=location.hash==='#preview-install';load();
+(function(){var IK='unyong_inst',ev=null,c=$('inst');
+ function st(){try{return localStorage.getItem(IK)}catch(e){return 1}}
+ function done(){try{localStorage.setItem(IK,'1')}catch(e){}c.className='inst'}
+ var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+ if(PV){c.className='inst on help';$('iok').style.display='none';return}
+ if(sa||st()||!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;
+ var ios=/iPhone|iPad|iPod/i.test(navigator.userAgent);
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;c.className='inst on'});
+ window.addEventListener('appinstalled',done);
+ if(ios)c.className='inst on';
+ $('ino').onclick=done;
+ $('iok').onclick=function(){if(ev){ev.prompt();ev.userChoice.then(done,done)}else if(ios){c.className='inst on help';$('iok').style.display='none';$('ino').textContent='닫기'}else done()};
+})();
 </script></body></html>

@@ -1,6 +1,6 @@
 {
  "name": "용차 운용판",
- "short_name": "용차 운용판",
+ "short_name": "운용판",
  "start_url": "./unyong.html",
  "scope": "./",
  "display": "standalone",
