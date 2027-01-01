@@ -3,7 +3,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#12151c">
 <meta name="apple-mobile-web-app-title" content="용차 운용판">
-<link rel="manifest" href="unyong.webmanifest"><link rel="icon" type="image/png" href="icon-unyong-192.png"><link rel="apple-touch-icon" href="icon-unyong-180.png"><meta name="robots" content="noindex"><title>용차 운용판</title>
+<script>if(!/iPhone|iPad|iPod/i.test(navigator.userAgent))document.write('<link rel="manifest" href="unyong.webmanifest">')</script><link rel="icon" type="image/png" href="icon-unyong-192.png"><link rel="apple-touch-icon" href="icon-unyong-180.png"><meta name="robots" content="noindex"><title>용차 운용판</title>
 <style>
 :root{color-scheme:dark;--bg:#0a0d12;--panel:#1b1f29;--fg:#e8eaf0;--muted:#aab3c4;--line:#2c3240;--wine:#c0405f;--wine2:#7d2a40;--ok:#4cbf83;--bad:#ef6b6b;--neon:#39ff9a;--neonr:#ff3b6b;--blue:#6c95ee}
 *{box-sizing:border-box}html{background:var(--bg)}
@@ -250,7 +250,9 @@ function link(){
  var h=location.hash.replace(/^#/,'');
  if(h){var u=/(?:^|&)u=([^&]+)/.exec(h),k=/(?:^|&)k=([^&]+)/.exec(h);
   if(u&&k){try{localStorage.setItem(KEY,u[1]+' '+k[1])}catch(e){}}
-  try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  // 🍎 아이폰 사파리: 홈 화면 앱은 사파리와 저장소가 따로라, 주소(# 포함)를 그대로 둬야 아이콘이 열쇠를 이고 간다 (1/1 총괄 「링크로 열어 주세요」)
+  var IOS=/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!navigator.standalone;
+  if(!IOS){try{history.replaceState(null,'',location.pathname)}catch(e){}}}
  try{var v=(localStorage.getItem(KEY)||'').split(' ');return v.length===2?v:null}catch(e){return null}}
 function load(){
  var l=link();if(!l)return need();
