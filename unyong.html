@@ -56,7 +56,7 @@ svg{width:100%;height:auto;display:block}
 #bslot{display:none}.pcard{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:14px 0}
 .pcard>.pl{grid-column:1;grid-row:1;display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:4px 14px}.pcard>.pl div{padding-top:6px}.pcard>.pl b{font-size:clamp(14px,2.4vw,18px)}
 .pcard>.pm{display:block;grid-column:2;grid-row:1;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:4px 10px;text-align:center}
-.pbig{display:flex;flex-direction:column;align-items:center}.pbig .big{order:1;font-size:clamp(28px,5.6vw,48px)}.pbig #rate{order:2}.pbig #range{order:3;font-size:11px;margin-top:4px}
+.pbig{display:flex;flex-direction:column;align-items:center}.pbig .big{order:1;font-size:clamp(28px,5.6vw,48px)}.pbig #rate{order:2}.pbig #ttl{order:0;margin:0 0 6px;font-size:17px;font-weight:800;color:#f2f4f8;letter-spacing:-.2px}.pbig #range{order:3;font-size:11px;margin-top:4px}
 .pcard>.pr{grid-column:3;grid-row:1;padding:4px 10px;text-align:center}
 .pr .bar2{flex-wrap:wrap;justify-content:center;gap:4px;position:relative}.pr .mon{flex:0 1 auto;line-height:1.15;font-size:clamp(22px,4vw,30px)}.pr .yy{display:block;font-size:13px;color:var(--muted);font-weight:500}.pr .btn{min-width:40px;padding:0 8px}
 .pr #re{flex:0 0 auto;margin:6px auto 0;min-height:32px;min-width:96px;font-size:13px;padding:0 12px}
@@ -73,7 +73,7 @@ svg{width:100%;height:auto;display:block}
 <div id="main">
 <header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p></header>
 <div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻<span class="rl"> 새로고침</span></button></div></div>
-<section class="card c-p pcard"><div class="pm"><div class="pbig"><p class="note" id="range"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
+<section class="card c-p pcard"><div class="pm"><div class="pbig"><p id="ttl"></p><p class="note" id="range"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
 <div class="row3 pl"><div><span>매출</span><b id="sales"></b></div><div><span>매입(지출 합계)</span><b id="cost"></b></div><div><span>납품</span><b id="cnt"></b></div></div><div class="pr" id="pr"></div></section>
 <section class="card c-s"><h2 id="ft">매출부</h2><table><thead><tr><th>노선</th><th>건수</th><th>평균 단가</th><th>금액</th></tr></thead><tbody id="flow"></tbody><tfoot id="flowt"></tfoot></table>
 <p class="note" style="margin-top:8px">매출 = 대광자원에 청구하는 운반비. 건수 × 평균 단가 = 금액 (단가는 거래처마다 조금씩 달라 평균).</p></section>
@@ -146,7 +146,7 @@ function draw(){
  if(SEL==null||SEL>=ms.length)SEL=ms.length-1;var m=ms[SEL],c=cost(m),p=m.sales-c;
  $('at').textContent=(D.at||'').replace(/\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\)/,function(a,w){return '('+{Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'}[w]+')'});$('mon').innerHTML='<span class="yy">'+m.ym.slice(0,4)+'년</span> <span class="mm">'+Number(m.ym.slice(5))+'월</span>';
  $('pv').disabled=SEL===0;$('nx').disabled=SEL===ms.length-1;
- $('range').textContent=(SEL===ms.length-1&&m.last?'1일 ~ '+m.last+'일 기준':'한 달 전체')+' · 이익금 = 매출 − 매입';
+ var mo=Number(m.ym.slice(5)),ld=(SEL===ms.length-1&&m.last)?m.last:new Date(Number(m.ym.slice(0,4)),mo,0).getDate();$('ttl').textContent=mo+'월 1일 ~ '+ld+'일 이익금';$('range').textContent='이익금 = 매출 − 매입';
  var b=$('profit');b.className='big'+(p<0?' neg':'');b.innerHTML=(p<0?'−':'')+Math.abs(Math.round(p)).toLocaleString('ko-KR')+'<small>원</small>';
  $('rate').textContent=m.sales?'매출 대비 이익 '+(p/m.sales*100).toFixed(1)+'%':'';
  $('sales').textContent=man(m.sales)+'만원';$('cost').textContent=man(c)+'만원';
