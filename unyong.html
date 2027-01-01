@@ -40,7 +40,7 @@ svg{width:100%;height:auto;display:block}
 .st{border-top:1px solid var(--line);padding:4px 0}.st:first-of-type{border-top:0}.sb .r{padding-top:6px}
 .av{margin:0 0 6px 1em;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tg{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid}.tg1{color:var(--neon);border-color:var(--neon);box-shadow:0 0 8px rgba(57,255,154,.3)}.tg2{color:var(--neonr);border-color:var(--neonr);box-shadow:0 0 8px rgba(255,59,107,.3)}
-.dh{color:var(--muted);font-size:12px;margin:2px 0 0}#msg{display:none}body.need #main{display:none}body.need #msg{display:block}
+.be b{display:block;font-size:15px;margin:0 0 3px}.be p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}.dh{color:var(--muted);font-size:12px;margin:2px 0 0}#msg{display:none}body.need #main{display:none}body.need #msg{display:block}
 @media (min-width:600px){
 .w{max-width:1000px;padding-left:12px;padding-right:12px}
 #main{gap:10px!important}.card{padding:12px}
@@ -101,7 +101,7 @@ svg{width:100%;height:auto;display:block}
 <section class="card c-s"><h2 id="ft">매출부</h2><table><thead><tr><th>노선</th><th>건수</th><th>평균 단가</th><th>금액</th></tr></thead><tbody id="flow"></tbody><tfoot id="flowt"></tfoot></table>
 <p class="note" style="margin-top:8px">매출 = 대광자원에 청구하는 운반비. 건수 × 평균 단가 = 금액 (단가는 거래처마다 조금씩 달라 평균).</p></section>
 <section class="card c-i"><h2>매입부</h2><div class="bars" id="items"></div></section>
-<section class="card c-c"><h2>월별 추이</h2><p class="dh" id="yl"></p><div class="row3 ys" id="ys"></div><div id="chart"></div><p class="note" style="margin-top:6px">만원 · 0선 위는 흑자, 아래는 적자 · 초록은 흑자·빨강은 적자 · 막대 옆 숫자는 이익금과 이익률</p></section>
+<section class="card c-c"><h2>월별 추이</h2><p class="dh" id="yl"></p><div class="row3 ys" id="ys"></div><div id="be"></div><div id="chart"></div><p class="note" style="margin-top:6px">만원 · 0선 위는 흑자, 아래는 적자 · 초록은 흑자·빨강은 적자 · 막대 옆 숫자는 이익금과 이익률 · 월 아래는 납품 건수</p></section>
 <section class="card c-w"><h2 id="wt">주별</h2><p class="dh" id="wl"></p><div id="wk"></div><div id="wc"></div><p class="note" style="margin-top:6px">만원 · 파랑 막대가 매출, 와인 막대가 매입(세후 급여+차량비), 점은 이익(초록 흑자·빨강 적자)</p></section>
 </div></div>
 <script>
@@ -204,9 +204,22 @@ function wchart(m){var w=m.wk||[],el=$('wk'),el2=$('wc'),y=Number(m.ym.slice(0,4
 function yrw(ms){var m=ms[SEL];if(m&&m.ym.slice(5)==='01'){var py=(Number(m.ym.slice(0,4))-1)+'-01',i=-1;ms.forEach(function(x,j){if(x.ym===py)i=j});if(i>=0&&i<SEL)return ms.slice(i,SEL+1)}return null}
 function summ(ms){var w=yrw(ms),a=w?w.slice(0,12):ms.slice(-12),pos=0,neg=0,np=0,nn=0,sa=0;a.forEach(function(m){var p=m.sales-cost(m);sa+=m.sales;if(p>=0){pos+=p;np++}else{neg+=p;nn++}});var t=pos+neg,f=function(n){return (n<0?'−':'')+Math.abs(Math.round(n/10000)).toLocaleString('ko-KR')+'만원'};
  $('yl').textContent=w?(a[0].ym.slice(0,4)+'년 1~12월 (13개월 막대: 작년 1월 ~ 이번 1월)'):'최근 '+a.length+'개월 (오늘 기준)';
+ be(a);
  $('ys').innerHTML='<div class="g"><span>흑자 합계</span><b style="color:var(--neon)">'+f(pos)+'</b><small>'+np+'달</small></div><div class="r2"><span>적자 합계</span><b style="color:var(--neonr)">'+f(neg)+'</b><small>'+nn+'달</small></div><div class="xl" style="border-color:'+(t<0?'var(--neonr)':'var(--neon)')+'"><span>순이익</span><b style="color:'+(t<0?'var(--neonr)':'var(--neon)')+'">'+f(t)+'</b><small>이익률 '+(sa?(t/sa*100).toFixed(1):0)+'%</small></div>'}
+function be(a){var X=a.map(function(m){return m.n['인천']+m.n['당진']+m.n['시내']}),S=a.map(function(m){return m.sales}),C=a.map(cost),k=a.length,sn=0,ss=0,sc=0,sxx=0,sxy=0,i;
+ for(i=0;i<k;i++){sn+=X[i];ss+=S[i];sc+=C[i]}
+ var mn=sn/k,mc=sc/k,b=0,A=0,P=sn?ss/sn:0,mw=function(n){return Math.round(n/10000).toLocaleString('ko-KR')};
+ for(i=0;i<k;i++){sxx+=(X[i]-mn)*(X[i]-mn);sxy+=(X[i]-mn)*(C[i]-mc)}
+ if(sxx>0){b=sxy/sxx;A=mc-b*mn}
+ var ok=sxx>0&&P>b&&A>=0&&b>=0,h;
+ if(ok){var N=Math.ceil(A/(P-b));var L=N*P,up=a.filter(function(m){return m.sales>=L}),dn=a.filter(function(m){return m.sales<L}),pu=up.filter(function(m){return m.sales-cost(m)>=0}).length,nd=dn.filter(function(m){return m.sales-cost(m)<0}).length;
+  h='<b>월 '+N+'건 · 매출 약 '+mw(L)+'만원 넘으면 흑자</b><p>매출이 그 선을 넘은 달 '+up.length+'달 중 '+pu+'달 흑자 · 못 넘은 달 '+dn.length+'달 중 '+nd+'달 적자 (최근 '+k+'개월 실적으로 셈)</p>'}
+ else{var g=a.filter(function(m){return m.sales-cost(m)>=0}),r=a.filter(function(m){return m.sales-cost(m)<0}),av=function(z,f){return z.length?z.reduce(function(t,m){return t+f(m)},0)/z.length:0},nf=function(m){return m.n['인천']+m.n['당진']+m.n['시내']},t=function(z){return z.length?'평균 '+Math.round(av(z,nf))+'건 · '+mw(av(z,function(m){return m.sales}))+'만원':'없음'};
+  h='<b>흑자 달 '+t(g)+' / 적자 달 '+t(r)+'</b><p>(최근 '+k+'개월 · 흑자 달과 적자 달 평균 비교)</p>'}
+ window.BE={A:A,b:b,P:P,N:ok?Math.ceil(A/(P-b)):null,ok:ok};
+ $('be').className='be';$('be').innerHTML=h}
 function chart(ms){
- var a=yrw(ms)||ms.slice(-12),W=Math.max(300,Math.round($('chart').clientWidth||360)),H=290,L=6,B=22,T=30,mx=1,dn=0;
+ var a=yrw(ms)||ms.slice(-12),W=Math.max(300,Math.round($('chart').clientWidth||360)),H=302,L=6,B=34,T=30,mx=1,dn=0;
  a.forEach(function(m){mx=Math.max(mx,m.sales);dn=Math.max(dn,cost(m)-m.sales)});
  var pl=H-B-T-(dn>0?26:0),k=pl/(mx+dn),y0=T+mx*k,bw=(W-L*2)/a.length;
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="월별 매출과 이익"><defs><filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
@@ -219,7 +232,7 @@ function chart(ms){
   var ty=up?(y0-hs-16):(y0+hp+11);
   s+='<text x="'+cx+'" y="'+ty+'" fill="'+fc+'" font-size="10" text-anchor="middle">'+sg(Math.round(p/10000))+'</text>';
   if(up||bw>=26)s+='<text x="'+cx+'" y="'+(ty+10)+'" fill="'+fc+'" font-size="10" text-anchor="middle">'+sg(Math.round(r))+'%</text>';
-  s+='<text x="'+cx+'" y="'+(H-6)+'" fill="'+(on?'#e8eaf0':'#98a1b3')+'" font-size="10" text-anchor="middle">'+Number(m.ym.slice(5))+(bw<26?'':'월')+'</text>'});
+  s+='<text x="'+cx+'" y="'+(H-18)+'" fill="'+(on?'#e8eaf0':'#98a1b3')+'" font-size="10" text-anchor="middle">'+Number(m.ym.slice(5))+(bw<26?'':'월')+'</text><text x="'+cx+'" y="'+(H-6)+'" fill="#98a1b3" font-size="9" text-anchor="middle">'+(m.n['인천']+m.n['당진']+m.n['시내'])+'건</text>'});
  $('chart').innerHTML=s+'</svg>';
 }
 function need(t){document.body.classList.add('need');if(t)$('mt').textContent=t}
