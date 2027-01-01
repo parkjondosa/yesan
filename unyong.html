@@ -10,7 +10,9 @@
 body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-variant-numeric:tabular-nums}
 .w{max-width:760px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 h1{margin:0;font-size:24px;text-align:center}.c-h .note{text-align:center}h2{margin:0 0 10px;font-size:16px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.card{--sh:0 1px 2px rgba(0,0,0,.5),0 4px 8px rgba(0,0,0,.4),0 12px 24px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.35);--sh2:0 2px 4px rgba(0,0,0,.5),0 8px 16px rgba(0,0,0,.45),0 20px 36px rgba(0,0,0,.45),0 36px 64px rgba(0,0,0,.4);background:linear-gradient(180deg,#222733,#1d212b);border:1px solid var(--line);border-top-color:rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;min-width:0;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .18s ease,box-shadow .18s ease}
+.card:active{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.09)}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.09)}}
 .note{color:var(--muted);font-size:13px;margin:0}
 .bar2{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .btn{font:inherit;font-size:20px;min-height:48px;min-width:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--fg)}
@@ -30,14 +32,14 @@ svg{width:100%;height:auto;display:block}
 .ib{display:block;width:100%;background:none;border:0;color:inherit;font:inherit;text-align:left;padding:0;min-height:44px}
 .ib .r{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:baseline}.ib .t{height:8px;border-radius:4px;background:var(--line);grid-column:1/-1;overflow:hidden;margin-top:4px}.ib .t i{display:block;height:100%;background:var(--wine);border-radius:4px}
 .ib .ch{display:inline-block;width:1em;color:var(--muted);transition:transform .15s}.ib[aria-expanded=true] .ch{transform:rotate(90deg)}
-.det{margin:4px 0 6px;padding:2px 0 2px 12px;border-left:2px solid var(--wine2)}
+.det{margin:4px 0 6px;padding:4px 0 4px 12px;border-left:2px solid var(--wine2);background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,.08));border-radius:0 8px 8px 0;box-shadow:inset 0 2px 6px rgba(0,0,0,.35)}
 .dl{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:7px 0;border-top:1px solid var(--line)}.dl:first-child{border-top:0}
 .dl .a{text-align:right;white-space:nowrap}.dl .s{grid-column:1/-1;color:var(--muted);font-size:12px}.dl .wd{overflow-wrap:anywhere}
 .ys{margin:8px 0 12px}.ys div{border-top:2px solid var(--line)}.ys .g{border-color:var(--neon)}.ys .r2{border-color:var(--neonr)}.ys b{font-size:15px;white-space:nowrap}.ys .xl b{font-size:18px}.ys small{display:block;color:var(--muted);font-size:11px}.lg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .sum{margin:2px 0 0;font-size:15px}#md .p{color:var(--muted);font-size:12px;margin-left:6px}
 #md{position:fixed;inset:0;background:rgba(5,7,10,.72);z-index:50;display:flex;align-items:flex-end;justify-content:center}
-#md .sheet{background:var(--bg);border:1px solid var(--line);border-radius:16px 16px 0 0;width:100%;max-width:760px;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
-#md .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-14px;background:var(--bg);padding:2px 0 8px;margin-bottom:4px}#md .sh h2{margin:0}
+#md .sheet{background:linear-gradient(180deg,#1c202a,#161a22);border:1px solid var(--line);border-top-color:rgba(255,255,255,.12);box-shadow:0 -8px 32px rgba(0,0,0,.55),0 -2px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);border-radius:16px 16px 0 0;width:100%;max-width:760px;max-height:86vh;overflow-y:auto;overscroll-behavior:contain;padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+#md .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:-14px;background:#1c202a;padding:2px 0 8px;margin-bottom:4px}#md .sh h2{margin:0}
 #md .st{border-top:1px solid var(--line);padding:4px 0}#md .sb .r{padding-top:6px}
 .av{margin:0 0 6px 1em;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .tg{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid}.tg1{color:var(--neon);border-color:var(--neon);box-shadow:0 0 8px rgba(57,255,154,.3)}.tg2{color:var(--neonr);border-color:var(--neonr);box-shadow:0 0 8px rgba(255,59,107,.3)}
@@ -49,10 +51,13 @@ svg{width:100%;height:auto;display:block}
 .c-h{grid-area:h}.c-b{grid-area:b}.c-p{grid-area:p}.c-i{grid-area:i}.c-s{grid-area:s}.c-c{grid-area:c}.c-w{grid-area:w}.c-c,.c-w{align-self:start}
 #md{align-items:center}#md .sheet{max-width:640px;border-radius:16px;max-height:80vh}
 }
-.pcard{border:1px solid rgba(200,60,100,.95);animation:hb 2.3s ease-in-out infinite}
+.pcard{border:1px solid rgba(200,60,100,.95);border-top-color:rgba(255,140,170,.5);animation:hb 2.3s ease-in-out infinite;position:relative;isolation:isolate;box-shadow:none}
+.pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;box-shadow:var(--sh);transition:box-shadow .18s ease}
+.pcard:hover::after,.pcard:active::after{box-shadow:var(--sh2)}
+@media (hover:hover){.pcard:hover{box-shadow:none}}.pcard:active{box-shadow:none}
 @keyframes hb{0%,100%{box-shadow:0 0 5px rgba(200,60,100,.3)}14%{box-shadow:0 0 20px 2px rgba(200,60,100,.85)}28%{box-shadow:0 0 7px rgba(200,60,100,.4)}42%{box-shadow:0 0 17px 1px rgba(200,60,100,.75)}60%{box-shadow:0 0 5px rgba(200,60,100,.3)}}
 .c-s table{font-size:16px;font-weight:700}.c-s th{font-size:12px;font-weight:500}.c-s td{padding:10px 0}.c-s tfoot td{font-size:18px;border-top:2px solid var(--fg)}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}.pcard{animation:none;box-shadow:0 0 10px rgba(200,60,100,.45)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.card:hover,.card:active{transform:none}.pcard{animation:none;box-shadow:0 0 10px rgba(200,60,100,.45)}}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
