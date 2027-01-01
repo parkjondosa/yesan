@@ -228,7 +228,7 @@ function be(ms){var td=new Date(),cy=td.getFullYear()+'-'+('0'+(td.getMonth()+1)
  var sn=0,ss=0,sc=0;a.forEach(function(m){sn+=nf(m);ss+=m.sales;sc+=cost(m)});
  var P=sn?ss/sn:0,L=sc/k,ok=P>0,N=ok?Math.ceil(L/P):null,f=a[0].ym,e=a[k-1].ym,fy=f.slice(0,4),ey=e.slice(0,4),per=(fy===ey?fy+'년 '+Number(f.slice(5))+'~'+Number(e.slice(5))+'월':fy+'년 '+Number(f.slice(5))+'월~'+ey+'년 '+Number(e.slice(5))+'월')+' 기준';
  if(ok){var up=a.filter(function(m){return m.sales>=L}),dn=a.filter(function(m){return m.sales<L}),pu=up.filter(function(m){return m.sales-cost(m)>=0}).length,nd=dn.filter(function(m){return m.sales-cost(m)<0}).length;
-  h='<b>월 '+N+'건 · 매출 약 '+mw(L)+'만원 넘으면 흑자</b><p>월평균 매입 '+mw(L)+'만원 ÷ 한 건 평균 매출 '+mw(P)+'만원 ('+per+')<br>매출이 그 선을 넘은 달 '+up.length+'달 중 '+pu+'달 흑자 · 못 넘은 달 '+dn.length+'달 중 '+nd+'달 적자 ('+per.replace(' 기준',' 실적')+')</p>'}
+  h='<b>월 '+N+'건 · 매출 약 '+mw(L)+'만원 넘으면 흑자</b>'}
  else h='<b>손익분기를 셀 수 없어요</b><p>('+per+')</p>';
  window.BE={P:P,N:N,L:L,ok:ok};
  $('be').className='be';$('be').innerHTML=h}
