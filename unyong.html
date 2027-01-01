@@ -204,19 +204,16 @@ function wchart(m){var w=m.wk||[],el=$('wk'),el2=$('wc'),y=Number(m.ym.slice(0,4
 function yrw(ms){var m=ms[SEL];if(m&&m.ym.slice(5)==='01'){var py=(Number(m.ym.slice(0,4))-1)+'-01',i=-1;ms.forEach(function(x,j){if(x.ym===py)i=j});if(i>=0&&i<SEL)return ms.slice(i,SEL+1)}return null}
 function summ(ms){var w=yrw(ms),a=w?w.slice(0,12):ms.slice(-12),pos=0,neg=0,np=0,nn=0,sa=0;a.forEach(function(m){var p=m.sales-cost(m);sa+=m.sales;if(p>=0){pos+=p;np++}else{neg+=p;nn++}});var t=pos+neg,f=function(n){return (n<0?'−':'')+Math.abs(Math.round(n/10000)).toLocaleString('ko-KR')+'만원'};
  $('yl').textContent=w?(a[0].ym.slice(0,4)+'년 1~12월 (13개월 막대: 작년 1월 ~ 이번 1월)'):'최근 '+a.length+'개월 (오늘 기준)';
- be(a);
+ be(ms);
  $('ys').innerHTML='<div class="g"><span>흑자 합계</span><b style="color:var(--neon)">'+f(pos)+'</b><small>'+np+'달</small></div><div class="r2"><span>적자 합계</span><b style="color:var(--neonr)">'+f(neg)+'</b><small>'+nn+'달</small></div><div class="xl" style="border-color:'+(t<0?'var(--neonr)':'var(--neon)')+'"><span>순이익</span><b style="color:'+(t<0?'var(--neonr)':'var(--neon)')+'">'+f(t)+'</b><small>이익률 '+(sa?(t/sa*100).toFixed(1):0)+'%</small></div>'}
-function be(a){var X=a.map(function(m){return m.n['인천']+m.n['당진']+m.n['시내']}),S=a.map(function(m){return m.sales}),C=a.map(cost),k=a.length,sn=0,ss=0,sc=0,sxx=0,sxy=0,i;
- for(i=0;i<k;i++){sn+=X[i];ss+=S[i];sc+=C[i]}
- var mn=sn/k,mc=sc/k,b=0,A=0,P=sn?ss/sn:0,mw=function(n){return Math.round(n/10000).toLocaleString('ko-KR')};
- for(i=0;i<k;i++){sxx+=(X[i]-mn)*(X[i]-mn);sxy+=(X[i]-mn)*(C[i]-mc)}
- if(sxx>0){b=sxy/sxx;A=mc-b*mn}
- var ok=sxx>0&&P>b&&A>=0&&b>=0,h;
- if(ok){var N=Math.ceil(A/(P-b));var L=N*P,up=a.filter(function(m){return m.sales>=L}),dn=a.filter(function(m){return m.sales<L}),pu=up.filter(function(m){return m.sales-cost(m)>=0}).length,nd=dn.filter(function(m){return m.sales-cost(m)<0}).length;
-  h='<b>월 '+N+'건 · 매출 약 '+mw(L)+'만원 넘으면 흑자</b><p>매출이 그 선을 넘은 달 '+up.length+'달 중 '+pu+'달 흑자 · 못 넘은 달 '+dn.length+'달 중 '+nd+'달 적자 (최근 '+k+'개월 실적으로 셈)</p>'}
- else{var g=a.filter(function(m){return m.sales-cost(m)>=0}),r=a.filter(function(m){return m.sales-cost(m)<0}),av=function(z,f){return z.length?z.reduce(function(t,m){return t+f(m)},0)/z.length:0},nf=function(m){return m.n['인천']+m.n['당진']+m.n['시내']},t=function(z){return z.length?'평균 '+Math.round(av(z,nf))+'건 · '+mw(av(z,function(m){return m.sales}))+'만원':'없음'};
-  h='<b>흑자 달 '+t(g)+' / 적자 달 '+t(r)+'</b><p>(최근 '+k+'개월 · 흑자 달과 적자 달 평균 비교)</p>'}
- window.BE={A:A,b:b,P:P,N:ok?Math.ceil(A/(P-b)):null,ok:ok};
+function be(ms){var td=new Date(),cy=td.getFullYear()+'-'+('0'+(td.getMonth()+1)).slice(-2),a=ms.filter(function(m){return m.ym<cy}).slice(-12),k=a.length,nf=function(m){return m.n['인천']+m.n['당진']+m.n['시내']},mw=function(n){return Math.round(n/10000).toLocaleString('ko-KR')},h;
+ if(!k){$('be').className='be';$('be').innerHTML='<b>끝난 달이 없어 손익분기를 셀 수 없어요</b>';window.BE={ok:false};return}
+ var sn=0,ss=0,sc=0;a.forEach(function(m){sn+=nf(m);ss+=m.sales;sc+=cost(m)});
+ var P=sn?ss/sn:0,L=sc/k,ok=P>0,N=ok?Math.ceil(L/P):null,f=a[0].ym,e=a[k-1].ym,fy=f.slice(0,4),ey=e.slice(0,4),per=(fy===ey?fy+'년 '+Number(f.slice(5))+'~'+Number(e.slice(5))+'월':fy+'년 '+Number(f.slice(5))+'월~'+ey+'년 '+Number(e.slice(5))+'월')+' 기준';
+ if(ok){var up=a.filter(function(m){return m.sales>=L}),dn=a.filter(function(m){return m.sales<L}),pu=up.filter(function(m){return m.sales-cost(m)>=0}).length,nd=dn.filter(function(m){return m.sales-cost(m)<0}).length;
+  h='<b>월 '+N+'건 · 매출 약 '+mw(L)+'만원 넘으면 흑자</b><p>월평균 매입 '+mw(L)+'만원 ÷ 한 건 평균 매출 '+mw(P)+'만원 ('+per+')<br>매출이 그 선을 넘은 달 '+up.length+'달 중 '+pu+'달 흑자 · 못 넘은 달 '+dn.length+'달 중 '+nd+'달 적자 ('+per.replace(' 기준',' 실적')+')</p>'}
+ else h='<b>손익분기를 셀 수 없어요</b><p>('+per+')</p>';
+ window.BE={P:P,N:N,L:L,ok:ok};
  $('be').className='be';$('be').innerHTML=h}
 function chart(ms){
  var a=yrw(ms)||ms.slice(-12),W=Math.max(300,Math.round($('chart').clientWidth||360)),H=302,L=6,B=34,T=30,mx=1,dn=0;
