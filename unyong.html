@@ -102,6 +102,9 @@ function lines(m,key){var out=[];
   if(f&&o.l&&!o.u)o.u=Math.round(r.v/o.l);
   out.push({k:y*10000+mo*100+d,d:dt,p:pl.join(' · ')||'-',a:r.v,l:o.l,u:o.u,s:[o.l!=null?o.l+'L':'',o.u?o.u.toLocaleString('ko-KR')+'원/L':'',pay].filter(Boolean).join(' · ')})});
  return out.sort(function(a,b){return a.k-b.k})}
+function wlab(m,x){var y=Number(m.ym.slice(0,4)),mo=Number(m.ym.slice(5)),last=new Date(y,mo,0).getDate(),p=x.mon.split('-').map(Number),a=new Date(p[0],p[1]-1,p[2]),b=new Date(p[0],p[1]-1,p[2]+5);return (a.getMonth()+1===mo?a.getDate():1)+'~'+(b.getMonth()+1===mo?b.getDate():last)+'일'}
+function wageDet(m){var w=(m.wk||[]).filter(function(x){return x.wage||x.n['인천']+x.n['당진']+x.n['시내']});if(!w.length)return '<p class="dh">주별 자료가 없어요</p>';var mx=1;w.forEach(function(x){mx=Math.max(mx,x.wage)});
+ return w.map(function(x,i){var n=x.n['인천']+x.n['당진']+x.n['시내'];return '<div class="dl"><span class="wd">'+(m.wk.indexOf(x)+1)+'주 · '+wlab(m,x)+'<span class="p" style="color:var(--muted);font-size:12px;margin-left:6px">'+n+'건</span></span><span class="a">'+won(x.wage)+'</span><span class="s" style="display:block"><span class="bars"><span class="t" style="display:block"><i style="width:'+Math.max(1,x.wage/mx*100)+'%;display:block"></i></span></span></span></div>'}).join('')}
 function detail(m,key){var ls=lines(m,key);if(!ls.length)return '<p class="dh">세부 내역이 없어요</p>';
  return ls.map(function(x){return '<div class="dl"><span class="wd">'+esc(x.d)+' '+esc(x.p)+'</span><span class="a">'+(x.a==null?'':(x.a<0?'−':'')+Math.abs(x.a).toLocaleString('ko-KR')+'원')+'</span>'+(x.s?'<span class="s">'+esc(x.s)+'</span>':'')+'</div>'}).join('')}
 var SOPEN={};
@@ -135,9 +138,8 @@ function draw(){
  var n=m.n['인천']+m.n['당진']+m.n['시내'];$('cnt').textContent=n+'건';
  var its=[['기사 급여 (세후)',m.wage,'wage'],['유류비 (주유)',m.fuel,'fuel'],['수리비',m.repair,'repair'],['하이패스·소모품',m.toll,'toll'],['식대',m.meal,'meal'],['요소수',m.urea,'urea']].filter(function(x){return x[1]!==0}).sort(function(a,b){return b[1]-a[1]});
  if(m.adj)its.push(['선처리·정산 (이익 셈 밖 · 참고)',m.adj,'adj']);
- $('items').innerHTML=its.map(function(x){var rf=x[2]==='adj',pc=(c&&!rf?(x[1]/c*100):0),body='<div class="r"><span>'+(x[2]!=='wage'?'<span class="ch">›</span>':'')+x[0]+'</span><span>'+won(x[1])+(rf?'':'<span class="p">'+pc.toFixed(0)+'%</span>')+'</span>'+(rf?'':'<div class="t"><i style="width:'+Math.max(1,pc)+'%"></i></div>')+'</div>';
-  if(x[2]==='wage')return '<div style="min-height:44px">'+body+'</div>';
-  var op=OPEN[m.ym+x[2]];return '<div'+(rf?' style="opacity:.6;margin-top:4px"':'')+'><button class="ib" type="button" data-k="'+x[2]+'" aria-expanded="'+(op?'true':'false')+'">'+body+'</button>'+(op?'<div class="det">'+detail(m,x[2])+'</div>':'')+'</div>'}).join('');
+ $('items').innerHTML=its.map(function(x){var rf=x[2]==='adj',pc=(c&&!rf?(x[1]/c*100):0),body='<div class="r"><span><span class="ch">›</span>'+x[0]+'</span><span>'+won(x[1])+(rf?'':'<span class="p">'+pc.toFixed(0)+'%</span>')+'</span>'+(rf?'':'<div class="t"><i style="width:'+Math.max(1,pc)+'%"></i></div>')+'</div>';
+  var op=OPEN[m.ym+x[2]];return '<div'+(rf?' style="opacity:.6;margin-top:4px"':'')+'><button class="ib" type="button" data-k="'+x[2]+'" aria-expanded="'+(op?'true':'false')+'">'+body+'</button>'+(op?'<div class="det">'+(x[2]==='wage'?wageDet(m):detail(m,x[2]))+'</div>':'')+'</div>'}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('.ib'),function(b){b.onclick=function(){var kk=b.getAttribute('data-k');if(kk==='fuel'){showFuel(m);return}var k=m.ym+kk;OPEN[k]=!OPEN[k];draw()}});
  $('ft').textContent='매출부 · '+Number(m.ym.slice(5))+'월';
  $('flow').innerHTML=['인천','당진','시내'].map(function(k){var q=m.n[k];return '<tr><td>'+k+'</td><td>'+q+'건</td><td>'+(q?won(m.s[k]/q):'-')+'</td><td>'+won(m.s[k])+'</td></tr>'}).join('');
