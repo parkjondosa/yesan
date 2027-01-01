@@ -72,10 +72,10 @@ svg{width:100%;height:auto;display:block}
 .card{--sh:0 1px 2px rgba(0,0,0,.7),0 5px 10px rgba(0,0,0,.55),0 18px 36px rgba(0,0,0,.55),0 40px 80px rgba(0,0,0,.5);--sh2:0 2px 3px rgba(0,0,0,.7),0 9px 16px rgba(0,0,0,.6),0 28px 52px rgba(0,0,0,.6),0 56px 100px rgba(0,0,0,.5);background:linear-gradient(180deg,#2a2f3c,#232834);border-color:#3a4152;border-top-color:rgba(255,255,255,.2);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.16)}
 .card:active{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.18)}
 @media (hover:hover){.card:hover{box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.18)}}
-.c-s{background:linear-gradient(rgba(125,170,230,0.06),rgba(125,170,230,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(125,170,230,.35)}
-.c-i{background:linear-gradient(rgba(230,130,160,0.06),rgba(230,130,160,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(230,130,160,.35)}
-.c-c{background:linear-gradient(rgba(110,200,170,0.06),rgba(110,200,170,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(110,200,170,.35)}
-.c-w{background:linear-gradient(rgba(160,150,230,0.06),rgba(160,150,230,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(160,150,230,.35)}
+.c-s{background:linear-gradient(rgba(125,170,230,0.17),rgba(125,170,230,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(125,170,230,.35)}
+.c-i{background:linear-gradient(rgba(230,130,160,0.17),rgba(230,130,160,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(230,130,160,.35)}
+.c-c{background:linear-gradient(rgba(110,200,170,0.17),rgba(110,200,170,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(110,200,170,.35)}
+.c-w{background:linear-gradient(rgba(160,150,230,0.17),rgba(160,150,230,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(160,150,230,.35)}
 .bars .t,.ib .t{background:rgba(255,255,255,.12)}
 .card h2{color:#f2f4f8}.card{position:relative}
 .pbig #ttl{margin:0 0 6px;font-size:17px;font-weight:800;color:#f2f4f8}.pbig{display:flex;flex-direction:column;align-items:center}.pbig #ttl{order:0}.pbig .big{order:1}.pbig #rate{order:2}.pbig #range{order:3;font-size:11px;margin-top:4px}
@@ -85,11 +85,16 @@ svg{width:100%;height:auto;display:block}
 .pcard::after{display:none}.pcard:hover,.pcard:active{transform:none;box-shadow:none}
 .pcard>.pl,.pcard>.pm,.pcard>.pr{border-radius:12px;border:1px solid #3a4152;border-top-color:rgba(255,255,255,.2);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.16);transition:transform .18s ease,box-shadow .18s ease;align-self:stretch}
 .pcard>.pl:hover,.pcard>.pm:hover,.pcard>.pr:hover{transform:translateY(-2px);box-shadow:var(--sh2),inset 0 1px 0 rgba(255,255,255,.18)}
-.pcard>.pl{background:linear-gradient(rgba(125,170,230,0.06),rgba(125,170,230,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(125,170,230,.35);padding:12px 14px;align-content:center}
-.pcard>.pr{background:linear-gradient(rgba(160,150,230,0.06),rgba(160,150,230,0.06)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(160,150,230,.35);padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
-.pcard>.pm{background:linear-gradient(rgba(200,60,100,.08),rgba(200,60,100,.08)),linear-gradient(180deg,#2a2f3c,#232834);border:1px solid rgba(200,60,100,.95);border-top-color:rgba(255,140,170,.55);padding:12px 10px;display:flex;flex-direction:column;justify-content:center;animation:hb 2.3s ease-in-out infinite}
+.pcard>.pl{background:linear-gradient(rgba(125,170,230,0.17),rgba(125,170,230,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(125,170,230,.35);padding:12px 14px;align-content:center}
+.pcard>.pr{background:linear-gradient(rgba(160,150,230,0.17),rgba(160,150,230,0.17)),linear-gradient(180deg,#2a2f3c,#232834);border-left:2px solid rgba(160,150,230,.35);padding:12px 10px;display:flex;flex-direction:column;justify-content:center}
+.pcard>.pm{background:linear-gradient(rgba(200,60,100,.18),rgba(200,60,100,.18)),linear-gradient(180deg,#2a2f3c,#232834);border:1px solid rgba(200,60,100,.95);border-top-color:rgba(255,140,170,.55);padding:12px 10px;display:flex;flex-direction:column;justify-content:center;animation:hb 2.3s ease-in-out infinite}
 }
 @media (min-width:600px) and (prefers-reduced-motion:reduce){.pcard>.pm{animation:none;box-shadow:0 0 10px rgba(200,60,100,.45)}}
+
+.pcard{border:2px solid #ff4f8b;border-top-color:#ff7aa6;animation:hb2 1.8s ease-in-out infinite}
+@keyframes hb2{0%,100%{box-shadow:0 0 12px 1px rgba(255,79,139,.7),inset 0 0 14px rgba(255,79,139,.10)}40%{box-shadow:0 0 30px 5px rgba(255,79,139,.95),inset 0 0 26px rgba(255,79,139,.22)}}
+@media (min-width:600px){.pcard{border:0;animation:none}.pcard>.pm{border:2px solid #ff4f8b;border-top-color:#ff7aa6;animation:hb2 1.8s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.pcard,.pcard>.pm{animation:none;box-shadow:0 0 22px 3px rgba(255,79,139,.8),inset 0 0 18px rgba(255,79,139,.16)}}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
@@ -194,7 +199,7 @@ function wchart(m){var w=m.wk||[],el=$('wk'),el2=$('wc'),y=Number(m.ym.slice(0,4
  var k=(H-B-T)/(mx-mn),y0=T+mx*k,sl=(W-L*2)/w.length,bw=Math.min(34,(sl-12)/1.6),pts=[];
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="주별 매출·매입·이익"><line x1="'+L+'" x2="'+(W-L)+'" y1="'+y0+'" y2="'+y0+'" stroke="#6b7488"/>';
  w.forEach(function(x,i){var c=x.wage+x.car,p=x.sales-c,cx=L+sl*i+sl/2,hs=x.sales*k,hc=c*k,sw=bw,cw=bw*.6,yy=y0-p*k;
-  s+='<rect x="'+(cx-sw-1)+'" y="'+(y0-hs)+'" width="'+sw+'" height="'+hs+'" rx="2" fill="#7fa0f0"/><rect x="'+(cx+1)+'" y="'+(y0-hc)+'" width="'+cw+'" height="'+hc+'" rx="2" fill="#7d2a40"/>';
+  s+='<rect x="'+(cx-sw-1)+'" y="'+(y0-hs)+'" width="'+sw+'" height="'+hs+'" rx="2" fill="#7fa0f0"/><rect x="'+(cx+1)+'" y="'+(y0-hc)+'" width="'+cw+'" height="'+hc+'" rx="2" fill="#8f3650" stroke="rgba(170,185,210,.45)" stroke-width="1"/>';
   s+='<text x="'+(cx-sw/2-1)+'" y="'+(y0-hs-4)+'" fill="#c9d6f7" font-size="10" font-weight="600" text-anchor="middle">'+man(x.sales)+'</text>';
   pts.push([cx,yy,p]);
   var l=lab(x,i);s+='<text x="'+cx+'" y="'+(H-22)+'" fill="#e8eaf0" font-size="10" text-anchor="middle">'+l[0]+'</text><text x="'+cx+'" y="'+(H-9)+'" fill="#98a1b3" font-size="10" text-anchor="middle">'+l[1]+'</text>'});
@@ -217,7 +222,7 @@ function chart(ms){
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="월별 매출과 이익"><defs><filter id="gl" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>';
  s+='<line x1="'+L+'" x2="'+(W-L)+'" y1="'+y0+'" y2="'+y0+'" stroke="#6b7488" stroke-width="1"/>';
  a.forEach(function(m,i){var x=L+i*bw,p=m.sales-cost(m),on=(ms.indexOf(m)===SEL),hs=m.sales*k,hp=Math.abs(p)*k,cx=x+bw/2,r=m.sales?(p/m.sales*100):0;
-  s+='<rect x="'+(x+3)+'" y="'+(y0-hs)+'" width="'+(bw-6)+'" height="'+hs+'" rx="2" fill="'+(on?'#4a5368':'#2f3646')+'"/>';
+  s+='<rect x="'+(x+3)+'" y="'+(y0-hs)+'" width="'+(bw-6)+'" height="'+hs+'" rx="2" fill="'+(on?'#7686a6':'#5a6684')+'" stroke="rgba(170,185,210,.55)" stroke-width="1"/>';
   var up=p>=0,col=up?'#39ff9a':'#ff3b6b';
   s+='<rect x="'+(x+3)+'" y="'+(up?y0-hp:y0)+'" width="'+(bw-6)+'" height="'+hp+'" rx="2" fill="'+col+'" filter="url(#gl)" opacity="'+(on?1:.72)+'"/>';
   var fc=col,sg=function(n){return (n<0?'−':'')+Math.abs(n)};
