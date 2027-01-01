@@ -51,15 +51,15 @@ svg{width:100%;height:auto;display:block}
 .c-h{grid-area:h}.c-b{grid-area:b}.c-p{grid-area:p}.c-i{grid-area:i}.c-s{grid-area:s}.c-c{grid-area:c}.c-w{grid-area:w}.c-c,.c-w{align-self:start}
 #md{align-items:center}#md .sheet{max-width:640px;border-radius:16px;max-height:80vh}
 }
-.pm{display:contents}.pbig{display:block}.yy{font-size:inherit}
+.rl{display:none}.pr .rl{display:inline}.pm{display:contents}.pbig{display:block}.yy{font-size:inherit}
 @media (min-width:600px){
 #bslot{display:none}.pcard{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr) minmax(0,1fr);align-items:center;padding:14px 0}
 .pcard>.pl{grid-column:1;grid-row:1;display:grid;grid-template-columns:1fr;gap:10px;margin:0;padding:4px 14px}.pcard>.pl div{padding-top:6px}.pcard>.pl b{font-size:clamp(14px,2.4vw,18px)}
 .pcard>.pm{display:block;grid-column:2;grid-row:1;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:4px 10px;text-align:center}
 .pbig{display:flex;flex-direction:column;align-items:center}.pbig .big{order:1;font-size:clamp(28px,5.6vw,48px)}.pbig #rate{order:2}.pbig #range{order:3;font-size:11px;margin-top:4px}
 .pcard>.pr{grid-column:3;grid-row:1;padding:4px 10px;text-align:center}
-.pr .bar2{flex-wrap:nowrap;justify-content:center;gap:4px;position:relative}.pr .mon{flex:0 1 auto;line-height:1.15;font-size:clamp(22px,4vw,30px)}.pr .yy{display:block;font-size:13px;color:var(--muted);font-weight:500}.pr .btn{min-width:40px;padding:0 8px}
-.pr #re{position:absolute;right:0;top:-8px;min-height:32px;min-width:32px;font-size:15px;padding:0 6px}
+.pr .bar2{flex-wrap:wrap;justify-content:center;gap:4px;position:relative}.pr .mon{flex:0 1 auto;line-height:1.15;font-size:clamp(22px,4vw,30px)}.pr .yy{display:block;font-size:13px;color:var(--muted);font-weight:500}.pr .btn{min-width:40px;padding:0 8px}
+.pr #re{flex:0 0 auto;margin:6px auto 0;min-height:32px;min-width:96px;font-size:13px;padding:0 12px}
 }
 .pcard{border:1px solid rgba(200,60,100,.95);border-top-color:rgba(255,140,170,.5);animation:hb 2.3s ease-in-out infinite;position:relative;isolation:isolate;box-shadow:none}
 .pcard::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;box-shadow:var(--sh);transition:box-shadow .18s ease}
@@ -72,7 +72,7 @@ svg{width:100%;height:auto;display:block}
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
 <header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p></header>
-<div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻</button></div></div>
+<div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻<span class="rl"> 새로고침</span></button></div></div>
 <section class="card c-p pcard"><div class="pm"><div class="pbig"><p class="note" id="range"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
 <div class="row3 pl"><div><span>매출</span><b id="sales"></b></div><div><span>매입(지출 합계)</span><b id="cost"></b></div><div><span>납품</span><b id="cnt"></b></div></div><div class="pr" id="pr"></div></section>
 <section class="card c-s"><h2 id="ft">매출부</h2><table><thead><tr><th>노선</th><th>건수</th><th>평균 단가</th><th>금액</th></tr></thead><tbody id="flow"></tbody><tfoot id="flowt"></tfoot></table>
