@@ -111,7 +111,7 @@ svg{width:100%;height:auto;display:block}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
-<header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p><p class="note" id="ver" style="font-size:10px;opacity:.55;margin-top:2px">v2027.01.01-1830</p></header>
+<header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p><p class="note" id="ver" style="font-size:10px;opacity:.55;margin-top:2px">v2027.01.02-0649</p></header>
 <div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻<span class="rl"> 새로고침</span></button></div></div>
 <section class="card c-p pcard"><div class="pm"><div class="pbig"><p id="ttl"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
 <div class="row3 pl"><div><span>매출</span><b id="sales"></b></div><div><span>매입(지출 합계)</span><b id="cost"></b></div><div><span>납품</span><b id="cnt"></b></div></div><div class="pr" id="pr"></div></section>
@@ -150,7 +150,7 @@ function lines(m,key){var out=[];
     out.push({k:y*10000+(q?Number(q[1])*100+Number(q[2]):mo*100+d),d:q?dstr(y,Number(q[1]),Number(q[2])):dt,p:h||'선처리',a:am,s:sg.join(' · ')})});return}
   var pl=[];es.forEach(function(t){var p=plc(t);if(p&&pl.indexOf(p)<0)pl.push(p)});
   if(key==='repair'&&r.x){var xs=String(r.x);if(!pl.length||pl[0].indexOf(xs)<0&&xs.indexOf(pl[0])<0)pl.push(xs);else pl=[xs]}
-  if(key==='meal'){out.push({k:y*10000+mo*100+d,d:dt,p:'식대',a:r.v,s:''});return}
+  if(key==='meal'){out.push({k:y*10000+mo*100+d,d:dt,p:'식대'+(r.n?' ('+r.n+')':''),a:r.v,s:''});return}
   var f=(key==='fuel'||key==='urea');
   if(f&&es.length>1){var ps=es.map(function(t){return fe(t,r.v)});if(ps.every(function(o){return o.a})){es.forEach(function(t,i){var o=ps[i];if(o.l&&!o.u)o.u=Math.round(o.a/o.l);out.push({k:y*10000+mo*100+d,d:dt,p:plc(t)||pl[0]||'-',a:o.a,l:o.l,u:o.u,s:[o.l!=null?o.l+'L':'',o.u?won(o.u).replace('원','')+'원/L':'',pay].filter(Boolean).join(' · ')})});return}}
   var o=f?fe(es.filter(function(t){return /L/i.test(t)})[0]||es[0]||'',r.v):{l:null,u:null};
