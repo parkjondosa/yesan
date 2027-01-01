@@ -103,7 +103,7 @@ svg{width:100%;height:auto;display:block}
 @media (min-width:600px) and (prefers-reduced-motion:reduce){.pcard{animation:none;box-shadow:0 0 22px 3px rgba(255,79,139,.8),inset 0 0 18px rgba(255,79,139,.16)}}
 .pcard{position:relative;z-index:3;margin:8px 0 30px}
 .pcard::after{display:none}
-.row3.pl div{text-align:center}.pcard .pl{padding-left:0;padding-right:0}
+.row3.pl div{text-align:center}.row3.pl span{color:#ffe58a;opacity:.8}.row3.pl b{color:#ffd23f}.pcard .pl{padding-left:0;padding-right:0}
 @media (min-width:600px){.pcard{margin:8px 0 30px}.pcard>.pl{justify-items:center;text-align:center}}
 .inst{display:none;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;background:var(--panel);border:1px solid var(--wine);border-radius:14px;padding:12px 14px;max-width:420px;margin:0 auto}
 .inst.on{display:block}.inst p{margin:0 0 8px;font-size:15px}.inst .ios{display:none;color:var(--muted);font-size:13px;line-height:1.5}.inst.help .ios{display:block}
@@ -111,9 +111,9 @@ svg{width:100%;height:auto;display:block}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
-<header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p></header>
+<header class="c-h"><h1>용차 운용판</h1><p class="note" id="at"></p><p class="note" id="ver" style="font-size:10px;opacity:.55;margin-top:2px">v2027.01.01-1709</p></header>
 <div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻<span class="rl"> 새로고침</span></button></div></div>
-<section class="card c-p pcard"><div class="pm"><div class="pbig"><p id="ttl"></p><p class="note" id="range"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
+<section class="card c-p pcard"><div class="pm"><div class="pbig"><p id="ttl"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
 <div class="row3 pl"><div><span>매출</span><b id="sales"></b></div><div><span>매입(지출 합계)</span><b id="cost"></b></div><div><span>납품</span><b id="cnt"></b></div></div><div class="pr" id="pr"></div></section>
 <section class="card c-s"><h2 id="ft">매출부</h2><table><thead><tr><th>노선</th><th>건수</th><th>평균 단가</th><th>금액</th></tr></thead><tbody id="flow"></tbody><tfoot id="flowt"></tfoot></table>
 <p class="note" style="margin-top:8px">매출 = 대광자원에 청구하는 운반비. 건수 × 평균 단가 = 금액 (단가는 거래처마다 조금씩 달라 평균).</p></section>
@@ -180,7 +180,7 @@ function draw(){
  if(SEL==null||SEL>=ms.length)SEL=ms.length-1;var m=ms[SEL],c=cost(m),p=m.sales-c;
  $('at').textContent=(D.at||'').replace(/\((Sun|Mon|Tue|Wed|Thu|Fri|Sat)\)/,function(a,w){return '('+{Sun:'일',Mon:'월',Tue:'화',Wed:'수',Thu:'목',Fri:'금',Sat:'토'}[w]+')'});$('mon').innerHTML='<span class="yy">'+m.ym.slice(0,4)+'년</span> <span class="mm">'+Number(m.ym.slice(5))+'월</span>';
  $('pv').disabled=SEL===0;$('nx').disabled=SEL===ms.length-1;
- var mo=Number(m.ym.slice(5)),ld=(SEL===ms.length-1&&m.last)?m.last:new Date(Number(m.ym.slice(0,4)),mo,0).getDate();$('ttl').textContent=mo+'월 1일 ~ '+ld+'일 이익금';$('range').textContent='이익금 = 매출 − 매입';
+ var mo=Number(m.ym.slice(5)),ld=(SEL===ms.length-1&&m.last)?m.last:new Date(Number(m.ym.slice(0,4)),mo,0).getDate();$('ttl').textContent=mo+'월 1일 ~ '+ld+'일 이익금';
  var b=$('profit');b.className='big'+(p<0?' neg':'');b.innerHTML=(p<0?'−':'')+Math.abs(Math.round(p)).toLocaleString('ko-KR')+'<small>원</small>';
  $('rate').textContent=m.sales?'매출 대비 이익 '+(p/m.sales*100).toFixed(1)+'%':'';
  $('sales').textContent=man(m.sales)+'만원';$('cost').textContent=man(c)+'만원';
@@ -203,9 +203,11 @@ function wchart(m){var w=m.wk||[],el=$('wk'),el2=$('wc'),y=Number(m.ym.slice(0,4
  var W=Math.max(300,Math.round(el.clientWidth||360)),H=230,L=6,B=40,T=26,mx=1,mn=0,last=new Date(y,mo,0).getDate();
  var lab=function(x,i){var p=x.mon.split('-').map(Number),a=new Date(p[0],p[1]-1,p[2]),b=new Date(p[0],p[1]-1,p[2]+5),s0=a.getMonth()+1===mo?a.getDate():1,e0=b.getMonth()+1===mo?b.getDate():last;return [(i+1)+'주',mo+'/'+s0+'~'+e0]};
  w.forEach(function(x){var c=x.wage+x.car;mx=Math.max(mx,x.sales,c);mn=Math.min(mn,x.sales-c)});
- var k=(H-B-T)/(mx-mn),y0=T+mx*k,sl=(W-L*2)/w.length,bw=Math.min(34,(sl-12)/1.6),pts=[];
+ var dm={},F=[],d1=new Date(y,mo-1,1),q0=new Date(y,mo-1,1-((d1.getDay()+6)%7));w.forEach(function(x){dm[x.mon]=x});
+ for(var ld=new Date(y,mo-1,last);q0<=ld;q0=new Date(q0.getFullYear(),q0.getMonth(),q0.getDate()+7)){if(new Date(q0.getFullYear(),q0.getMonth(),q0.getDate()+5)<d1)continue;var kk=q0.getFullYear()+'-'+('0'+(q0.getMonth()+1)).slice(-2)+'-'+('0'+q0.getDate()).slice(-2);F.push(dm[kk]||{mon:kk,e:1})}
+ var k=(H-B-T)/(mx-mn),y0=T+mx*k,sl=(W-L*2)/F.length,bw=Math.min(34,(sl-12)/1.6),pts=[];
  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="주별 매출·매입·이익"><line x1="'+L+'" x2="'+(W-L)+'" y1="'+y0+'" y2="'+y0+'" stroke="#6b7488"/>';
- w.forEach(function(x,i){var c=x.wage+x.car,p=x.sales-c,cx=L+sl*i+sl/2,hs=x.sales*k,hc=c*k,sw=bw,cw=bw*.6,yy=y0-p*k;
+ F.forEach(function(x,i){if(x.e){var l0=lab(x,i),cx0=L+sl*i+sl/2;s+='<text x="'+cx0+'" y="'+(H-22)+'" fill="#6b7488" font-size="10" text-anchor="middle">'+l0[0]+'</text><text x="'+cx0+'" y="'+(H-9)+'" fill="#6b7488" font-size="10" text-anchor="middle">'+l0[1]+'</text>';return}var c=x.wage+x.car,p=x.sales-c,cx=L+sl*i+sl/2,hs=x.sales*k,hc=c*k,sw=bw,cw=bw*.6,yy=y0-p*k;
   s+='<rect x="'+(cx-sw-1)+'" y="'+(y0-hs)+'" width="'+sw+'" height="'+hs+'" rx="2" fill="#7fa0f0"/><rect x="'+(cx+1)+'" y="'+(y0-hc)+'" width="'+cw+'" height="'+hc+'" rx="2" fill="#8f3650" stroke="rgba(170,185,210,.45)" stroke-width="1"/>';
   s+='<text x="'+(cx-sw/2-1)+'" y="'+(y0-hs-4)+'" fill="#c9d6f7" font-size="10" font-weight="600" text-anchor="middle">'+man(x.sales)+'</text>';
   pts.push([cx,yy,p]);
@@ -215,7 +217,7 @@ function wchart(m){var w=m.wk||[],el=$('wk'),el2=$('wc'),y=Number(m.ym.slice(0,4
  el.innerHTML='<div class="lg"><span><i style="background:#7fa0f0"></i>매출</span><span><i style="background:#7d2a40"></i>매입</span><span><i style="background:#39ff9a;border-radius:50%"></i>이익</span></div>'+s+'<defs><filter id="gl2" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs></svg>';
  var H2=96,T2=20,mx2=1;w.forEach(function(x){mx2=Math.max(mx2,x.n['인천']+x.n['당진']+x.n['시내'])});var k2=(H2-T2-14)/mx2,CL={'인천':'#6c95ee','당진':'#e0a92a','시내':'#9aa4b8'};
  var s2='<div class="lg"><span><i style="background:#6c95ee"></i>인천</span><span><i style="background:#e0a92a"></i>당진</span><span><i style="background:#9aa4b8"></i>시내</span><span>납품 건수</span></div><svg viewBox="0 0 '+W+' '+H2+'" role="img" aria-label="주별 납품 건수">';
- w.forEach(function(x,i){var cx=L+sl*i+sl/2,y=H2-14,t=0;['인천','당진','시내'].forEach(function(r){var q=x.n[r];if(!q)return;var h=q*k2;y-=h;s2+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(h-1)+'" rx="2" fill="'+CL[r]+'"/>';if(h>11)s2+='<text x="'+cx+'" y="'+(y+h/2+3)+'" fill="#12151c" font-size="10" font-weight="700" text-anchor="middle">'+q+'</text>';t+=q});
+ F.forEach(function(x,i){if(x.e)return;var cx=L+sl*i+sl/2,y=H2-14,t=0;['인천','당진','시내'].forEach(function(r){var q=x.n[r];if(!q)return;var h=q*k2;y-=h;s2+='<rect x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+(h-1)+'" rx="2" fill="'+CL[r]+'"/>';if(h>11)s2+='<text x="'+cx+'" y="'+(y+h/2+3)+'" fill="#12151c" font-size="10" font-weight="700" text-anchor="middle">'+q+'</text>';t+=q});
   s2+='<text x="'+cx+'" y="'+(y-4)+'" fill="#e8eaf0" font-size="10" text-anchor="middle">'+t+'건</text>'});
  el2.innerHTML=s2+'</svg>'}
 function yrw(ms){var m=ms[SEL];if(m&&m.ym.slice(5)==='01'){var py=(Number(m.ym.slice(0,4))-1)+'-01',i=-1;ms.forEach(function(x,j){if(x.ym===py)i=j});if(i>=0&&i<SEL)return ms.slice(i,SEL+1)}return null}
