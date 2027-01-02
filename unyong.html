@@ -111,12 +111,12 @@ svg{width:100%;height:auto;display:block}
 </style></head><body><div class="w">
 <section class="card" id="msg"><h2>링크로 열어 주세요</h2><p class="note" id="mt">받으신 링크(# 뒤까지 통째로)로 다시 열어 주세요.</p></section>
 <div id="main">
-<header class="c-h"><h1>용차 운용판 (6720)</h1><p class="note" id="at"></p><p class="note" id="ver" style="font-size:10px;opacity:.55;margin-top:2px">v2027.01.02-1418</p></header>
+<header class="c-h"><h1>용차 운용판 (6720)</h1><p class="note" id="at"></p><p class="note" id="ver" style="font-size:10px;opacity:.55;margin-top:2px">v2027.01.02-2022</p></header>
 <div id="bslot"><div class="bar2 c-b" id="bar2"><button class="btn" id="pv" type="button" aria-label="이전 달">‹</button><div class="mon" id="mon"></div><button class="btn" id="nx" type="button" aria-label="다음 달">›</button><button class="btn" id="re" type="button" aria-label="새로 읽기">↻<span class="rl"> 새로고침</span></button></div></div>
 <section class="card c-p pcard"><div class="pm"><div class="pbig"><p id="ttl"></p><div class="big" id="profit"></div><p class="note" id="rate"></p></div></div>
 <div class="row3 pl"><div><span>매출</span><b id="sales"></b></div><div><span>매입(지출 합계)</span><b id="cost"></b></div><div><span>납품</span><b id="cnt"></b></div></div><div class="pr" id="pr"></div></section>
 <section class="card c-s"><h2 id="ft">매출부</h2><table><thead><tr><th>노선</th><th>건수</th><th>금액</th></tr></thead><tbody id="flow"></tbody><tfoot id="flowt"></tfoot></table>
-<p class="note" style="margin-top:8px">노선을 누르면 단가별로 펼쳐져요.</p></section>
+<p class="note" style="margin-top:8px">노선을 누르면 업체별(대광·JK·성산 등)로 펼쳐져요.</p></section>
 <section class="card c-i"><h2>매입부</h2><div class="bars" id="items"></div></section>
 <section class="card c-c"><h2>월별 추이</h2><p class="dh" id="yl"></p><div class="row3 ys" id="ys"></div><div id="be"></div><div id="chart"></div><p class="note" style="margin-top:6px">만원 · 0선 위는 흑자, 아래는 적자 · 초록은 흑자·빨강은 적자 · 막대 옆 숫자는 이익금과 이익률 · 점선은 손익분기(이 매출을 넘으면 흑자) · 월 아래는 납품 건수</p></section>
 <section class="card c-w"><h2 id="wt">주별</h2><p class="dh" id="wl"></p><div id="wk"></div><div id="wc"></div><p class="note" style="margin-top:6px">만원 · 파랑 막대가 매출, 와인 막대가 매입(세후 급여+차량비), 점은 이익(초록 흑자·빨강 적자)</p></section>
@@ -192,9 +192,9 @@ function draw(){
  Array.prototype.forEach.call(document.querySelectorAll('.ib'),function(b){b.onclick=function(){var kk=b.getAttribute('data-k'),k=kk?m.ym+kk:m.ym+'fuel:'+b.getAttribute('data-n');OPEN[k]=!OPEN[k];draw()}});
  $('ft').textContent='매출부 · '+Number(m.ym.slice(5))+'월';
  $('flow').innerHTML=['인천','당진','시내'].map(function(k){var q=m.n[k],pu=(m.pu||{})[k]||{},ps=Object.keys(pu).map(Number).sort(function(a,b){return b-a}),op=OPEN[m.ym+'pu'+k],ch=0;
-  var r='<tr class="pr1" data-k="'+k+'" style="cursor:pointer"><td>'+(ps.length>1?'<span class="ch">'+(op?'⌄':'›')+'</span> ':'')+k+(ps.length===1?' <span class="mu">'+won(ps[0])+'</span>':'')+'</td><td>'+q+'건</td><td>'+won(m.s[k])+'</td></tr>';
-  if(op&&ps.length){var tot=0;ps.forEach(function(p){tot+=p*pu[p];r+='<tr class="sub"><td colspan="2" style="font-weight:500;color:var(--muted)">'+(p?won(p)+' × '+pu[p]+'건':'단가 기록 없음 · '+pu[p]+'건')+'</td><td style="font-weight:500;color:var(--muted)">'+won(p*pu[p])+'</td></tr>'});
-   if(tot!==m.s[k])r+='<tr class="sub"><td colspan="3" style="color:var(--bad);font-size:12px">단가별 합 '+won(tot)+' ≠ 금액 '+won(m.s[k])+' (어긋남)</td></tr>'}
+  var cu=(m.cu||{})[k]||{},cs=Object.keys(cu).sort(function(a,b){return cu[b].s-cu[a].s||cu[b].n-cu[a].n}),can=q>0&&cs.length>0;
+  var r='<tr class="pr1" data-k="'+k+'" style="cursor:pointer"><td>'+(can?'<span class="ch">'+(op?'⌄':'›')+'</span> ':'')+k+(ps.length===1?' <span class="mu">'+won(ps[0])+'</span>':'')+'</td><td>'+q+'건</td><td>'+won(m.s[k])+'</td></tr>';
+  if(op&&can){cs.forEach(function(c){var o=cu[c];r+='<tr class="sub"><td style="font-weight:500;color:var(--muted)">'+c+'</td><td style="font-weight:500;color:var(--muted)">'+o.n+'건</td><td style="font-weight:500;color:var(--muted)">'+won(o.s)+'</td></tr>'})}
   return r}).join('');
  Array.prototype.forEach.call(document.querySelectorAll('.pr1'),function(b){b.onclick=function(){var k=m.ym+'pu'+b.getAttribute('data-k');OPEN[k]=!OPEN[k];draw()}});
  $('flowt').innerHTML='<tr><td>합계</td><td>'+n+'건</td><td>'+won(m.sales)+'</td></tr>';
